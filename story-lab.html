@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinLit Bilingüe: Story Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A100D; --surface:#121A16; --surface-2:#1A2621;
+    --ink:#EEF4F0; --ink-soft:#8FA69B; --ink-faint:#5E7168;
+    --mint:#6FE0A6; --mint-dim:#183527;
+    --amber:#E8B84B; --amber-dim:#382C13;
+    --sky:#7FB2E5; --sky-dim:#152A3A;
+    --border:rgba(255,255,255,0.09); --border-strong:rgba(255,255,255,0.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.5;}
+  [lang="hi"]{font-family:'Noto Sans Devanagari','Inter',system-ui,sans-serif;}
+  button{font-family:inherit;cursor:pointer;color:inherit;}
+  :focus-visible{outline:2px solid var(--mint);outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;} }
+
+  .lab-top{max-width:480px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .wordmark{font-weight:800;font-size:1rem;letter-spacing:-.01em;}
+  .lab-back-row{max-width:480px;margin:0 auto;padding:10px 16px 0;}
+  .lab-back{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ink-soft);text-decoration:none;padding:6px 0;}
+  .lab-back:hover{color:var(--ink);}
+  .lab-back .bk{color:var(--ink-faint);font-weight:600;}
+  html[data-sl="es"] .lab-back .bk.hi, html[data-sl="hi"] .lab-back .bk.es{display:none;}
+  .wordmark small{display:block;font-weight:700;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);}
+  .lang2-toggle{display:inline-flex;background:var(--surface);border:1px solid var(--border-strong);border-radius:999px;padding:3px;gap:2px;}
+  .lang2-btn{border:none;background:none;color:var(--ink-soft);font-size:.72rem;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.02em;}
+  .lang2-btn.active{background:var(--mint);color:#0A100D;}
+  #lab{max-width:480px;margin:12px auto 48px;padding:0 16px;}
+
+  /* second-language line used everywhere: English first, chosen language underneath */
+  .ss-en{display:block;}
+  .ss-sl{display:block;color:var(--ink-soft);font-size:.88em;font-weight:500;margin-top:2px;}
+
+  .ss-card{background:var(--surface);border:1px solid var(--border-strong);border-radius:22px;overflow:hidden;}
+  .ss-art{display:block;width:100%;height:auto;background:#0d2233;}
+  .ss-pad{padding:18px 18px 20px;}
+  .ss-kicker{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);}
+  .ss-kicker .ss-sl{color:var(--ink-faint);font-size:1em;font-weight:700;margin-top:0;}
+  .ss-h1{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:6px 0 4px;}
+  .ss-h1 .ss-sl{font-size:.62em;font-weight:600;letter-spacing:0;margin-top:4px;}
+  .ss-sub{color:var(--ink);font-size:.92rem;margin:10px 0 14px;}
+  .ss-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+  .ss-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:.72rem;color:var(--ink-soft);font-weight:600;}
+  .ss-chip .ss-en,.ss-chip .ss-sl{display:inline;}
+  .ss-chip .ss-sl::before{content:" / ";}
+
+  .ss-btn{display:block;width:100%;border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:.98rem;background:var(--mint);color:#0A100D;text-align:center;}
+  .ss-btn .ss-sl{color:#0A100D;opacity:.72;font-size:.78em;font-weight:700;}
+  .ss-btn:hover{filter:brightness(1.06);}
+  .ss-btn.alt{background:var(--surface-2);color:var(--ink);border:1px solid var(--border-strong);}
+  .ss-btn.alt .ss-sl{color:var(--ink-soft);opacity:1;}
+  .ss-btn[disabled]{opacity:.38;pointer-events:none;}
+  .ss-row{display:flex;gap:10px;}
+  .ss-row .ss-btn{flex:1;}
+  .ss-pack-btn{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid var(--border-strong);background:var(--surface-2);border-radius:14px;padding:11px 14px;font-weight:700;font-size:.85rem;}
+  .ss-pack-btn svg{width:26px;height:26px;flex:0 0 26px;}
+  .ss-pack-count{margin-left:auto;font-weight:800;color:var(--amber);font-size:.9rem;}
+  .ss-pack-btn .ss-sl{font-size:.8em;margin-top:0;}
+  .ss-pack-btn .lbl{text-align:left;}
+
+  .ss-chap-list{margin-top:18px;display:grid;gap:8px;}
+  .ss-chap{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;}
+  .ss-chap .num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;background:var(--mint);color:#0A100D;}
+  .ss-chap.locked{opacity:.62;}
+  .ss-chap.locked .num{background:var(--surface-2);color:var(--ink-faint);border:1px solid var(--border-strong);}
+  .ss-chap .t{font-weight:700;font-size:.88rem;}
+  .ss-chap .t .ss-sl{font-weight:500;font-size:.8em;}
+  .ss-chap .st{margin-left:auto;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);text-align:right;}
+  .ss-chap .st .ss-sl{font-size:1em;font-weight:700;}
+  .ss-chap.done .st{color:var(--mint);}
+  .ss-foot{font-size:.68rem;color:var(--ink-faint);margin-top:16px;line-height:1.5;}
+  .ss-foot .ss-sl{font-size:1em;color:var(--ink-faint);}
+
+  /* ----- story player ----- */
+  .ss-topbar{display:flex;align-items:center;gap:10px;padding:12px 14px 10px;background:var(--surface);}
+  .ss-progress{flex:1;display:flex;gap:3px;}
+  .ss-seg{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;}
+  .ss-seg.on{background:var(--mint);}
+  .ss-seg.cur{background:var(--amber);}
+  .ss-x{border:0;background:var(--surface-2);width:30px;height:30px;border-radius:50%;font-size:1rem;line-height:1;color:var(--ink-soft);}
+  .ss-stage{position:relative;}
+  .ss-zone{position:absolute;top:0;bottom:0;width:38%;background:none;border:0;opacity:0;}
+  .ss-zone.l{left:0;} .ss-zone.r{right:0;width:62%;}
+  .ss-text{padding:16px 18px 6px;min-height:150px;animation:ssIn .35s ease both;}
+  @keyframes ssIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .ss-who{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;}
+  .ss-who i{display:inline-block;width:10px;height:10px;border-radius:50%;}
+  .ss-who.rosa{color:var(--mint);} .ss-who.rosa i{background:var(--mint);}
+  .ss-who.dev{color:var(--amber);} .ss-who.dev i{background:var(--amber);}
+  .ss-who.nar{color:var(--sky);} .ss-who.nar i{background:var(--sky);}
+  .ss-line{font-size:1.08rem;font-weight:600;line-height:1.4;}
+  .ss-line .ss-sl{font-size:.86em;margin-top:6px;}
+  .ss-nar .ss-line{font-weight:500;}
+  .ss-nav{display:flex;flex-wrap:wrap;gap:10px;padding:12px 18px 18px;}
+  .ss-nav .full{flex:1 1 100%;order:-1;}
+  .ss-nav .ss-btn{min-width:0;width:auto;flex:1 1 0;}
+  .ss-nav .ss-btn.back{flex:0 0 38%;}
+  .ss-nav .ss-btn.full{flex:1 1 100%;}
+  .ss-nav .ss-btn{padding:13px 14px;}
+  .ss-nav .back{flex:0 0 38%;}
+  .ss-hint{text-align:center;font-size:.64rem;color:var(--ink-faint);letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px;}
+
+  .ss-qn{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+  .ss-qn .ss-sl{display:inline;font-size:1em;font-weight:700;color:var(--ink-faint);}
+  .ss-qn .ss-sl::before{content:" / ";}
+  .ss-choices{display:grid;gap:10px;margin-top:14px;}
+  .ss-choice{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:14px;padding:12px 14px;font-weight:800;font-size:.92rem;transition:transform .12s,border-color .12s,background .12s;}
+  .ss-choice:hover{border-color:var(--mint);}
+  .ss-choice svg{flex:0 0 30px;width:30px;height:30px;}
+  .ss-choice .ss-sl{font-size:.8em;font-weight:600;margin-top:0;}
+  .ss-choice .sub{display:block;font-size:.74rem;font-weight:600;color:var(--ink-soft);margin-top:1px;}
+  .ss-choice .sub .ss-sl{font-size:1em;}
+  .ss-choice.right{border-color:var(--mint);background:var(--mint-dim);}
+  .ss-choice.dim{opacity:.4;pointer-events:none;}
+  .ss-choice.shake{animation:ssShake .4s;border-color:#D9614A;background:#301A15;}
+  @keyframes ssShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  .ss-fb{display:none;margin-top:12px;font-size:.86rem;line-height:1.45;}
+  .ss-fb.show{display:block;animation:ssIn .3s both;}
+  .ss-fb.ok{color:var(--mint);} .ss-fb.no{color:#F0907E;}
+  .ss-fb .ss-sl{color:inherit;opacity:.82;font-size:.92em;}
+  .ss-lists{display:grid;gap:12px;margin-top:10px;}
+  .ss-list{border-radius:14px;padding:11px 13px;font-size:.8rem;line-height:1.4;}
+  .ss-list.legal{background:var(--mint-dim);border:1px solid rgba(111,224,166,.4);}
+  .ss-list.biz{background:var(--amber-dim);border:1px solid rgba(232,184,75,.4);}
+  .ss-list h4{margin:0 0 6px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;}
+  .ss-list h4 .ss-sl{display:inline;font-size:1em;text-transform:none;letter-spacing:0;font-weight:600;}
+  .ss-list h4 .ss-sl::before{content:" / ";}
+  .ss-list.legal h4{color:var(--mint);} .ss-list.biz h4{color:var(--amber);}
+  .ss-list ul{margin:0;padding-left:16px;} .ss-list li{margin:3px 0;}
+  .ss-list li .ss-sl{font-size:.9em;}
+  .ss-tip{margin-top:12px;font-size:.84rem;color:var(--amber);}
+  .ss-tip .ss-sl{color:var(--ink-soft);}
+  .ss-opt{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:11px 13px;margin-top:9px;}
+  .ss-opt b{display:block;font-size:.88rem;}
+  .ss-opt b .ss-sl{font-weight:600;font-size:.86em;}
+  .ss-opt p{margin:4px 0 0;font-size:.8rem;color:var(--ink);line-height:1.4;}
+  .ss-opt p .ss-sl{font-size:.92em;}
+  .ss-opt.warn{border-color:rgba(232,184,75,.5);}
+
+  .ss-chap.play{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;}
+  .ss-chap.play:hover{border-color:var(--mint);}
+  .ss-opt ul{margin:6px 0 0;padding-left:18px;font-size:.82rem;}
+  .ss-opt li{margin:4px 0;}
+  .ss-opt li b{display:inline;font-size:inherit;}
+
+  .lab-right{display:flex;align-items:center;gap:8px;}
+  .icon-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink-soft);display:inline-flex;align-items:center;justify-content:center;padding:0;}
+  .icon-btn svg{width:17px;height:17px;}
+  .icon-btn.on{color:var(--mint);border-color:var(--mint);}
+  .ss-x svg{width:16px;height:16px;display:block;margin:auto;}
+  .ss-listen{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.78rem;}
+  .ss-listen svg{width:16px;height:16px;color:var(--mint);}
+  .ss-listen .ss-en,.ss-listen .ss-sl{display:inline;margin:0;}
+  .ss-listen .ss-sl::before{content:" / ";}
+  .vrow{margin-top:14px;}
+  .vrow label{display:block;font-weight:800;font-size:.86rem;margin-bottom:6px;}
+  .vrow label .ss-sl{display:inline;font-weight:600;}
+  .vrow label .ss-sl::before{content:" / ";}
+  .vline{display:flex;gap:8px;}
+  .vline select{flex:1;min-width:0;background:var(--surface-2);color:var(--ink);border:1px solid var(--border-strong);border-radius:12px;padding:10px;font:inherit;font-size:.84rem;}
+  .vline .ss-btn{width:auto;flex:0 0 auto;padding:10px 14px;font-size:.84rem;}
+  .vline .ss-btn .ss-sl{display:none;}
+
+  .sp-bar{display:flex;height:22px;border-radius:11px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--border-strong);}
+  .sp-r{background:var(--mint);transition:width .12s;} .sp-d{background:var(--amber);flex:1;}
+  .sp-lab{display:flex;justify-content:space-between;font-weight:800;font-size:.86rem;margin-bottom:10px;}
+  .sp-lab .r{color:var(--mint);} .sp-lab .d{color:var(--amber);}
+  .ss-range{width:100%;margin:6px 0 14px;accent-color:var(--mint);height:32px;}
+  .vs-bar{position:relative;height:22px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border-strong);overflow:hidden;margin:10px 0 4px;}
+  .vs-fill{position:absolute;left:0;top:0;bottom:0;background:var(--mint);transition:width .12s;}
+  .vs-cliff{position:absolute;left:25%;top:0;bottom:0;border-left:2px dashed var(--amber);}
+  .vs-scale{display:flex;justify-content:space-between;font-size:.66rem;color:var(--ink-faint);margin-bottom:8px;}
+  .vs-n{font-weight:800;font-size:1.05rem;color:var(--amber);margin:2px 0 0;}
+  .ib-big{font-size:2.6rem;font-weight:900;color:var(--amber);line-height:1.1;margin:8px 0;}
+  .ss-sub2{font-size:.84rem;color:var(--ink-soft);margin-top:4px;}
+
+  /* ----- animations in the art ----- */
+  .ss-steam{animation:ssSteam 2.6s ease-in-out infinite;transform-origin:50% 100%;}
+  .ss-steam.b{animation-delay:.9s;}
+  @keyframes ssSteam{0%{opacity:0;transform:translateY(4px) scaleY(.8);}40%{opacity:.7;}100%{opacity:0;transform:translateY(-10px) scaleY(1.2);}}
+  .ss-bob{animation:ssBob 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%;}
+  @keyframes ssBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .ss-talk{animation:ssTalk .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%;}
+  @keyframes ssTalk{from{transform:scaleY(.55)}to{transform:scaleY(1.1)}}
+  .ss-blink{animation:ssBlink 4.2s infinite;transform-box:fill-box;transform-origin:50% 50%;}
+  @keyframes ssBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  .ss-twinkle{animation:ssTw 3s ease-in-out infinite;}
+  @keyframes ssTw{0%,100%{opacity:.35}50%{opacity:1}}
+  .ss-paper{animation:ssPaper .7s cubic-bezier(.2,.9,.3,1.2) both;transform-box:fill-box;transform-origin:50% 50%;}
+  @keyframes ssPaper{from{opacity:0;transform:translateY(-40px) rotate(-6deg)}to{opacity:1;transform:none}}
+  .ss-stamp{animation:ssStamp .45s .55s cubic-bezier(.2,1.4,.4,1) both;transform-box:fill-box;transform-origin:50% 50%;}
+  @keyframes ssStamp{from{opacity:0;transform:scale(2.4) rotate(-26deg)}to{opacity:1;transform:scale(1) rotate(-12deg)}}
+  .ss-pop{animation:ssPop .5s 1s both;transform-box:fill-box;transform-origin:50% 50%;}
+  @keyframes ssPop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+
+  /* ----- backpack modal ----- */
+  .ss-modal{position:fixed;inset:0;background:rgba(0,0,0,.66);display:none;align-items:flex-end;justify-content:center;z-index:50;}
+  .ss-modal.show{display:flex;}
+  .ss-sheet{width:100%;max-width:480px;max-height:88vh;overflow:auto;background:var(--surface);border:1px solid var(--border-strong);border-radius:22px 22px 0 0;padding:18px;animation:ssUp .3s ease both;}
+  @keyframes ssUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .ss-sheet h3{margin:0;font-size:1.1rem;font-weight:800;}
+  .ss-sheet h3 .ss-sl{font-size:.7em;font-weight:600;}
+  .ss-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0;}
+  .ss-slot{aspect-ratio:1;border-radius:14px;border:1px dashed var(--border-strong);background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:1.3rem;color:var(--ink-faint);font-weight:800;padding:4px;text-align:center;}
+  .ss-slot.got{border:1px solid var(--mint);background:var(--mint-dim);color:var(--mint);}
+  .ss-slot.got svg{width:28px;height:28px;}
+  .ss-slot small{font-size:.56rem;font-weight:700;line-height:1.1;color:var(--ink);}
+  .ss-doc{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:.84rem;}
+  .ss-doc b{display:block;font-size:.92rem;}
+  .ss-doc b .ss-sl{font-weight:600;font-size:.86em;}
+  .ss-doc p{margin:6px 0 0;line-height:1.45;}
+  .ss-doc p .ss-sl{font-size:.92em;}
+  .ss-mystery{color:var(--ink-soft);}
+</style>
+</head>
+<body>
+<div class="lab-top">
+  <div class="wordmark">FinLit Bilingüe<small>Story Lab</small></div>
+  <div class="lab-right">
+    <button class="icon-btn on" id="voiceBtn" type="button" aria-label="Voice on or off" aria-pressed="true" hidden></button>
+    <button class="icon-btn" id="voiceCfg" type="button" aria-label="Voice settings" hidden></button>
+    <div class="lang2-toggle" role="group" aria-label="Second language">
+      <button class="lang2-btn" data-lang="es" type="button">ES</button>
+      <button class="lang2-btn" data-lang="hi" type="button">HI</button>
+    </div>
+  </div>
+</div>
+<div class="lab-back-row"><a class="lab-back" href="index.html#capital">&larr; Back to Learn / <span class="bk es">Volver a Aprender</span><span class="bk hi">सीखने पर वापस जाएँ</span></a></div>
+<main id="lab"></main>
+<div class="ss-modal" id="packModal" role="dialog" aria-modal="true" aria-labelledby="packTitle"><div class="ss-sheet" id="packSheet"></div></div>
+<div class="ss-modal" id="voiceModal" role="dialog" aria-modal="true" aria-labelledby="voiceTitle"><div class="ss-sheet" id="voiceSheet"></div></div>
+
+<script>
+(function(){
+  /* =========================================================
+     STRINGS. Every visible string is registered through S() so a
+     review sheet (English / Hindi / Spanish) can be generated from the data.
+     ========================================================= */
+  var ALL = [];
+  function S(where, en, es, hi){ var o = {en:en, es:es, hi:hi}; ALL.push({where:where, en:en, es:es, hi:hi}); return o; }
+
+  var UI = {
+    start:   S('Button','Start the story','Empezar la historia','कहानी शुरू करें'),
+    replay:  S('Button','Play again','Jugar de nuevo','फिर से खेलें'),
+    cont:    S('Button','Continue','Continuar','आगे बढ़ें'),
+    back:    S('Button','Back','Atrás','पीछे'),
+    close:   S('Button','Close','Cerrar','बंद करें'),
+    tap:     S('Hint','Tap to continue','Toca para continuar','आगे बढ़ने के लिए टैप करें'),
+    chapter: S('Label','Chapter','Capítulo','अध्याय'),
+    soon:    S('Label','Coming soon','Próximamente','जल्द आ रहा है'),
+    ready:   S('Label','Ready','Listo','तैयार'),
+    done:    S('Label','Completed','Completado','पूरा हुआ'),
+    packBtn: S('Backpack','Paperwork backpack','Mochila de documentos','दस्तावेज़ों का बैकपैक'),
+    collected: S('Backpack','Collected!','¡Conseguido!','मिल गया!'),
+    openPack:S('Button','Open backpack','Abrir la mochila','बैकपैक खोलें'),
+    toChap:  S('Button','Back to chapters','Volver a los capítulos','अध्यायों पर वापस'),
+    nextCh:  S('Button','Next chapter','Siguiente capítulo','अगला अध्याय'),
+    question:S('Label','Question','Pregunta','सवाल'),
+    mystery: S('Backpack','Mystery document','Documento misterioso','रहस्यमय दस्तावेज़'),
+    mysteryTxt: S('Backpack','Finish more chapters to discover what goes here.','Termina más capítulos para descubrir qué va aquí.','यहाँ क्या आता है, यह जानने के लिए और अध्याय पूरे करें।'),
+    tryAgain:S('Wrong-answer hint','Not quite. Try the other one.','Todavía no. Prueba la otra opción.','नहीं। दूसरा विकल्प आज़माएँ।'),
+    legalBtn:S('Choice button','Legal question','Pregunta legal','कानूनी सवाल'),
+    legalSub:S('Choice button','Bring it to a lawyer','Llévala a un abogado','वकील के पास ले जाएँ'),
+    bizBtn:  S('Choice button','Business decision','Decisión de negocio','व्यवसाय का फ़ैसला'),
+    bizSub:  S('Choice button','Rosa and Dev decide','La toman Rosa y Dev','रोज़ा और देव तय करें'),
+    contStory:S('Button','Continue the story','Continuar la historia','कहानी जारी रखें'),
+    locked:  S('Label','Locked','Bloqueado','लॉक है'),
+    vOn:     S('Voice','Voice on','Voz activada','आवाज़ चालू'),
+    vOff:    S('Voice','Voice off','Voz desactivada','आवाज़ बंद'),
+    listen:  S('Voice','Listen','Escuchar','सुनें'),
+    voices:  S('Voice','Voices','Voces','आवाज़ें'),
+    vTest:   S('Voice','Test','Probar','जाँचें'),
+    vAuto:   S('Voice','Automatic','Automática','अपने-आप'),
+    vNote:   S('Voice','Voices come from your device. If one sounds wrong, pick another here. Only the English text is read aloud.','Las voces vienen de tu dispositivo. Si alguna no suena bien, elige otra aquí. Solo se lee en voz alta el texto en inglés.','आवाज़ें आपके डिवाइस से आती हैं। अगर कोई आवाज़ ठीक न लगे, तो यहाँ दूसरी चुनें। सिर्फ़ अंग्रेज़ी पाठ ही बोलकर सुनाया जाता है।'),
+    vNone:   S('Voice','No English voice was found on this device.','No se encontró ninguna voz en inglés en este dispositivo.','इस डिवाइस पर अंग्रेज़ी आवाज़ नहीं मिली।'),
+    rosa:    S('Speaker name','Rosa','Rosa','रोज़ा'),
+    dev:     S('Speaker name','Dev','Dev','देव'),
+    story:   S('Speaker name','Story','Historia','कहानी'),
+    soonTxt: S('Disclaimer','A simplified story for learning, not legal advice. Don\'t skip legal help: a licensed attorney can advise on your situation. Fees and rules vary.','Una historia simplificada para aprender, no es asesoría legal. No omitas la ayuda legal: un abogado con licencia puede asesorarte en tu situación. Los honorarios y las reglas varían.','सीखने के लिए एक सरल कहानी, कानूनी सलाह नहीं। कानूनी मदद को न छोड़ें: लाइसेंस प्राप्त वकील आपकी स्थिति पर सलाह दे सकता है। फीस और नियम अलग-अलग होते हैं।')
+  };
+
+  var HOME = {
+    kicker: S('Entry card','Capital Raising','Obtención de Capital','पूंजी जुटाना'),
+    title:  S('Entry card','Rosa & Dev\'s Startup Story','La historia de Rosa y Dev','रोज़ा और देव की स्टार्टअप कहानी'),
+    sub:    S('Entry card','Learn the paperwork behind starting a business, one short chapter at a time. Collect every document in your backpack.','Aprende los documentos detrás de abrir un negocio, un capítulo corto a la vez. Reúne cada documento en tu mochila.','व्यवसाय शुरू करने के पीछे के दस्तावेज़ एक-एक छोटे अध्याय में सीखें। हर दस्तावेज़ को अपने बैकपैक में इकट्ठा करें।'),
+    chip1:  S('Entry card','About 3 minutes','Unos 3 minutos','लगभग 3 मिनट'),
+    chip2:  S('Entry card','Plus a game','Y un juego','और एक खेल'),
+    chapters: S('Entry card','The journey','El recorrido','यात्रा')
+  };
+
+  var CHAPTERS = [
+    {id:1, title:S('Chapter title','The Lawyer Question','La pregunta del abogado','वकील का सवाल')},
+    {id:2, title:S('Chapter title (placeholder)','What shape should our company be?','¿Qué forma debería tener nuestra empresa?','हमारी कंपनी किस रूप में हो?')},
+    {id:3, title:S('Chapter title (placeholder)','Slicing the pie','Repartir el pastel','हिस्सेदारी का बँटवारा')},
+    {id:4, title:S('Chapter title (placeholder)','The business plan and pitch deck','El plan de negocio y la presentación para inversionistas','बिज़नेस प्लान और पिच डेक')},
+    {id:5, title:S('Chapter title (placeholder)','Raising money: SAFE or note?','Conseguir dinero: ¿SAFE o nota convertible?','पैसे जुटाना: SAFE या कन्वर्टिबल नोट?')},
+    {id:6, title:S('Chapter title (placeholder)','The term sheet','La hoja de términos','टर्म शीट')}
+  ];
+
+  var DOCS = [
+    {id:'engagement', sh:'Engagement letter',
+     name:S('Backpack item','Engagement letter','Carta de encargo','इंगेजमेंट लेटर (वकील के साथ सेवा-समझौता)'),
+     desc:S('Backpack item','A short written agreement with your lawyer: what they will do and how you will pay. Get it before work begins.','Un acuerdo escrito breve con tu abogado: qué hará y cómo le pagarás. Obtenlo antes de que empiece el trabajo.','आपके वकील के साथ एक छोटा लिखित समझौता: वे क्या करेंगे और आप कैसे भुगतान करेंगे। काम शुरू होने से पहले इसे ले लें।')},
+    {id:'articles', sh:'Articles',
+     name:S('Backpack item','Articles of Organization / Incorporation','Artículos de organización / constitución','आर्टिकल्स ऑफ़ ऑर्गनाइज़ेशन / इनकॉर्पोरेशन (कंपनी बनाने का सरकारी दाख़िला)'),
+     desc:S('Backpack item','The document you file with the state to officially create your company. An LLC files "Articles of Organization"; a corporation files "Articles of Incorporation" or a "Certificate of Incorporation". It is a public record.','El documento que presentas ante el estado para crear oficialmente tu empresa. Una LLC presenta "artículos de organización"; una corporación presenta "acta constitutiva" o "certificado de constitución". Es un registro público.','वह दस्तावेज़ जिसे आप राज्य सरकार के पास फ़ाइल करते हैं, ताकि आपकी कंपनी आधिकारिक रूप से बन जाए। एलएलसी "आर्टिकल्स ऑफ़ ऑर्गनाइज़ेशन" फ़ाइल करती है; कॉर्पोरेशन "आर्टिकल्स ऑफ़ इनकॉर्पोरेशन" या "सर्टिफ़िकेट ऑफ़ इनकॉर्पोरेशन" फ़ाइल करता है। यह सार्वजनिक रिकॉर्ड होता है, यानी कोई भी इसे देख सकता है।')},
+    {id:'opagr', sh:'Operating Agreement',
+     name:S('Backpack item','Operating Agreement / Bylaws','Acuerdo operativo / Estatutos','ऑपरेटिंग एग्रीमेंट / बायलॉज़ (आंतरिक नियमावली)'),
+     desc:S('Backpack item','The company\'s internal rulebook: who owns what, who makes decisions, how profits are shared, and how owners join or leave. LLCs use an operating agreement; corporations use bylaws. A lawyer can tailor it to you.','El reglamento interno de la empresa: quién es dueño de qué, quién decide, cómo se reparten las ganancias y cómo entran o salen los dueños. Las LLC usan un acuerdo operativo; las corporaciones, estatutos. Un abogado puede adaptarlo a tu caso.','कंपनी की आंतरिक नियमावली: किसके पास क्या हिस्सा है, फ़ैसले कौन लेता है, मुनाफ़ा कैसे बँटता है और मालिक कैसे जुड़ते या अलग होते हैं। एलएलसी में ऑपरेटिंग एग्रीमेंट होता है; कॉर्पोरेशन में बायलॉज़। वकील इसे आपके हिसाब से तैयार कर सकता है।')}
+  ];
+  var CHDOCS = {1:['engagement'], 2:['articles','opagr']};
+  var TOTAL_SLOTS = 8;
+
+  /* ---------- Chapter 1 beats ---------- */
+  var QS = [
+    {a:'legal', q:S('Game item','Which type of company should we form?','¿Qué tipo de empresa deberíamos formar?','हमें किस तरह की कंपनी बनानी चाहिए?'),
+     why:S('Answer reason','This choice affects your taxes and how much of your own money is at risk, so it is one for a lawyer.','Esta decisión afecta tus impuestos y cuánto de tu dinero personal queda en riesgo, así que es para un abogado.','यह चुनाव आपके कर और आपके निजी पैसों के जोखिम को प्रभावित करता है, इसलिए यह वकील का काम है।')},
+    {a:'biz', q:S('Game item','What color should our logo be?','¿De qué color será nuestro logo?','हमारे लोगो का रंग क्या हो?'),
+     why:S('Answer reason','Picking a color is a design choice, not a legal question.','Elegir un color es una decisión de diseño, no una pregunta legal.','रंग चुनना डिज़ाइन का फ़ैसला है, कानूनी सवाल नहीं।')},
+    {a:'legal', q:S('Game item','Can we protect our business name and secret recipe?','¿Podemos proteger el nombre del negocio y nuestra receta secreta?','क्या हम अपने व्यवसाय के नाम और खास रेसिपी को सुरक्षित कर सकते हैं?'),
+     why:S('Answer reason','Protecting names and ideas is specialized work, called intellectual property (IP) law.','Proteger nombres e ideas es un trabajo especializado, llamado derecho de propiedad intelectual (PI).','नाम और विचारों की सुरक्षा विशेष काम है, जिसे बौद्धिक संपदा (IP) कानून कहते हैं।')},
+    {a:'legal', q:S('Game item','A written agreement between Rosa and Dev about who owns what','Un acuerdo por escrito entre Rosa y Dev sobre quién es dueño de qué','रोज़ा और देव के बीच लिखित समझौता कि किसके पास क्या हिस्सा होगा'),
+     why:S('Answer reason','Put it in writing early, with a lawyer\'s help, to prevent painful fights later.','Ponerlo por escrito desde el inicio, con ayuda de un abogado, evita conflictos dolorosos después.','शुरू में ही वकील की मदद से इसे लिखित रूप में तय करने से बाद के कड़वे झगड़ों से बचाव होता है।')},
+    {a:'biz', q:S('Game item','Which day should we post on social media?','¿Qué día publicamos en redes sociales?','सोशल मीडिया पर किस दिन पोस्ट करें?'),
+     why:S('Answer reason','That is a marketing decision for the founders.','Es una decisión de mercadeo de los fundadores.','यह संस्थापकों का मार्केटिंग से जुड़ा फ़ैसला है।')},
+    {a:'legal', q:S('Game item','A contract for our first employee','El contrato de nuestro primer empleado','हमारे पहले कर्मचारी का अनुबंध'),
+     why:S('Answer reason','Employment agreements have legal rules that are easy to get wrong.','Los contratos laborales tienen reglas legales fáciles de pasar por alto.','रोज़गार अनुबंधों के कानूनी नियम होते हैं जिनमें चूक करना आसान है।')}
+  ];
+
+  var BEATS = [
+    {t:'say', scene:'cart', who:null, moods:{rosa:'happy',dev:'happy'},
+     text:S('Story','Rosa and Dev sell tea and churros from a cart. Business is good, so Rosa wants to make it official.','Rosa y Dev venden té y churros desde un carrito. El negocio va bien, así que Rosa quiere formalizarlo.','रोज़ा और देव एक ठेले पर चाय और चुरोस बेचते हैं। काम अच्छा चल रहा है, इसलिए रोज़ा इसे औपचारिक रूप देना चाहती है।')},
+    {t:'say', scene:'cart', who:'dev', moods:{rosa:'neutral',dev:'grumpy'},
+     text:S('Dialogue','A lawyer? That\'s expensive. Let\'s skip it.','¿Un abogado? Es caro. Mejor no.','वकील? वो तो महंगा होता है। रहने दो।')},
+    {t:'say', scene:'cart', who:'rosa', moods:{rosa:'worried',dev:'neutral'},
+     text:S('Dialogue','And if one mistake costs us the cart?','¿Y si un error nos cuesta el carrito?','और अगर एक गलती से हमारा ठेला चला गया तो?')},
+    {t:'say', scene:'cart', who:'dev', moods:{rosa:'neutral',dev:'thinking'},
+     text:S('Dialogue','Okay... but how do we make the most of the money?','Está bien... pero ¿cómo aprovechamos mejor el dinero?','ठीक है... पर पैसे का सबसे अच्छा इस्तेमाल कैसे करें?')},
+    {t:'say', scene:'office', who:null, moods:{rosa:'determined'},
+     text:S('Story','Rosa decides the legal work is not something to skip. But lawyers charge for their time, often hundreds of dollars an hour, so she prepares first: which of their questions are legal ones?','Rosa decide que el trabajo legal no es algo que se deba omitir. Pero los abogados cobran por su tiempo, a menudo cientos de dólares por hora, así que primero se prepara: ¿cuáles de sus preguntas son legales?','रोज़ा तय करती है कि कानूनी काम को छोड़ना ठीक नहीं है। लेकिन वकील अपने समय के पैसे लेते हैं, अक्सर सैकड़ों डॉलर प्रति घंटा, इसलिए वह पहले तैयारी करती है: उनके कौन-से सवाल कानूनी हैं?')}
+  ];
+  QS.forEach(function(q,i){ BEATS.push({t:'sort', scene:'office', set:'lb', idx:i, of:QS.length, q:q}); });
+  BEATS.push({t:'summary', scene:'office'});
+  BEATS.push({t:'where1', scene:'office'});
+  BEATS.push({t:'where2', scene:'office'});
+  BEATS.push({t:'collect', scene:'collect'});
+  var BEATS1 = BEATS;
+
+  /* ================= CHAPTER 2: What shape should our company be? ================= */
+  var SI = {
+    stateL: S('Choice button','Filed with the state','Se presenta ante el estado','राज्य में दाख़िल होता है'),
+    stateS: S('Choice button','Public record','Registro público','सार्वजनिक रिकॉर्ड'),
+    insideL:S('Choice button','Kept inside the company','Se guarda dentro de la empresa','कंपनी के अंदर रखा जाता है'),
+    insideS:S('Choice button','Private rules','Reglas privadas','निजी नियम')
+  };
+  var SHP = {
+    title: S('Company shapes','Three common ways to set up a business','Tres formas comunes de organizar un negocio','व्यवसाय शुरू करने के तीन आम तरीके'),
+    n1: S('Company shapes','Sole proprietorship (not a separate legal entity)','Empresa de propietario único (sin entidad jurídica aparte)','एकल स्वामित्व (अलग कानूनी इकाई नहीं)'),
+    t1: S('Company shapes','Simplest and cheapest to start, but the business is not legally separate from you. Business debts can reach your personal assets.','Lo más simple y barato para empezar, pero el negocio no está legalmente separado de ti. Las deudas del negocio pueden alcanzar tus bienes personales.','शुरू करना सबसे सरल और सस्ता, पर व्यवसाय कानूनी रूप से आपसे अलग नहीं माना जाता। व्यवसाय का कर्ज़ आपकी निजी संपत्ति तक पहुँच सकता है।'),
+    n2: S('Company shapes','LLC (limited liability company)','LLC (sociedad de responsabilidad limitada)','एलएलसी (सीमित देयता कंपनी)'),
+    t2: S('Company shapes','Protects your personal assets in most cases. Flexible rules. Profits usually "pass through" to the owners\' own tax returns.','En la mayoría de los casos protege tus bienes personales. Reglas flexibles. Las ganancias normalmente "pasan" a las declaraciones de impuestos de los dueños.','ज़्यादातर मामलों में आपकी निजी संपत्ति को सुरक्षित रखती है। नियम लचीले होते हैं। मुनाफ़ा आमतौर पर सीधे मालिकों के अपने कर रिटर्न में जुड़ जाता है (इसे "पास-थ्रू" कहते हैं)।'),
+    n3: S('Company shapes','Corporation (C corp)','Corporación (C corp)','कॉर्पोरेशन (सी कॉर्प)'),
+    t3: S('Company shapes','Also protects your personal assets. Owners hold shares of stock, and the company pays its own tax. Investors often expect this form.','También protege tus bienes personales. Los dueños tienen acciones y la empresa paga sus propios impuestos. Los inversionistas suelen esperar esta forma.','यह भी आपकी निजी संपत्ति को सुरक्षित रखता है। मालिकों के पास शेयर होते हैं और कंपनी अपना कर खुद भरती है। निवेशक अक्सर यही रूप अपेक्षित मानते हैं।'),
+    note: S('Company shapes','There are other forms too, such as partnerships and S corporations. A lawyer and an accountant can compare them for your plans.','Hay otras formas, como las sociedades y las corporaciones S. Un abogado y un contador pueden compararlas según tus planes.','अन्य रूप भी हैं, जैसे साझेदारी और एस कॉर्पोरेशन। वकील और अकाउंटेंट आपकी योजनाओं के हिसाब से इनकी तुलना कर सकते हैं।')
+  };
+  var SQ2 = [
+    {a:'state', q:S('Game item','The company\'s official name, and a contact for legal papers','El nombre oficial de la empresa y un contacto para recibir documentos legales','कंपनी का आधिकारिक नाम और कानूनी कागज़ात पाने के लिए एक संपर्क'),
+     why:S('Answer reason','The state needs a name and a contact for legal papers (called a "registered agent") to register the company.','El estado necesita un nombre y un contacto para documentos legales (llamado "agente registrado") para registrar la empresa.','कंपनी को पंजीकृत करने के लिए राज्य को एक नाम और कानूनी कागज़ात के लिए संपर्क (जिसे "रजिस्टर्ड एजेंट" कहते हैं) चाहिए।')},
+    {a:'inside', q:S('Game item','How profits are shared among the owners','Cómo se reparten las ganancias entre los dueños','मालिकों के बीच मुनाफ़ा कैसे बँटेगा'),
+     why:S('Answer reason','Owners agree on this among themselves, in the operating agreement or bylaws.','Los dueños lo acuerdan entre ellos, en el acuerdo operativo o los estatutos.','मालिक यह आपस में तय करते हैं, ऑपरेटिंग एग्रीमेंट या बायलॉज़ में।')},
+    {a:'state', q:S('Game item','Articles of Organization (LLC) or Articles of Incorporation (corporation)','Artículos de organización (LLC) o acta constitutiva (corporación)','आर्टिकल्स ऑफ़ ऑर्गनाइज़ेशन (एलएलसी) या आर्टिकल्स ऑफ़ इनकॉर्पोरेशन (कॉर्पोरेशन)'),
+     why:S('Answer reason','This is the document that officially creates the company. Once the state accepts it, the company legally exists.','Este es el documento que crea oficialmente la empresa. Cuando el estado lo acepta, la empresa existe legalmente.','यही वह दस्तावेज़ है जो कंपनी को आधिकारिक रूप से बनाता है। राज्य के स्वीकार करते ही कंपनी कानूनी रूप से अस्तित्व में आ जाती है।')},
+    {a:'inside', q:S('Game item','What happens if Dev wants to leave the business someday','Qué pasa si algún día Dev quiere dejar el negocio','अगर कभी देव व्यवसाय छोड़ना चाहे तो क्या होगा'),
+     why:S('Answer reason','Planning for an owner leaving is best done early, in writing, with a lawyer\'s help.','Conviene planificar la salida de un dueño desde el inicio, por escrito y con ayuda de un abogado.','किसी मालिक के जाने की योजना शुरू में ही, लिखित रूप में और वकील की मदद से बनाना सबसे अच्छा है।')}
+  ];
+  var S2 = {
+    h:   S('Names recap','Every company starts with two documents','Toda empresa empieza con dos documentos','हर कंपनी दो दस्तावेज़ों से शुरू होती है'),
+    r1:  S('Names recap','1. Filed with the state: this creates the company','1. Se presenta ante el estado: esto crea la empresa','1. राज्य में दाख़िल होता है: इससे कंपनी बनती है'),
+    r2:  S('Names recap','2. Kept inside the company: the owners\' rulebook','2. Se guarda dentro de la empresa: las reglas de los dueños','2. कंपनी के अंदर रखा जाता है: मालिकों की नियमावली'),
+    llc: S('Names recap','LLC','LLC','एलएलसी'),
+    corp:S('Names recap','Corporation','Corporación','कॉर्पोरेशन'),
+    an:  S('Names recap','Articles of Organization','Artículos de organización','आर्टिकल्स ऑफ़ ऑर्गनाइज़ेशन'),
+    oa:  S('Names recap','Operating Agreement','Acuerdo operativo','ऑपरेटिंग एग्रीमेंट'),
+    ai:  S('Names recap','Articles of Incorporation (or Certificate of Incorporation)','Acta constitutiva (o certificado de constitución)','आर्टिकल्स ऑफ़ इनकॉर्पोरेशन (या सर्टिफ़िकेट ऑफ़ इनकॉर्पोरेशन)'),
+    bl:  S('Names recap','Bylaws','Estatutos','बायलॉज़ (आंतरिक नियम)'),
+    qh:  S('Questions recap','Questions for your lawyer and accountant','Preguntas para tu abogado y tu contador','अपने वकील और अकाउंटेंट के लिए सवाल'),
+    q1:  S('Questions recap','Which shape fits our plans?','¿Qué forma encaja con nuestros planes?','हमारी योजनाओं के लिए कौन-सा रूप ठीक है?'),
+    q2:  S('Questions recap','How will we be taxed?','¿Cómo pagaremos impuestos?','हमारा कर कैसे लगेगा?'),
+    q3:  S('Questions recap','What changes if we add investors?','¿Qué cambia si sumamos inversionistas?','निवेशक जुड़ने पर क्या बदलेगा?')
+  };
+  var BEATS2 = [
+    {t:'say', scene:'office', who:null, moods:{rosa:'worried',dev:'worried'},
+     text:S('Story','At the lawyer\'s office, Rosa and Dev learn something that worries them. Their business is not a separate legal entity, so a business debt or lawsuit can reach their own savings.','En la oficina del abogado, Rosa y Dev se enteran de algo que los preocupa. Su negocio no es una entidad jurídica aparte, así que una deuda o una demanda del negocio puede alcanzar sus ahorros personales.','वकील के दफ़्तर में रोज़ा और देव को एक चिंता की बात पता चलती है। उनका व्यवसाय कोई अलग कानूनी इकाई नहीं है, इसलिए व्यवसाय का कर्ज़ या मुकदमा उनकी निजी बचत तक पहुँच सकता है।')},
+    {t:'say', scene:'office', who:'dev', moods:{rosa:'worried',dev:'worried'},
+     text:S('Dialogue','Our savings, over a tea cart?!','¿Nuestros ahorros, por un carrito de té?','हमारी बचत, एक चाय के ठेले की वजह से डूब जाए?!')},
+    {t:'say', scene:'office', who:'rosa', moods:{rosa:'determined',dev:'neutral'},
+     text:S('Dialogue','That is why founders form a company: it is a separate legal entity that owns the business.','Por eso los fundadores crean una empresa: es una entidad jurídica aparte que es dueña del negocio.','इसीलिए संस्थापक कंपनी बनाते हैं: यह एक अलग कानूनी इकाई होती है, जो व्यवसाय की मालिक होती है।')},
+    {t:'shapes', scene:'office'},
+    {t:'say', scene:'office', who:'rosa', moods:{rosa:'determined',dev:'neutral'},
+     text:S('Dialogue','Choosing a shape depends on more than taxes. If we want investors someday, that matters too. Let\'s ask the lawyer and an accountant before we choose.','Elegir la forma depende de más que los impuestos. Si algún día queremos inversionistas, eso también cuenta. Preguntemos al abogado y a un contador antes de elegir.','रूप चुनना सिर्फ़ कर पर निर्भर नहीं करता। अगर कभी निवेशक चाहिए, तो वह भी मायने रखता है। चुनने से पहले वकील और अकाउंटेंट से पूछ लेते हैं।')},
+    {t:'say', scene:'office', who:null, moods:{rosa:'happy',dev:'happy'},
+     text:S('Story','Once the company exists, keep its money separate from your own, in its own bank account. Mixing them can put your personal protection at risk. Lawyers call this "piercing the veil".','Una vez creada la empresa, mantén su dinero separado del tuyo, en su propia cuenta bancaria. Mezclarlos puede poner en riesgo tu protección personal. Los abogados lo llaman "levantar el velo corporativo".','कंपनी बनने के बाद उसका पैसा अपने पैसे से अलग रखें, उसके अपने बैंक खाते में। दोनों को मिलाने से आपकी निजी सुरक्षा खतरे में पड़ सकती है। वकील इसे "पियर्सिंग द वेल" (कॉर्पोरेट आवरण हटाना) कहते हैं।')},
+    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'happy'},
+     text:S('Story','Time to make it official. A company is created by filing papers with the state. Then the owners write their own rulebook. Which item goes where?','Hora de formalizarlo. Una empresa se crea presentando documentos ante el estado. Luego los dueños redactan sus propias reglas. ¿Qué elemento va dónde?','अब इसे औपचारिक बनाने का समय है। कंपनी राज्य में कागज़ात दाख़िल करके बनती है। फिर मालिक अपने नियम लिखते हैं। कौन-सी चीज़ कहाँ जाती है?')}
+  ];
+  SQ2.forEach(function(q,i){ BEATS2.push({t:'sort', scene:'office', moods:{rosa:'determined',dev:'neutral'}, set:'si', idx:i, of:SQ2.length, q:q}); });
+  BEATS2.push({t:'summary2', scene:'office'});
+  BEATS2.push({t:'collect', scene:'collect'});
+
+  /* ================= CHAPTER 3: Slicing the pie ================= */
+  DOCS.push({id:'founders', sh:'Founder agreement',
+    name:S('Backpack item','Founder Stock Purchase and Restriction Agreement','Acuerdo de compra y restricción de acciones de los fundadores','फ़ाउंडर स्टॉक परचेज़ एंड रिस्ट्रिक्शन एग्रीमेंट (संस्थापकों के शेयर का समझौता)'),
+    desc:S('Backpack item','A written agreement that records how many shares each founder gets, how they vest, and what happens to unvested shares if a founder leaves. Corporations use it; an LLC records similar terms in its operating agreement. A lawyer drafts it.','Un acuerdo escrito que registra cuántas acciones recibe cada fundador, cómo se adquieren gradualmente y qué pasa con las acciones no adquiridas si un fundador se va. Lo usan las corporaciones; una LLC registra términos similares en su acuerdo operativo. Lo redacta un abogado.','एक लिखित समझौता जिसमें दर्ज होता है कि हर संस्थापक को कितने शेयर मिलते हैं, वे कैसे धीरे-धीरे अर्जित होते हैं, और अगर कोई संस्थापक छोड़ दे तो अनर्जित शेयरों का क्या होगा। कॉर्पोरेशन इसका उपयोग करती हैं; एलएलसी इसी तरह की शर्तें अपने ऑपरेटिंग एग्रीमेंट में दर्ज करती है। इसे वकील तैयार करता है।')});
+  CHDOCS[3] = ['founders'];
+  var DN = {
+    doneL: S('Choice button','Already done','Ya está hecho','पहले ही हो चुका'),
+    doneS: S('Choice button','Recognize it now','Se reconoce desde ya','अभी मान्यता दें'),
+    comeL: S('Choice button','Still to come','Falta por hacer','आगे होना बाकी'),
+    comeS: S('Choice button','Earn it over time','Se gana con el tiempo','समय के साथ कमाएँ')
+  };
+  var SQ3 = [
+    {a:'done', q:S('Game item','Dev built the cart and tested the recipe','Dev construyó el carrito y probó la receta','देव ने ठेला बनाया और रेसिपी आज़माई'),
+     why:S('Answer reason','Work already done is real value, so it can be recognized in the split from day one.','El trabajo ya hecho es valor real, por lo que puede reconocerse en el reparto desde el primer día.','जो काम हो चुका है वह असली मूल्य है, इसलिए बँटवारे में उसे पहले दिन से माना जा सकता है।')},
+    {a:'come', q:S('Game item','Working full time for the next four years','Trabajar a tiempo completo durante los próximos cuatro años','अगले चार साल तक पूरा समय काम करना'),
+     why:S('Answer reason','A promise about the future is earned over time, which is what vesting is for.','Una promesa sobre el futuro se gana con el tiempo, y para eso sirve el "vesting" (adquisición gradual).','भविष्य का वादा समय के साथ कमाया जाता है, और इसी के लिए "वेस्टिंग" होती है।')},
+    {a:'done', q:S('Game item','Rosa quit her job to focus on the business','Rosa dejó su trabajo para dedicarse al negocio','रोज़ा ने व्यवसाय पर ध्यान देने के लिए अपनी नौकरी छोड़ दी'),
+     why:S('Answer reason','A sacrifice already made can count as a contribution.','Un sacrificio ya hecho puede contar como aporte.','जो त्याग पहले ही किया जा चुका है, वह योगदान माना जा सकता है।')},
+    {a:'come', q:S('Game item','Opening a second cart next spring','Abrir un segundo carrito la próxima primavera','अगली बसंत में दूसरा ठेला खोलना'),
+     why:S('Answer reason','It has not happened yet, so it should be earned if and when it does.','Todavía no ocurre, así que debe ganarse si llega a ocurrir.','यह अभी हुआ नहीं है, इसलिए जब और अगर यह होगा तभी इसे कमाया जाना चाहिए।')}
+  ];
+  var SP = {
+    t:    S('Split game','Try a split: who owns how much?','Prueba un reparto: ¿quién es dueño de cuánto?','एक बँटवारा आज़माएँ: किसके पास कितना?'),
+    h:    S('Split game','Drag the slider.','Mueve el control deslizante.','स्लाइडर को खिसकाएँ।'),
+    eq:   S('Split game','Equal shares are simple. But they ignore differences in what each person brings.','Partes iguales son simples. Pero ignoran las diferencias en lo que aporta cada uno.','बराबर हिस्से सरल होते हैं। पर वे इस फ़र्क को नज़रअंदाज़ करते हैं कि हर व्यक्ति क्या लेकर आता है।'),
+    small:S('Split game','A small difference. Both of you should be able to say why.','Una diferencia pequeña. Ambos deberían poder explicar por qué.','थोड़ा-सा अंतर। आप दोनों बता पाएँ कि ऐसा क्यों।'),
+    big:  S('Split game','A big gap. Make sure the reason is clear and both of you agree to it.','Una brecha grande. Asegúrense de que la razón sea clara y de que ambos estén de acuerdo.','बड़ा अंतर। पक्का करें कि वजह साफ़ हो और आप दोनों इस पर सहमत हों।'),
+    all:  S('Split game','There is no single right answer. Whatever you choose, agree on it and write it down with a lawyer.','No hay una única respuesta correcta. Elijas lo que elijas, pónganse de acuerdo y déjenlo por escrito con un abogado.','कोई एक सही जवाब नहीं है। जो भी चुनें, आपस में सहमत हों और वकील की मदद से लिखित रूप में दर्ज करें।')
+  };
+  var VS = {
+    t:   S('Vesting game','Vesting: you earn your shares over time.','Vesting: ganas tus acciones con el tiempo.','वेस्टिंग: आप अपने शेयर समय के साथ कमाते हैं।'),
+    ex:  S('Vesting game','A common example: 4 years with a 1-year "cliff". Nothing is earned before the cliff. At the cliff, the first quarter is earned at once, then a little more each month.','Un ejemplo común: 4 años con un "cliff" (periodo de espera) de 1 año. No se gana nada antes del cliff. En el cliff se gana el primer cuarto de una vez, y luego un poco más cada mes.','एक आम उदाहरण: 4 साल, जिसमें 1 साल की "क्लिफ़" (शुरुआती प्रतीक्षा अवधि) हो। क्लिफ़ से पहले कुछ नहीं मिलता। क्लिफ़ पर पहली चौथाई एक साथ मिलती है, फिर हर महीने थोड़ा और।'),
+    q:   S('Vesting game','If Dev leaves after this many months:','Si Dev se va después de esta cantidad de meses:','अगर देव इतने महीनों के बाद छोड़ दे:'),
+    mo:  S('Vesting game','months','meses','महीने'),
+    keep:S('Vesting game','Dev keeps {p}% of his shares.','Dev conserva {p}% de sus acciones.','देव के पास अपने {p}% शेयर रहेंगे।'),
+    back:S('Vesting game','The company can usually buy back the rest, often at the original price.','La empresa normalmente puede recomprar el resto, a menudo al precio original.','कंपनी आमतौर पर बाकी वापस खरीद सकती है, अक्सर मूल कीमत पर।'),
+    note:S('Vesting game','The exact schedule can be negotiated. Your lawyer can help you choose one.','El calendario exacto se puede negociar. Tu abogado puede ayudarte a elegir uno.','सटीक समय-सारणी पर बातचीत की जा सकती है। आपका वकील इसे चुनने में मदद कर सकता है।')
+  };
+  var IB = {
+    t:   S('Tax deadline','The 83(b) election: a tax deadline','La elección 83(b): un plazo de impuestos','83(b) चुनाव: कर से जुड़ी एक समय-सीमा'),
+    big: S('Tax deadline','30 days','30 días','30 दिन'),
+    tx:  S('Tax deadline','When shares are earned over time, the IRS may tax you as they vest. A form called an 83(b) election can change how that works. It must be filed within 30 days after you receive the shares, and the deadline is strict.','Cuando las acciones se ganan con el tiempo, el IRS puede gravarte a medida que se consolidan. Un formulario llamado elección 83(b) puede cambiar cómo funciona esto. Debe presentarse dentro de los 30 días posteriores a recibir las acciones, y el plazo es estricto.','जब शेयर समय के साथ कमाए जाते हैं, तो आईआरएस उन पर कर लगा सकता है जैसे-जैसे वे अर्जित होते हैं। 83(b) चुनाव नाम का फ़ॉर्म इस पर असर डाल सकता है। इसे शेयर मिलने के 30 दिनों के भीतर दाख़िल करना होता है, और यह समय-सीमा सख़्त है।'),
+    ask: S('Tax deadline','Ask your lawyer and accountant right away whether you need one.','Pregunta de inmediato a tu abogado y a tu contador si necesitas una.','अपने वकील और अकाउंटेंट से तुरंत पूछें कि क्या आपको इसकी ज़रूरत है।')
+  };
+  var S3 = {
+    h:  S('Founder agreement recap','The founder agreement puts it in writing','El acuerdo de fundadores lo deja por escrito','संस्थापक समझौता इसे लिखित रूप देता है'),
+    a:  S('Founder agreement recap','Who owns how much','Quién es dueño de cuánto','किसके पास कितना हिस्सा'),
+    b:  S('Founder agreement recap','The vesting schedule','El calendario de vesting','वेस्टिंग की समय-सारणी'),
+    c:  S('Founder agreement recap','What happens if a founder leaves','Qué pasa si un fundador se va','अगर कोई संस्थापक छोड़ दे तो क्या होगा'),
+    d:  S('Founder agreement recap','That the business ideas and work belong to the company','Que las ideas y el trabajo del negocio pertenecen a la empresa','कि व्यवसाय के विचार और काम कंपनी के हैं'),
+    q1: S('Questions recap','How should we split ownership?','¿Cómo deberíamos repartir la propiedad?','हम हिस्सेदारी कैसे बाँटें?'),
+    q2: S('Questions recap','What vesting schedule fits us?','¿Qué calendario de vesting nos conviene?','हमारे लिए कौन-सी वेस्टिंग समय-सारणी ठीक रहेगी?'),
+    q3: S('Questions recap','Do we need an 83(b) election, and by when?','¿Necesitamos una elección 83(b) y para cuándo?','क्या हमें 83(b) चुनाव की ज़रूरत है, और कब तक?')
+  };
+  var BEATS3 = [
+    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'neutral'},
+     text:S('Story','The company exists. Now comes a question that is easy to put off and hard to fix later: who owns how much?','La empresa ya existe. Ahora viene una pregunta fácil de posponer y difícil de arreglar después: ¿quién es dueño de cuánto?','कंपनी अब बन चुकी है। अब वह सवाल आता है जिसे टालना आसान है और बाद में सुधारना मुश्किल: किसके पास कितना हिस्सा?')},
+    {t:'say', scene:'office', who:'dev', moods:{rosa:'neutral',dev:'happy'},
+     text:S('Dialogue','We both work hard. Let\'s just split it 50/50.','Los dos trabajamos duro. Dividamos 50/50 y listo.','हम दोनों मेहनत करते हैं। बस 50/50 बाँट लेते हैं।')},
+    {t:'say', scene:'office', who:'rosa', moods:{rosa:'thinking',dev:'neutral'},
+     text:S('Dialogue','Maybe. But I quit my job first, and you put in more of the starting cash. Is equal the same as fair?','Tal vez. Pero yo dejé mi trabajo primero, y tú pusiste más del dinero inicial. ¿Igual es lo mismo que justo?','शायद। लेकिन मैंने पहले अपनी नौकरी छोड़ी, और शुरुआती पैसा तुमने ज़्यादा लगाया। क्या बराबर होना ही न्यायसंगत होना है?')},
+    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'thinking'},
+     text:S('Story','Rosa suggests a way to think about it: what has already been done, and what is still to come?','Rosa propone una forma de pensarlo: ¿qué ya está hecho y qué falta por venir?','रोज़ा इसे सोचने का एक तरीका बताती है: क्या पहले ही हो चुका है, और आगे क्या होना बाकी है?')}
+  ];
+  SQ3.forEach(function(q,i){ BEATS3.push({t:'sort', scene:'office', moods:{rosa:'determined',dev:'neutral'}, set:'dn', idx:i, of:SQ3.length, q:q}); });
+  BEATS3.push({t:'split', scene:'office', moods:{rosa:'thinking',dev:'thinking'}});
+  BEATS3.push({t:'say', scene:'office', who:'dev', moods:{rosa:'neutral',dev:'worried'},
+     text:S('Dialogue','What if I get tired of this in a year and leave? Do I still keep my half?','Y si me canso de esto en un año y me voy, ¿me quedo igual con mi mitad?','अगर मैं एक साल में थककर छोड़ दूँ, तो क्या मेरा आधा हिस्सा फिर भी मेरा रहेगा?')});
+  BEATS3.push({t:'say', scene:'office', who:'rosa', moods:{rosa:'determined',dev:'neutral'},
+     text:S('Dialogue','That would feel unfair to the person who stays. The fix is called vesting.','Eso se sentiría injusto para quien se queda. La solución se llama "vesting" (adquisición gradual).','यह उस व्यक्ति के साथ अन्याय लगेगा जो रुकता है। इसका हल "वेस्टिंग" है।')});
+  BEATS3.push({t:'vest', scene:'office', moods:{rosa:'thinking',dev:'thinking'}});
+  BEATS3.push({t:'info', scene:'office', moods:{rosa:'worried',dev:'neutral'}});
+  BEATS3.push({t:'summary3', scene:'office', moods:{rosa:'happy',dev:'happy'}});
+  BEATS3.push({t:'collect', scene:'collect'});
+
+  /* ================= CHAPTER 4: The business plan and pitch deck ================= */
+  DOCS.push({id:'bplan', sh:'Business plan',
+    name:S('Backpack item','Business plan and financial model','Plan de negocio y modelo financiero','बिज़नेस प्लान और फ़ाइनेंशियल मॉडल'),
+    desc:S('Backpack item','The detailed written document: what the business does, how it makes money, the customers and competitors, the risks, and how much money is needed. A financial model with clearly labeled assumptions backs up the numbers.','El documento escrito detallado: qué hace el negocio, cómo gana dinero, los clientes y competidores, los riesgos y cuánto dinero se necesita. Un modelo financiero con supuestos claramente indicados respalda los números.','विस्तृत लिखित दस्तावेज़: व्यवसाय क्या करता है, पैसा कैसे कमाता है, ग्राहक और प्रतिस्पर्धी कौन हैं, जोखिम क्या हैं, और कितने पैसों की ज़रूरत है। साफ़ लिखी गई मान्यताओं वाला फ़ाइनेंशियल मॉडल इन आँकड़ों का आधार बनता है।')});
+  DOCS.push({id:'deck', sh:'Pitch deck',
+    name:S('Backpack item','Pitch deck','Presentación para inversionistas (pitch deck)','पिच डेक (निवेशकों के सामने प्रस्तुति)'),
+    desc:S('Backpack item','A short presentation that tells the story: the problem, your solution, what is already working, the market, the competition, the team, how you make money, and what you are asking for. It gets investors interested; the business plan holds the details.','Una presentación corta que cuenta la historia: el problema, tu solución, lo que ya funciona, el mercado, la competencia, el equipo, cómo ganas dinero y qué estás pidiendo. Despierta el interés de los inversionistas; el plan de negocio guarda los detalles.','एक छोटी प्रस्तुति जो कहानी बताती है: समस्या, आपका समाधान, अब तक क्या काम कर रहा है, बाज़ार, प्रतिस्पर्धा, टीम, आप पैसा कैसे कमाते हैं, और आप क्या माँग रहे हैं। यह निवेशकों की रुचि जगाती है; बिज़नेस प्लान में विवरण होता है।')});
+  CHDOCS[4] = ['bplan','deck'];
+  var PD = {
+    planL: S('Choice button','Business plan','Plan de negocio','बिज़नेस प्लान'),
+    planS: S('Choice button','Detailed and written','Detallado y por escrito','विस्तृत और लिखित'),
+    deckL: S('Choice button','Pitch deck','Presentación (pitch deck)','पिच डेक'),
+    deckS: S('Choice button','Short and visual','Corta y visual','छोटा और दृश्य')
+  };
+  var RO = {
+    realL: S('Choice button','Realistic','Realista','यथार्थवादी'),
+    realS: S('Choice button','Investors can trust it','Los inversionistas pueden confiar','निवेशक इस पर भरोसा कर सकते हैं'),
+    optL:  S('Choice button','Too optimistic','Demasiado optimista','बहुत ज़्यादा आशावादी'),
+    optS:  S('Choice button','Investors will doubt it','Los inversionistas dudarán','निवेशक इस पर शक करेंगे')
+  };
+  var SQ4 = [
+    {a:'plan', q:S('Game item','A forecast of costs and sales, month by month, for the next three years','Una proyección de costos y ventas, mes a mes, para los próximos tres años','अगले तीन साल के लिए, महीने-दर-महीने, लागत और बिक्री का अनुमान'),
+     why:S('Answer reason','Detailed numbers belong in the business plan and its financial model.','Los números detallados van en el plan de negocio y su modelo financiero.','विस्तृत आँकड़े बिज़नेस प्लान और उसके फ़ाइनेंशियल मॉडल में होते हैं।')},
+    {a:'deck', q:S('Game item','One slide that shows the problem customers face','Una diapositiva que muestra el problema que enfrentan los clientes','एक स्लाइड जो ग्राहकों की समस्या दिखाती है'),
+     why:S('Answer reason','The deck is short, so it opens with the problem on one clear slide.','La presentación es corta, así que empieza con el problema en una diapositiva clara.','पिच डेक छोटा होता है, इसलिए वह एक साफ़ स्लाइड में समस्या से शुरू होता है।')},
+    {a:'plan', q:S('Game item','The list of assumptions behind every number','La lista de supuestos detrás de cada número','हर आँकड़े के पीछे की मान्यताओं की सूची'),
+     why:S('Answer reason','A plan writes its assumptions down and labels them, so others can check them.','Un plan escribe y rotula sus supuestos para que otros puedan revisarlos.','बिज़नेस प्लान अपनी मान्यताएँ लिखकर साफ़ चिह्नित करता है, ताकि दूसरे उन्हें जाँच सकें।')},
+    {a:'deck', q:S('Game item','A short story that makes an investor want a meeting','Una historia corta que hace que un inversionista quiera una reunión','एक छोटी कहानी जो निवेशक को मिलने के लिए उत्सुक करे'),
+     why:S('Answer reason','The deck\'s job is to spark interest. The plan answers the detailed questions afterwards.','La función de la presentación es despertar interés. El plan responde las preguntas detalladas después.','पिच डेक का काम रुचि जगाना है। विस्तृत सवालों के जवाब बाद में बिज़नेस प्लान देता है।')}
+  ];
+  var SQ5 = [
+    {a:'opt', q:S('Game item','The second cart sells as much as the first one from day one','El segundo carrito vende tanto como el primero desde el primer día','दूसरा ठेला पहले दिन से उतना ही बेचता है जितना पहला'),
+     why:S('Answer reason','New locations usually take time to build up customers.','Los lugares nuevos suelen tardar en conseguir clientes.','नई जगहों पर ग्राहक बनने में आमतौर पर समय लगता है।')},
+    {a:'real', q:S('Game item','Costs are forecast month by month for the next three years','Los costos se proyectan mes a mes para los próximos tres años','अगले तीन साल की लागत का अनुमान महीने-दर-महीने लगाया गया है'),
+     why:S('Answer reason','Investors like a monthly forecast that looks several years ahead.','A los inversionistas les gusta una proyección mensual que mire varios años hacia adelante.','निवेशकों को ऐसा मासिक अनुमान पसंद आता है जो कई साल आगे तक देखता हो।')},
+    {a:'opt', q:S('Game item','Our sales will be bigger than everything people in town spend on snacks','Nuestras ventas serán mayores que todo lo que la gente del pueblo gasta en botanas','हमारी बिक्री उससे ज़्यादा होगी जितना शहर के लोग कुल मिलाकर नाश्ते पर खर्च करते हैं'),
+     why:S('Answer reason','Sales cannot be larger than the whole market.','Las ventas no pueden ser mayores que todo el mercado.','बिक्री पूरे बाज़ार से बड़ी नहीं हो सकती।')},
+    {a:'real', q:S('Game item','The costs include permits, insurance and accounting','Los costos incluyen permisos, seguros y contabilidad','लागत में परमिट, बीमा और हिसाब-किताब का खर्च शामिल है'),
+     why:S('Answer reason','Everyday costs are easy to forget, and leaving them out makes the plan look better than it is.','Los costos cotidianos son fáciles de olvidar, y omitirlos hace que el plan parezca mejor de lo que es.','रोज़मर्रा के खर्च भूलना आसान है, और उन्हें छोड़ने से योजना असल से बेहतर दिखती है।')}
+  ];
+  var PL = {
+    t: S('Business plan','A business plan answers the questions investors will ask','Un plan de negocio responde las preguntas que harán los inversionistas','बिज़नेस प्लान उन सवालों के जवाब देता है जो निवेशक पूछेंगे'),
+    i1:S('Business plan','What do we do, and where are we today?','¿Qué hacemos y en qué punto estamos hoy?','हम क्या करते हैं, और आज कहाँ खड़े हैं?'),
+    i2:S('Business plan','How do we make money?','¿Cómo ganamos dinero?','हम पैसा कैसे कमाते हैं?'),
+    i3:S('Business plan','Who are our customers, and who are our competitors?','¿Quiénes son nuestros clientes y quiénes nuestros competidores?','हमारे ग्राहक कौन हैं, और प्रतिस्पर्धी कौन हैं?'),
+    i4:S('Business plan','What could go wrong, and how will we handle it?','¿Qué podría salir mal y cómo lo manejaremos?','क्या गड़बड़ हो सकती है, और हम उसे कैसे सँभालेंगे?'),
+    i5:S('Business plan','How much money do we need, and what will we spend it on?','¿Cuánto dinero necesitamos y en qué lo gastaremos?','हमें कितने पैसों की ज़रूरत है, और हम उन्हें किस पर खर्च करेंगे?')
+  };
+  var DK = {
+    t: S('Pitch deck','A pitch deck tells the story in a few slides','Una presentación cuenta la historia en pocas diapositivas','पिच डेक कुछ ही स्लाइडों में कहानी बताता है'),
+    i1:S('Pitch deck','The problem customers have','El problema que tienen los clientes','ग्राहकों की समस्या'),
+    i2:S('Pitch deck','Our solution','Nuestra solución','हमारा समाधान'),
+    i3:S('Pitch deck','What is already working (called "traction")','Lo que ya funciona (se llama "tracción")','अब तक जो काम कर रहा है (जिसे "ट्रैक्शन" कहते हैं)'),
+    i4:S('Pitch deck','How big the market is','Qué tan grande es el mercado','बाज़ार कितना बड़ा है'),
+    i5:S('Pitch deck','The competition, and why we will win','La competencia y por qué ganaremos','प्रतिस्पर्धा, और हम क्यों जीतेंगे'),
+    i6:S('Pitch deck','The team','El equipo','टीम'),
+    i7:S('Pitch deck','How we make money','Cómo ganamos dinero','हम पैसा कैसे कमाते हैं'),
+    i8:S('Pitch deck','How much we are asking for, and what it will be used for','Cuánto pedimos y para qué se usará','हम कितना माँग रहे हैं, और उसका उपयोग किस लिए होगा'),
+    foot:S('Pitch deck','Keep it short and clear. The business plan holds the details.','Que sea corta y clara. El plan de negocio guarda los detalles.','इसे छोटा और साफ़ रखें। विवरण बिज़नेस प्लान में रहता है।')
+  };
+  var RW = {
+    t:   S('Runway game','How much should we ask for?','¿Cuánto deberíamos pedir?','हमें कितना माँगना चाहिए?'),
+    h:   S('Runway game','Running the second cart and the new kitchen should cost about $6,000 a month. Drag to choose how many months of money to ask for.','Operar el segundo carrito y la nueva cocina costará unos $6,000 al mes. Mueve el control para elegir cuántos meses de dinero pedir.','दूसरे ठेले और नई रसोई को चलाने का खर्च लगभग $6,000 प्रति माह होगा। स्लाइडर खिसकाकर चुनें कि कितने महीनों के पैसे माँगने हैं।'),
+    low: S('Runway game','Short. If sales start slower than planned, you could run out before your next goal.','Corto. Si las ventas arrancan más lento de lo previsto, podrían quedarse sin dinero antes de su próxima meta.','कम। अगर बिक्री उम्मीद से धीमी शुरू हुई, तो अगले लक्ष्य से पहले पैसे ख़त्म हो सकते हैं।'),
+    mid: S('Runway game','A balance: some cushion, without asking for much more than you need.','Un equilibrio: algo de margen, sin pedir mucho más de lo necesario.','संतुलन: कुछ गुंजाइश, पर ज़रूरत से बहुत ज़्यादा माँगे बिना।'),
+    high:S('Runway game','More cushion, but a bigger ask usually means giving investors more of the company.','Más margen, pero pedir más normalmente significa darles a los inversionistas más parte de la empresa.','ज़्यादा गुंजाइश, पर बड़ी माँग का आमतौर पर मतलब है निवेशकों को कंपनी का ज़्यादा हिस्सा देना।'),
+    all: S('Runway game','There is no perfect number. Show how you calculated it, and explain what the money will be used for.','No hay un número perfecto. Muestra cómo lo calculaste y explica para qué se usará el dinero.','कोई परफ़ेक्ट संख्या नहीं होती। दिखाएँ कि आपने इसकी गणना कैसे की, और बताएँ कि पैसा किस काम आएगा।')
+  };
+  var S4 = {
+    h:  S('Plan and deck recap','Two tools for two jobs','Dos herramientas para dos trabajos','दो काम के लिए दो औज़ार'),
+    r1: S('Plan and deck recap','Business plan: the detailed document with numbers, assumptions and risks','Plan de negocio: el documento detallado con números, supuestos y riesgos','बिज़नेस प्लान: आँकड़ों, मान्यताओं और जोखिमों वाला विस्तृत दस्तावेज़'),
+    r2: S('Plan and deck recap','Pitch deck: the short story that gets investors interested','Presentación (pitch deck): la historia corta que despierta el interés de los inversionistas','पिच डेक: वह छोटी कहानी जो निवेशकों की रुचि जगाती है'),
+    q1: S('Questions recap','What can we say to investors, and how should we say it?','¿Qué podemos decirles a los inversionistas y cómo debemos decirlo?','हम निवेशकों से क्या कह सकते हैं, और कैसे कहना चाहिए?'),
+    q2: S('Questions recap','Are our numbers and assumptions reasonable?','¿Son razonables nuestros números y supuestos?','क्या हमारे आँकड़े और मान्यताएँ उचित हैं?'),
+    q3: S('Questions recap','How much should we ask for?','¿Cuánto deberíamos pedir?','हमें कितना माँगना चाहिए?')
+  };
+  var BEATS4 = [
+    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'neutral'},
+     text:S('Story','The company exists, and the owners have agreed on their shares. To bring in money from investors, Rosa and Dev must explain the business clearly.','La empresa ya existe y los dueños acordaron sus acciones. Para atraer dinero de inversionistas, Rosa y Dev deben explicar el negocio con claridad.','कंपनी बन चुकी है, और मालिकों ने अपने हिस्से तय कर लिए हैं। निवेशकों से पैसा लाने के लिए रोज़ा और देव को अपना व्यवसाय साफ़ तरीके से समझाना होगा।')},
+    {t:'say', scene:'office', who:'dev', moods:{rosa:'neutral',dev:'thinking'},
+     text:S('Dialogue','Investors? We sell tea and churros. Why would anyone give us money?','¿Inversionistas? Vendemos té y churros. ¿Por qué nos darían dinero?','निवेशक? हम चाय और चुरोस बेचते हैं। कोई हमें पैसे क्यों देगा?')},
+    {t:'say', scene:'office', who:'rosa', moods:{rosa:'happy',dev:'neutral'},
+     text:S('Dialogue','Because we have a plan to grow: a second cart and a small kitchen. We just have to show it clearly.','Porque tenemos un plan para crecer: un segundo carrito y una cocina pequeña. Solo tenemos que mostrarlo con claridad.','क्योंकि हमारे पास बढ़ने की योजना है: दूसरा ठेला और एक छोटी रसोई। हमें बस उसे साफ़ तरीके से दिखाना है।')},
+    {t:'list', scene:'office', moods:{rosa:'determined',dev:'thinking'}, data:PL, n:5, key:'i'},
+    {t:'say', scene:'office', who:'rosa', moods:{rosa:'thinking',dev:'neutral'},
+     text:S('Dialogue','Plans are never exactly right. But making one forces us to think things through.','Los planes nunca son exactamente correctos. Pero hacer uno nos obliga a pensar bien las cosas.','योजनाएँ कभी बिल्कुल सही नहीं होतीं। पर योजना बनाने से हमें हर बात सोच-समझकर देखनी पड़ती है।')},
+    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'happy'},
+     text:S('Story','Rosa will need two things: a detailed business plan, and a short pitch deck. Which job belongs to which?','Rosa necesitará dos cosas: un plan de negocio detallado y una presentación corta. ¿Qué trabajo corresponde a cada una?','रोज़ा को दो चीज़ें चाहिए: एक विस्तृत बिज़नेस प्लान और एक छोटा पिच डेक। कौन-सा काम किसका है?')}
+  ];
+  SQ4.forEach(function(q,i){ BEATS4.push({t:'sort', scene:'office', moods:{rosa:'determined',dev:'neutral'}, set:'pd', idx:i, of:SQ4.length, q:q}); });
+  BEATS4.push({t:'list', scene:'office', moods:{rosa:'happy',dev:'happy'}, data:DK, n:8, key:'i', numbered:true, foot:DK.foot});
+  BEATS4.push({t:'say', scene:'office', who:null, moods:{rosa:'worried',dev:'thinking'},
+     text:S('Story','Investors read many plans. The ones they trust use careful numbers. Which of these sound realistic?','Los inversionistas leen muchos planes. En los que confían usan números cuidadosos. ¿Cuáles de estos suenan realistas?','निवेशक कई योजनाएँ पढ़ते हैं। जिन पर वे भरोसा करते हैं, उनमें सावधानी से लगाए गए आँकड़े होते हैं। इनमें से कौन-से यथार्थवादी लगते हैं?')});
+  SQ5.forEach(function(q,i){ BEATS4.push({t:'sort', scene:'office', moods:{rosa:'determined',dev:'neutral'}, set:'ro', idx:i, of:SQ5.length, q:q}); });
+  BEATS4.push({t:'runway', scene:'office', moods:{rosa:'thinking',dev:'thinking'}});
+  BEATS4.push({t:'say', scene:'office', who:'rosa', moods:{rosa:'determined',dev:'neutral'},
+     text:S('Dialogue','Before we share anything, our lawyer should read it. What we tell investors has to be accurate and not misleading.','Antes de compartir algo, nuestro abogado debe leerlo. Lo que les decimos a los inversionistas debe ser exacto y no engañoso.','कुछ भी साझा करने से पहले हमारे वकील को उसे पढ़ना चाहिए। हम निवेशकों से जो कहें, वह सही होना चाहिए और भ्रामक नहीं।')});
+  BEATS4.push({t:'summary4', scene:'office', moods:{rosa:'happy',dev:'happy'}});
+  BEATS4.push({t:'collect', scene:'collect'});
+  var CHBEATS = {1:BEATS1, 2:BEATS2, 3:BEATS3, 4:BEATS4};
+  var COLT = {
+    1:{title:null, next:null},
+    2:{title:S('Collect','Two more documents for your backpack!','¡Dos documentos más para tu mochila!','आपके बैकपैक के लिए दो और दस्तावेज़!'),
+       next:S('Collect','Next stop: slicing the pie. Who owns how much?','Próxima parada: repartir el pastel. ¿Quién es dueño de cuánto?','अगला पड़ाव: हिस्सेदारी का बँटवारा। किसके पास कितना हिस्सा?')}
+  };
+  COLT[3] = {title:S('Collect','One more document for your backpack!','¡Un documento más para tu mochila!','आपके बैकपैक के लिए एक और दस्तावेज़!'),
+       next:S('Collect','Next stop: the business plan and pitch deck.','Próxima parada: el plan de negocio y la presentación para inversionistas.','अगला पड़ाव: बिज़नेस प्लान और पिच डेक।')};
+  var SETS = {
+    dn:[{k:'done', lab:DN.doneL, sub:DN.doneS, col:'#6FE0A6', svg:'<path d="M6 17l7 7L26 9"/>'},
+        {k:'come', lab:DN.comeL, sub:DN.comeS, col:'#E8B84B', svg:'<path d="M9 5h14M9 27h14M10 5c0 7 12 7 12 11s-12 4-12 11M22 5c0 7-12 7-12 11"/>'}],
+    lb:[{k:'legal', lab:UI.legalBtn, sub:UI.legalSub, col:'#6FE0A6', svg:'<path d="M16 4v22M8 8h16M8 8l-4 9h8zM24 8l-4 9h8zM10 27h12"/>'},
+        {k:'biz', lab:UI.bizBtn, sub:UI.bizSub, col:'#E8B84B', svg:'<path d="M16 5a7 7 0 0 0-4 12.7V21h8v-3.3A7 7 0 0 0 16 5zM12 25h8M13 28h6"/>'}],
+    si:[{k:'state', lab:SI.stateL, sub:SI.stateS, col:'#7FB2E5', svg:'<path d="M4 13L16 5l12 8M7 13v11M13 13v11M19 13v11M25 13v11M4 27h24"/>'},
+        {k:'inside', lab:SI.insideL, sub:SI.insideS, col:'#6FE0A6', svg:'<rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14v-3a5 5 0 0 1 10 0v3"/>'}]
+  };
+
+  COLT[4] = {title:S('Collect','Two more documents for your backpack!','¡Dos documentos más para tu mochila!','आपके बैकपैक के लिए दो और दस्तावेज़!'),
+       next:S('Collect','Next stop: raising money. SAFE or convertible note?','Próxima parada: conseguir dinero. ¿SAFE o nota convertible?','अगला पड़ाव: पैसे जुटाना। SAFE या कन्वर्टिबल नोट?')};
+  SETS.pd = [{k:'plan', lab:PD.planL, sub:PD.planS, col:'#6FE0A6', svg:'<path d="M8 4h12l6 6v18H8zM20 4v6h6M12 16h10M12 21h10"/>'},
+             {k:'deck', lab:PD.deckL, sub:PD.deckS, col:'#E8B84B', svg:'<rect x="4" y="6" width="24" height="16" rx="2"/><path d="M16 22v5M10 27h12"/>'}];
+  SETS.ro = [{k:'real', lab:RO.realL, sub:RO.realS, col:'#6FE0A6', svg:'<circle cx="16" cy="16" r="11"/><path d="M11 16l4 4 7-8"/>'},
+             {k:'opt', lab:RO.optL, sub:RO.optS, col:'#E8B84B', svg:'<path d="M16 27V6M8 14l8-8 8 8"/>'}];
+
+  var SUM = {
+    h: S('Game finished','Rosa\'s list is ready: 4 legal questions for the lawyer and 2 business decisions for the founders.','La lista de Rosa está lista: 4 preguntas legales para el abogado y 2 decisiones de negocio para los fundadores.','रोज़ा की सूची तैयार है: वकील के लिए 4 कानूनी सवाल और संस्थापकों के लिए 2 व्यवसाय के फ़ैसले।'),
+    legal: S('Game finished','For the lawyer','Para el abogado','वकील के लिए'),
+    biz:   S('Game finished','For the founders','Para los fundadores','संस्थापकों के लिए'),
+    tip:   S('Tip','Tip: bring your list to the meeting, so the lawyer\'s time goes to real answers.','Consejo: lleva tu lista a la reunión para que el tiempo del abogado se use en respuestas reales.','सुझाव: बैठक में अपनी सूची साथ ले जाएँ, ताकि वकील का समय असली जवाबों में लगे।')
+  };
+  var WH = {
+    title: S('Where to find a lawyer','Where do you find a lawyer?','¿Dónde se encuentra un abogado?','वकील कहाँ मिलेगा?'),
+    bar:   S('Where to find a lawyer','Bar association referral service','Servicio de referencia del colegio de abogados','बार एसोसिएशन की रेफरल सेवा'),
+    barT:  S('Where to find a lawyer','Many local bar associations can connect you with a lawyer. Ask what the first meeting costs.','Muchos colegios de abogados locales pueden ponerte en contacto con un abogado. Pregunta cuánto cuesta la primera reunión.','कई स्थानीय बार एसोसिएशन आपको वकील से मिलवा सकते हैं। पूछें कि पहली मुलाकात की फीस क्या है।'),
+    clin:  S('Where to find a lawyer','Free or low-cost legal clinics','Clínicas jurídicas gratuitas o de bajo costo','मुफ़्त या कम लागत की कानूनी क्लिनिक'),
+    clinT: S('Where to find a lawyer','Some law schools and nonprofits help new founders, but most have rules: income, location, deadlines, limited space. Check before you count on one.','Algunas facultades de derecho y organizaciones sin fines de lucro ayudan a nuevos fundadores, pero casi todas tienen requisitos: ingresos, ubicación, fechas límite y cupos limitados. Verifica antes de contar con una.','कुछ लॉ स्कूल और गैर-लाभकारी संस्थाएँ नए संस्थापकों की मदद करती हैं, पर ज़्यादातर के नियम होते हैं: आय, स्थान, अंतिम तिथियाँ और सीमित जगह। भरोसा करने से पहले जाँच लें।'),
+    priv:  S('Where to find a lawyer','Private lawyer','Abogado particular','निजी वकील'),
+    privT: S('Where to find a lawyer','Fees vary a lot. Ask for a written fee estimate before work starts.','Los honorarios varían mucho. Pide un presupuesto por escrito antes de empezar.','फीस में बहुत अंतर होता है। काम शुरू होने से पहले लिखित अनुमान माँगें।'),
+    look:  S('What to look for','Look for: a good personality fit, fees you can afford, and experience in your industry.','Busca: buena química personal, honorarios que puedas pagar y experiencia en tu sector.','देखें: व्यक्तित्व का अच्छा मेल, आपकी पहुँच के भीतर फीस, और आपके उद्योग का अनुभव।'),
+    score: S('What to look for','Free mentors at SCORE can give business advice and help you find a lawyer, but they are not lawyers.','Los mentores gratuitos de SCORE pueden darte consejos de negocios y ayudarte a encontrar un abogado, pero no son abogados.','SCORE के मुफ़्त मेंटर व्यवसाय की सलाह दे सकते हैं और वकील खोजने में मदद कर सकते हैं, पर वे वकील नहीं हैं।')
+  };
+  var COL = {
+    title: S('Collect','You collected your first document!','¡Conseguiste tu primer documento!','आपको अपना पहला दस्तावेज़ मिल गया!'),
+    next:  S('Collect','Next stop: choosing the shape of your company.','Próxima parada: elegir la forma de tu empresa.','अगला पड़ाव: अपनी कंपनी का रूप चुनना।')
+  };
+  COLT[1] = COL;
+
+  /* =========================================================
+     STATE (own storage key, so nothing here touches the real app)
+     ========================================================= */
+  var KEY = 'finlitStoryLab';
+  var state = {lang:'es', docs:{}, done:{}, voice:{on:true, pick:{}}};
+  try{ var raw = localStorage.getItem(KEY); if(raw){ var p = JSON.parse(raw); if(p && typeof p === 'object'){ state.lang = (p.lang === 'hi') ? 'hi' : 'es'; state.docs = p.docs || {}; state.done = p.done || {}; if(p.ch1Done) state.done[1] = true; if(p.voice && typeof p.voice === 'object') state.voice = {on: p.voice.on !== false, pick: p.voice.pick || {}}; } } }catch(e){}
+  /* Follow the main FinLit page's second-language choice (same site, shared storage) */
+  var MAIN_KEY = 'finlitBilingueState';
+  try{ var mraw = localStorage.getItem(MAIN_KEY); if(mraw){ var mp = JSON.parse(mraw); if(mp && (mp.secondLang === 'es' || mp.secondLang === 'hi')) state.lang = mp.secondLang; } }catch(e){}
+  function syncMainLang(){ try{ var m = JSON.parse(localStorage.getItem(MAIN_KEY) || 'null'); if(m && typeof m === 'object'){ m.secondLang = state.lang; localStorage.setItem(MAIN_KEY, JSON.stringify(m)); } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} syncMainLang(); }
+
+  var view = 'home', beat = 0, answered = {}, curCh = 1, root = document.getElementById('lab');
+
+  function bi(o){ var sl = o[state.lang] || o.es; return '<span class="ss-en">'+o.en+'</span><span class="ss-sl" lang="'+state.lang+'">'+sl+'</span>'; }
+  function docCount(){ return Object.keys(state.docs).filter(function(k){ return state.docs[k]; }).length; }
+
+  /* =========================================================
+     ART (inline SVG, flat style, same palette as the app)
+     ========================================================= */
+  function bust(who, mood, speaking, x, y, scale, dim){
+    var rosa = who === 'rosa';
+    var skin = rosa ? '#C98E63' : '#B9784F', skinD = rosa ? '#B57A50' : '#A4673F';
+    var shirt = rosa ? '#6FE0A6' : '#E8B84B', shirtD = rosa ? '#3FB27A' : '#C79628';
+    var hair = '#1c1410';
+    var browL, browR, mouth;
+    var m = mood || 'neutral';
+    if(m === 'worried'){ browL = 'M46,66 L63,59'; browR = 'M77,59 L94,66'; mouth = 'M60,96 Q70,88 80,96'; }
+    else if(m === 'grumpy'){ browL = 'M46,58 L63,65'; browR = 'M77,65 L94,58'; mouth = 'M58,97 Q70,86 82,97'; }
+    else if(m === 'happy'){ browL = 'M47,61 Q55,56 63,60'; browR = 'M77,60 Q85,56 93,61'; mouth = 'M57,89 Q70,106 83,89 Z'; }
+    else if(m === 'thinking'){ browL = 'M46,56 Q55,52 63,57'; browR = 'M77,62 L94,62'; mouth = 'M60,94 Q68,90 82,92'; }
+    else if(m === 'determined'){ browL = 'M46,61 L63,62'; browR = 'M77,62 L94,61'; mouth = 'M59,91 Q70,97 81,91'; }
+    else { browL = 'M47,62 L63,61'; browR = 'M77,61 L93,62'; mouth = 'M61,93 L79,93'; }
+    var mouthEl = speaking
+      ? '<ellipse class="ss-talk" cx="70" cy="93" rx="8" ry="6" fill="#5a2a2a"/>'
+      : (m === 'happy' ? '<path d="'+mouth+'" fill="#fff" stroke="#3a1d1d" stroke-width="2" stroke-linejoin="round"/>' : '<path d="'+mouth+'" fill="none" stroke="#3a1d1d" stroke-width="3" stroke-linecap="round"/>');
+    var hairBack = rosa ? '<circle cx="70" cy="66" r="41" fill="'+hair+'"/><circle cx="70" cy="24" r="17" fill="'+hair+'"/>' : '';
+    var hairFront = rosa
+      ? '<path d="M33,64 C36,34 104,34 107,64 C94,50 46,50 33,64 Z" fill="'+hair+'"/>'
+      : '<path d="M33,66 C32,30 108,30 107,66 C98,50 42,50 33,66 Z" fill="'+hair+'"/>';
+    var glasses = rosa ? '' : '<circle cx="56" cy="74" r="11" fill="rgba(255,255,255,.08)" stroke="#1d1d1d" stroke-width="2.4"/><circle cx="84" cy="74" r="11" fill="rgba(255,255,255,.08)" stroke="#1d1d1d" stroke-width="2.4"/><path d="M67,74 L73,74" stroke="#1d1d1d" stroke-width="2.4"/>';
+    var apron = rosa ? '<path d="M44,170 L50,126 L90,126 L96,170 Z" fill="#F2F5EF" opacity=".92"/>' : '<path d="M52,122 L70,142 L88,122 Z" fill="'+shirtD+'"/>';
+    var earr = rosa ? '<circle cx="33" cy="84" r="3" fill="#E8B84B"/><circle cx="107" cy="84" r="3" fill="#E8B84B"/>' : '';
+    return '<g transform="translate('+x+','+y+') scale('+scale+')" opacity="'+(dim ? .8 : 1)+'"><g class="'+(speaking ? 'ss-bob' : '')+'">'+
+      hairBack+
+      '<path d="M8,172 C8,138 38,120 70,120 C102,120 132,138 132,172 Z" fill="'+shirt+'"/>'+
+      apron+
+      '<rect x="59" y="98" width="22" height="24" rx="8" fill="'+skinD+'"/>'+
+      '<circle cx="34" cy="76" r="7" fill="'+skinD+'"/><circle cx="106" cy="76" r="7" fill="'+skinD+'"/>'+earr+
+      '<circle cx="70" cy="70" r="37" fill="'+skin+'"/>'+
+      hairFront+
+      '<circle cx="50" cy="86" r="6" fill="#E07A6A" opacity=".28"/><circle cx="90" cy="86" r="6" fill="#E07A6A" opacity=".28"/>'+
+      '<g class="ss-blink"><circle cx="56" cy="74" r="3.4" fill="#1a1a1a"/><circle cx="84" cy="74" r="3.4" fill="#1a1a1a"/></g>'+
+      glasses+
+      '<path d="'+browL+'" stroke="'+hair+'" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="'+browR+'" stroke="'+hair+'" stroke-width="3.4" stroke-linecap="round" fill="none"/>'+
+      mouthEl+
+      '</g></g>';
+  }
+
+  function cartScene(){
+    var stripes = '', i, x;
+    for(i = 0; i < 8; i++){
+      x = 100 + i*25;
+      var col = (i % 2 === 0) ? '#6FE0A6' : '#EAF2EC';
+      stripes += '<rect x="'+x+'" y="78" width="25" height="26" fill="'+col+'"/><path d="M'+x+',104 a12.5,12.5 0 0 0 25,0 Z" fill="'+col+'"/>';
+    }
+    var bulbs = '', bx = [20,60,102,146,192,238,284,330,372], by = [31,42,50,50,43,38,40,42,34];
+    for(i = 0; i < bx.length; i++){ bulbs += '<circle class="ss-twinkle" style="animation-delay:'+(i*0.3)+'s" cx="'+bx[i]+'" cy="'+by[i]+'" r="3.4" fill="'+(i%2 ? '#E8B84B' : '#F4EBC8')+'"/>'; }
+    var stars = '<circle class="ss-twinkle" cx="52" cy="16" r="1.4" fill="#fff"/><circle class="ss-twinkle" style="animation-delay:1s" cx="170" cy="12" r="1.2" fill="#fff"/><circle class="ss-twinkle" style="animation-delay:.5s" cx="262" cy="18" r="1.4" fill="#fff"/><circle class="ss-twinkle" style="animation-delay:1.6s" cx="372" cy="62" r="1.2" fill="#fff"/>';
+    return '<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2233"/><stop offset=".62" stop-color="#173a3a"/><stop offset="1" stop-color="#1b3b2c"/></linearGradient>'+
+      '<radialGradient id="lampG"><stop offset="0" stop-color="#E8B84B" stop-opacity=".38"/><stop offset="1" stop-color="#E8B84B" stop-opacity="0"/></radialGradient></defs>'+
+      '<rect width="400" height="240" fill="url(#skyG)"/>'+stars+
+      '<circle cx="338" cy="36" r="16" fill="#F4EBC8"/><circle cx="345" cy="32" r="14" fill="#10283a"/>'+
+      '<path d="M0,28 Q100,62 200,36 T400,30" stroke="#2b3f36" stroke-width="2" fill="none"/>'+bulbs+
+      '<rect y="196" width="400" height="44" fill="#0e1b15"/><rect y="196" width="400" height="3" fill="#6FE0A6" opacity=".18"/>'+
+      '<circle cx="200" cy="140" r="96" fill="url(#lampG)"/>'+
+      '<rect x="116" y="102" width="4" height="46" fill="#5b3f27"/><rect x="280" y="102" width="4" height="46" fill="#5b3f27"/>'+
+      '<polygon points="108,60 292,60 300,78 100,78" fill="#3a9d72"/>'+stripes+
+      '<rect x="112" y="152" width="176" height="46" rx="4" fill="#7a5233"/><rect x="104" y="145" width="192" height="9" rx="3" fill="#96693f"/>'+
+      '<rect x="138" y="160" width="124" height="28" rx="6" fill="#12231b" stroke="#E8B84B" stroke-width="1.5"/>'+
+      '<text x="200" y="179" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#E8B84B">Tea &amp; Churros</text>'+
+      '<ellipse cx="150" cy="136" rx="13" ry="10" fill="#b8c4bd"/><rect x="141" y="127" width="18" height="5" rx="2" fill="#8da097"/><path d="M162,132 q9,-2 11,-10" stroke="#b8c4bd" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+      '<path class="ss-steam" d="M148,120 q-4,-8 0,-14" stroke="#EAF2EC" stroke-width="2.4" fill="none" stroke-linecap="round"/><path class="ss-steam b" d="M156,120 q4,-8 0,-14" stroke="#EAF2EC" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+      '<rect x="214" y="136" width="62" height="9" rx="3" fill="#c9a36a"/>'+
+      '<g stroke="#d89b4a" stroke-width="6" stroke-linecap="round"><path d="M222,134 L238,124"/><path d="M233,135 L249,125"/><path d="M244,134 L260,124"/><path d="M255,135 L270,126"/></g>'+
+      '<circle cx="140" cy="206" r="12" fill="#2b2b2b" stroke="#8a8a8a" stroke-width="3"/><circle cx="260" cy="206" r="12" fill="#2b2b2b" stroke="#8a8a8a" stroke-width="3"/>';
+  }
+  function officeScene(){
+    return '<defs><linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15281f"/><stop offset="1" stop-color="#0f1d17"/></linearGradient></defs>'+
+      '<rect width="400" height="240" fill="url(#wallG)"/>'+
+      '<rect x="292" y="26" width="84" height="92" rx="6" fill="#0d2233" stroke="#3a5a4c" stroke-width="3"/><path d="M334,26 V118 M292,72 H376" stroke="#3a5a4c" stroke-width="3"/><circle cx="318" cy="48" r="8" fill="#F4EBC8"/><circle cx="322" cy="46" r="7" fill="#0d2233"/>'+
+      '<g stroke="#E8B84B" stroke-width="3" fill="none" stroke-linecap="round"><path d="M72,30 V92"/><path d="M42,44 H102"/><path d="M42,44 L30,70 H54 Z" fill="rgba(232,184,75,.2)"/><path d="M102,44 L90,70 H114 Z" fill="rgba(232,184,75,.2)"/><path d="M58,94 H86"/></g>'+
+      '<rect x="0" y="176" width="400" height="64" fill="#3a2a1c"/><rect x="0" y="176" width="400" height="5" fill="#5a4129"/>'+
+      '<rect x="296" y="150" width="62" height="28" rx="3" fill="#2a3a33" stroke="#4d6a5d" stroke-width="2"/><rect x="288" y="177" width="78" height="5" rx="2" fill="#4d6a5d"/><circle cx="327" cy="164" r="4" fill="#6FE0A6" opacity=".7"/>'+
+      '<rect x="206" y="160" width="34" height="18" rx="2" fill="#EAF2EC"/><rect x="209" y="154" width="34" height="18" rx="2" fill="#d9e3dc"/>'+
+      '<rect x="150" y="162" width="20" height="16" rx="3" fill="#E8B84B"/><path d="M170,166 q9,0 0,9" stroke="#E8B84B" stroke-width="3" fill="none"/>';
+  }
+  function collectScene(){
+    return '<defs><radialGradient id="spot" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#2a5a44"/><stop offset="1" stop-color="#0c1511"/></radialGradient></defs>'+
+      '<rect width="400" height="240" fill="url(#spot)"/>'+
+      '<g class="ss-pop"><circle cx="70" cy="48" r="4" fill="#E8B84B"/><circle cx="330" cy="40" r="5" fill="#6FE0A6"/><circle cx="95" cy="150" r="3" fill="#7FB2E5"/><circle cx="352" cy="130" r="4" fill="#E8B84B"/><circle cx="48" cy="100" r="3" fill="#6FE0A6"/></g>'+
+      '<g class="ss-paper"><rect x="128" y="26" width="144" height="178" rx="8" fill="#F3F6F1"/><rect x="144" y="46" width="70" height="8" rx="4" fill="#12231b"/>'+
+      '<g fill="#b8c7bd"><rect x="144" y="68" width="112" height="5" rx="2.5"/><rect x="144" y="82" width="112" height="5" rx="2.5"/><rect x="144" y="96" width="92" height="5" rx="2.5"/><rect x="144" y="110" width="112" height="5" rx="2.5"/><rect x="144" y="124" width="76" height="5" rx="2.5"/></g>'+
+      '<path d="M146,176 q10,-18 18,-2 t18,-2 t18,2" stroke="#2b6b4f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="244" cy="176" r="12" fill="#E8B84B"/><circle cx="244" cy="176" r="6" fill="#C79628"/></g>'+
+      '<g class="ss-stamp"><rect x="132" y="116" width="168" height="44" rx="8" fill="rgba(111,224,166,.14)" stroke="#2fb57d" stroke-width="4"/><text x="216" y="146" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="19" font-weight="800" fill="#2fb57d" letter-spacing="2">COLLECTED</text></g>';
+  }
+  function packIcon(){
+    return '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9a6 6 0 0 1 12 0"/><rect x="6" y="9" width="20" height="19" rx="6" fill="rgba(232,184,75,.18)" stroke="#E8B84B"/><path d="M11 18h10v6H11z" stroke="#E8B84B"/><path d="M13 15h6" stroke="#E8B84B"/></svg>';
+  }
+  function docIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>'; }
+
+  function sceneSVG(beatObj, cover){
+    var parts = '', sc = beatObj.scene;
+    if(sc === 'cart'){
+      parts = cartScene();
+      var mo = beatObj.moods || {}, w = beatObj.who;
+      parts += bust('dev', mo.dev || 'neutral', w === 'dev', 6, 112, .74, w === 'rosa');
+      parts += bust('rosa', mo.rosa || 'neutral', w === 'rosa', 290, 112, .74, w === 'dev');
+    } else if(sc === 'office'){
+      var mo2 = beatObj.moods || {}, two = !!mo2.dev, w2 = beatObj.who;
+      parts = officeScene() + (two
+        ? bust('dev', mo2.dev, w2 === 'dev', 36, 88, .72, w2 === 'rosa') + bust('rosa', mo2.rosa || 'neutral', w2 === 'rosa', 200, 88, .72, w2 === 'dev')
+        : bust('rosa', mo2.rosa || 'determined', false, 130, 76, .9, false));
+      if(!two) parts += '<g><rect x="262" y="132" width="52" height="64" rx="5" fill="#F3F6F1" transform="rotate(8 288 164)"/><g transform="rotate(8 288 164)" fill="#b8c7bd"><rect x="270" y="146" width="36" height="4" rx="2"/><rect x="270" y="156" width="36" height="4" rx="2"/><rect x="270" y="166" width="26" height="4" rx="2"/></g><g transform="rotate(8 288 164)" stroke="#2fb57d" stroke-width="3" fill="none" stroke-linecap="round"><path d="M272,148 l3,3 l5,-6"/><path d="M272,158 l3,3 l5,-6"/></g></g>';
+    } else if(sc === 'collect'){
+      parts = collectScene();
+    } else if(sc === 'cover'){
+      parts = cartScene() + bust('dev','happy',false,6,112,.74,false) + bust('rosa','happy',false,290,112,.74,false);
+    }
+    return '<svg class="ss-art" viewBox="0 0 400 240" role="img" aria-label="Illustration" preserveAspectRatio="xMidYMid slice">'+parts+'</svg>';
+  }
+
+  /* =========================================================
+     VIEWS
+     ========================================================= */
+  function playable(i){ return !!CHBEATS[CHAPTERS[i].id]; }
+  function unlocked(i){ return i === 0 || !!state.done[CHAPTERS[i-1].id]; }
+  function followingChapter(){
+    for(var i = 0; i < CHAPTERS.length; i++){
+      if(CHAPTERS[i].id === curCh){ var n = i + 1; return (n < CHAPTERS.length && playable(n) && unlocked(n)) ? n : -1; }
+    }
+    return -1;
+  }
+  function nextChapter(){ for(var i = 0; i < CHAPTERS.length; i++){ if(playable(i) && unlocked(i) && !state.done[CHAPTERS[i].id]) return i; } return -1; }
+  function startChapter(i){
+    view = 'story'; curCh = CHAPTERS[i].id; BEATS = CHBEATS[curCh]; beat = 0; answered = {};
+    render(); window.scrollTo(0,0);
+    speakBeat();
+  }
+  function homeView(){
+    var nx = nextChapter(), anyDone = Object.keys(state.done).some(function(k){ return state.done[k]; });
+    var startLbl = (nx === -1) ? UI.replay : (anyDone ? UI.contStory : UI.start);
+    var packLbl = '<span class="lbl">'+bi(UI.packBtn)+'</span><span class="ss-pack-count">'+docCount()+' / '+TOTAL_SLOTS+'</span>';
+    var chap = CHAPTERS.map(function(c, i){
+      var isDone = !!state.done[c.id], can = playable(i) && unlocked(i), pl = playable(i);
+      var st = isDone ? UI.done : (can ? UI.ready : (pl ? UI.locked : UI.soon));
+      var cls = 'ss-chap' + (isDone ? ' done' : '') + (can ? ' play' : (isDone ? '' : ' locked'));
+      var num = isDone ? '&#10003;' : (can ? c.id : '&#128274;');
+      var inner = '<div class="num">'+num+'</div><div class="t">'+bi(c.title)+'</div><span class="st">'+bi(st)+'</span>';
+      return can ? '<button type="button" class="'+cls+'" data-ch="'+i+'">'+inner+'</button>' : '<div class="'+cls+'">'+inner+'</div>';
+    }).join('');
+    return '<div class="ss-card">'+sceneSVG({scene:'cover'})+
+      '<div class="ss-pad"><div class="ss-kicker">'+bi(HOME.kicker)+'</div>'+
+      '<h1 class="ss-h1">'+bi(HOME.title)+'</h1>'+
+      '<div class="ss-sub">'+bi(HOME.sub)+'</div>'+
+      ((TTS || AUDIO) ? '<button class="ss-listen" id="homeListen" type="button">'+SPK_ICON+bi(UI.listen)+'</button>' : '')+
+      '<div class="ss-chips"><span class="ss-chip">'+bi(HOME.chip1)+'</span><span class="ss-chip">'+bi(HOME.chip2)+'</span></div>'+
+      '<button class="ss-btn" id="goStart" type="button">'+bi(startLbl)+'</button>'+
+      '<button class="ss-pack-btn" id="goPack" type="button">'+packIcon()+packLbl+'</button></div></div>'+
+      '<div class="ss-chap-list"><div class="ss-kicker" style="margin:6px 2px 0;">'+bi(HOME.chapters)+'</div>'+chap+'</div>'+
+      '<p class="ss-foot">'+bi(UI.soonTxt)+'</p>';
+  }
+
+  var splitVal = 50, vestVal = 6, rwVal = 12;
+  function beatBody(b){
+    var out = '';
+    if(b.t === 'say'){
+      var who = b.who, cls = who ? who : 'nar', nm = who ? UI[who] : UI.story;
+      out += '<div class="'+(who ? '' : 'ss-nar')+'"><div class="ss-who '+cls+'"><i></i>'+bi(nm).replace(/<span class="ss-sl"[^>]*>.*?<\/span>/, '')+'</div><div class="ss-line">'+bi(b.text)+'</div></div>';
+    } else if(b.t === 'sort'){
+      var done = answered[beat];
+      out = '<div class="ss-qn"><span>'+UI.question.en+' '+(b.idx+1)+' / '+b.of+'</span><span class="ss-sl" lang="'+state.lang+'">'+UI.question[state.lang]+' '+(b.idx+1)+' / '+b.of+'</span></div>';
+      out += '<div class="ss-line">'+bi(b.q.q)+'</div>';
+      var chs = SETS[b.set].map(function(c){
+        return '<button class="ss-choice'+(done ? (b.q.a === c.k ? ' right' : ' dim') : '')+'" data-c="'+c.k+'" type="button"><svg viewBox="0 0 32 32" fill="none" stroke="'+c.col+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+c.svg+'</svg><span><span class="ss-en">'+c.lab.en+'</span><span class="sub">'+c.sub.en+'<span class="ss-sl" lang="'+state.lang+'">'+c.lab[state.lang]+': '+c.sub[state.lang]+'</span></span></span></button>';
+      }).join('');
+      out += '<div class="ss-choices">'+chs+'</div>';
+      out += '<div class="ss-fb ok'+(done ? ' show' : '')+'" id="fbOk">'+bi(b.q.why)+'</div><div class="ss-fb no" id="fbNo">'+bi(UI.tryAgain)+'</div>';
+    } else if(b.t === 'shapes'){
+      out += '<div class="ss-line">'+bi(SHP.title)+'</div>'+
+        '<div class="ss-opt warn"><b>'+bi(SHP.n1)+'</b><p>'+bi(SHP.t1)+'</p></div>'+
+        '<div class="ss-opt"><b>'+bi(SHP.n2)+'</b><p>'+bi(SHP.t2)+'</p></div>'+
+        '<div class="ss-opt"><b>'+bi(SHP.n3)+'</b><p>'+bi(SHP.t3)+'</p></div>'+
+        '<p class="ss-foot">'+bi(SHP.note)+'</p>';
+    } else if(b.t === 'split'){
+      out += '<div class="ss-line">'+bi(SP.t)+'</div><div class="ss-sub2">'+bi(SP.h)+'</div>'+
+        '<div class="sp-bar"><div class="sp-r" id="spR"></div><div class="sp-d"></div></div>'+
+        '<div class="sp-lab"><span class="r" id="spRl"></span><span class="d" id="spDl"></span></div>'+
+        '<input type="range" id="spIn" class="ss-range" min="10" max="90" step="1" value="'+splitVal+'" aria-label="Rosa %">'+
+        '<div class="ss-opt" id="spNote"></div><p class="ss-foot">'+bi(SP.all)+'</p>';
+    } else if(b.t === 'vest'){
+      out += '<div class="ss-line">'+bi(VS.t)+'</div><div class="ss-sub2">'+bi(VS.ex)+'</div>'+
+        '<div class="vs-bar"><div class="vs-fill" id="vsF"></div><div class="vs-cliff"></div></div>'+
+        '<div class="vs-scale"><span>0</span><span>12</span><span>24</span><span>36</span><span>48</span></div>'+
+        '<div class="ss-sub2">'+bi(VS.q)+'</div>'+
+        '<div class="vs-n" id="vsN"></div>'+
+        '<input type="range" id="vsIn" class="ss-range" min="0" max="48" step="1" value="'+vestVal+'" aria-label="Months">'+
+        '<div class="ss-opt" id="vsOut"></div><p class="ss-foot">'+bi(VS.note)+'</p>';
+    } else if(b.t === 'info'){
+      out += '<div class="ss-line">'+bi(IB.t)+'</div><div class="ib-big">'+bi(IB.big)+'</div>'+
+        '<div class="ss-opt warn"><p>'+bi(IB.tx)+'</p></div><div class="ss-tip">'+bi(IB.ask)+'</div><p class="ss-foot">'+bi(UI.soonTxt)+'</p>';
+    } else if(b.t === 'list'){
+      var rows = '';
+      for(var k = 1; k <= b.n; k++){ rows += '<li>'+bi(b.data[b.key + k])+'</li>'; }
+      out += '<div class="ss-line">'+bi(b.data.t)+'</div>'+
+        '<div class="ss-opt" style="margin-top:12px;">'+(b.numbered ? '<ol>' : '<ul>')+rows+(b.numbered ? '</ol>' : '</ul>')+'</div>'+
+        (b.foot ? '<p class="ss-foot" style="color:var(--ink-soft);">'+bi(b.foot)+'</p>' : '');
+    } else if(b.t === 'runway'){
+      out += '<div class="ss-line">'+bi(RW.t)+'</div><div class="ss-sub2">'+bi(RW.h)+'</div>'+
+        '<div class="vs-n" id="rwN"></div><div class="ib-big" id="rwCalc" style="font-size:1.7rem;"></div>'+
+        '<input type="range" id="rwIn" class="ss-range" min="3" max="24" step="1" value="'+rwVal+'" aria-label="Months">'+
+        '<div class="ss-opt" id="rwNote"></div><p class="ss-foot">'+bi(RW.all)+'</p>';
+    } else if(b.t === 'summary4'){
+      out += '<div class="ss-line">'+bi(S4.h)+'</div>'+
+        '<div class="ss-opt" style="margin-top:12px;"><ul><li>'+bi(S4.r1)+'</li><li>'+bi(S4.r2)+'</li></ul></div>'+
+        '<div class="ss-opt" style="margin-top:14px;"><b>'+bi(S2.qh)+'</b><ul><li>'+bi(S4.q1)+'</li><li>'+bi(S4.q2)+'</li><li>'+bi(S4.q3)+'</li></ul></div>'+
+        '<p class="ss-foot">'+bi(UI.soonTxt)+'</p>';
+    } else if(b.t === 'summary3'){
+      var li3 = function(o){ return '<li>'+bi(o)+'</li>'; };
+      out += '<div class="ss-line">'+bi(S3.h)+'</div>'+
+        '<div class="ss-opt" style="margin-top:12px;"><ul>'+li3(S3.a)+li3(S3.b)+li3(S3.c)+li3(S3.d)+'</ul></div>'+
+        '<div class="ss-opt" style="margin-top:14px;"><b>'+bi(S2.qh)+'</b><ul>'+li3(S3.q1)+li3(S3.q2)+li3(S3.q3)+'</ul></div>'+
+        '<p class="ss-foot">'+bi(UI.soonTxt)+'</p>';
+    } else if(b.t === 'summary2'){
+      var li = function(o){ return '<li>'+bi(o)+'</li>'; };
+      var ln = function(lab, nm){ return '<li><span class="ss-en"><b>'+lab.en+':</b> '+nm.en+'</span><span class="ss-sl" lang="'+state.lang+'"><b>'+lab[state.lang]+':</b> '+nm[state.lang]+'</span></li>'; };
+      out += '<div class="ss-line">'+bi(S2.h)+'</div>'+
+        '<div class="ss-opt" style="margin-top:12px;"><b>'+bi(S2.r1)+'</b><ul>'+ln(S2.llc, S2.an)+ln(S2.corp, S2.ai)+'</ul></div>'+
+        '<div class="ss-opt"><b>'+bi(S2.r2)+'</b><ul>'+ln(S2.llc, S2.oa)+ln(S2.corp, S2.bl)+'</ul></div>'+
+        '<div class="ss-opt" style="margin-top:14px;"><b>'+bi(S2.qh)+'</b><ul>'+li(S2.q1)+li(S2.q2)+li(S2.q3)+'</ul></div>'+
+        '<p class="ss-foot">'+bi(UI.soonTxt)+'</p>';
+    } else if(b.t === 'summary'){
+      var lg = QS.filter(function(q){ return q.a === 'legal'; }).map(function(q){ return '<li>'+bi(q.q)+'</li>'; }).join('');
+      var bz = QS.filter(function(q){ return q.a === 'biz'; }).map(function(q){ return '<li>'+bi(q.q)+'</li>'; }).join('');
+      out += '<div class="ss-line">'+bi(SUM.h)+'</div><div class="ss-lists"><div class="ss-list legal"><h4>'+bi(SUM.legal)+'</h4><ul>'+lg+'</ul></div><div class="ss-list biz"><h4>'+bi(SUM.biz)+'</h4><ul>'+bz+'</ul></div></div><div class="ss-tip">'+bi(SUM.tip)+'</div>';
+    } else if(b.t === 'where1'){
+      out += '<div class="ss-line">'+bi(WH.title)+'</div>'+
+        '<div class="ss-opt"><b>'+bi(WH.bar)+'</b><p>'+bi(WH.barT)+'</p></div>'+
+        '<div class="ss-opt warn"><b>'+bi(WH.clin)+'</b><p>'+bi(WH.clinT)+'</p></div>'+
+        '<div class="ss-opt"><b>'+bi(WH.priv)+'</b><p>'+bi(WH.privT)+'</p></div>';
+    } else if(b.t === 'where2'){
+      out += '<div class="ss-line">'+bi(WH.look)+'</div><div class="ss-opt" style="margin-top:14px;"><p>'+bi(WH.score)+'</p></div><p class="ss-foot">'+bi(UI.soonTxt)+'</p>';
+    } else if(b.t === 'collect'){
+      var docsHere = CHDOCS[curCh].map(function(id){ return DOCS.filter(function(d){ return d.id === id; })[0]; });
+      out += '<div class="ss-line">'+bi(COLT[curCh].title)+'</div>'+
+        docsHere.map(function(d){ return '<div class="ss-opt" style="margin-top:10px;"><b>'+bi(d.name)+'</b><p>'+bi(d.desc)+'</p></div>'; }).join('')+
+        '<div class="ss-tip" style="color:var(--ink-soft);">'+bi(COLT[curCh].next)+'</div>';
+    }
+    return out;
+  }
+
+  function storyView(){
+    var b = BEATS[beat];
+    var segs = BEATS.map(function(_, i){ return '<div class="ss-seg'+(i < beat ? ' on' : (i === beat ? ' cur on' : ''))+'"></div>'; }).join('');
+    var isSort = (b.t === 'sort'), canNext = (!isSort || answered[beat]), last = (beat === BEATS.length - 1);
+    var nextLbl = last ? ((state.done[curCh] && followingChapter() !== -1) ? UI.nextCh : UI.toChap) : UI.cont;
+    var zones = (b.t === 'say') ? '<button class="ss-zone l" id="zl" aria-label="Back" type="button"></button><button class="ss-zone r" id="zr" aria-label="Next" type="button"></button>' : '';
+    return '<div class="ss-card"><div class="ss-topbar"><div class="ss-progress" aria-hidden="true">'+segs+'</div><button class="ss-x" id="replayBtn" type="button" aria-label="Listen" title="Listen">'+SPK_ICON+'</button><button class="ss-x" id="xBtn" type="button" aria-label="Close">&times;</button></div>'+
+      '<div class="ss-stage">'+sceneSVG(b)+zones+'</div>'+
+      '<div class="ss-text" id="textBox" aria-live="polite">'+beatBody(b)+'</div>'+
+      (b.t === 'say' ? '<div class="ss-hint">'+UI.tap.en+'</div>' : '')+
+      '<div class="ss-nav">'+(beat > 0 ? '<button class="ss-btn alt back" id="bBtn" type="button">'+bi(UI.back)+'</button>' : '')+
+      (b.t === 'collect' ? '<button class="ss-btn alt full" id="pBtn" type="button">'+bi(UI.openPack)+'</button>' : '')+
+      '<button class="ss-btn" id="nBtn" type="button"'+(canNext ? '' : ' disabled')+'>'+bi(nextLbl)+'</button></div></div>';
+  }
+
+  function packSheet(){
+    var slots = '', i;
+    for(i = 0; i < TOTAL_SLOTS; i++){
+      var d = DOCS[i];
+      slots += (d && state.docs[d.id]) ? '<div class="ss-slot got" title="'+d.name.en+'">'+docIcon()+'<small>'+d.sh+'</small></div>' : '<div class="ss-slot" title="?">?</div>';
+    }
+    var list = DOCS.filter(function(d){ return state.docs[d.id]; }).map(function(d){ return '<div class="ss-doc"><b>'+bi(d.name)+'</b><p>'+bi(d.desc)+'</p></div>'; }).join('');
+    var mystery = '<div class="ss-doc ss-mystery" style="margin-top:10px;"><b>? '+bi(UI.mystery)+'</b><p>'+bi(UI.mysteryTxt)+'</p></div>';
+    return '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><h3 id="packTitle">'+bi(UI.packBtn)+'</h3><span style="display:flex;gap:8px;">'+((TTS || AUDIO) ? '<button class="ss-x" id="packListen" type="button" aria-label="Listen" title="Listen">'+SPK_ICON+'</button>' : '')+'<button class="ss-x" id="packClose" type="button" aria-label="Close">&times;</button></span></div>'+
+      '<div class="ss-slots">'+slots+'</div>'+(list || '')+mystery;
+  }
+
+  /* =========================================================
+     WIRING
+     ========================================================= */
+  /* =========================================================
+     VOICE-OVER (browser speech engine; English text only)
+     Dev = male voice, Rosa = female voice, everything else = narrator voice.
+     ========================================================= */
+  var SPK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  var SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
+  var GEAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>';
+  var TTS = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+  var voicesCache = [], speakToken = 0;
+  var FEM_RE = /female|samantha|victoria|karen|moira|tessa|fiona|veena|zira|jenny|aria|susan|hazel|libby|sonia|serena|allison|joanna|kendra|kimberly|salli|ivy|emma|amy|nicole|olivia|nora|ruth|stephanie|michelle|clara|natasha|catherine|heather|linda|google us english/i;
+  var MAL_RE = /\b(daniel|alex|fred|tom|david|mark|guy|ryan|george|james|rishi|aaron|arthur|oliver|thomas|gordon|evan|eddy|reed|rocko|ethan|liam|brian|andrew|christopher|eric|roger|steffan|davis|jason|tony|matthew|joey|justin|kevin)\b/i;
+  function loadVoices(){
+    voicesCache = TTS ? (speechSynthesis.getVoices() || []).filter(function(v){ return /^en/i.test(v.lang || ''); }) : [];
+    var vs = document.getElementById('voiceModal');
+    if(vs && vs.classList.contains('show')) renderVoiceSheet();
+  }
+  function genderOf(v){
+    var n = v.name || '';
+    if(/(^|[^a-z])male\b/i.test(n)) return 'm';
+    if(FEM_RE.test(n)) return 'f';
+    if(MAL_RE.test(n)) return 'm';
+    return '?';
+  }
+  function rankVoice(v){
+    var sc = 0, n = v.name || '';
+    if(/natural|neural|enhanced|premium|online/i.test(n)) sc += 3;
+    if(/google/i.test(n)) sc += 1;
+    if(/^en[-_]US/i.test(v.lang || '')) sc += 2;
+    return sc;
+  }
+  function bestOf(list){ return list.slice().sort(function(a, b){ return rankVoice(b) - rankVoice(a); })[0] || null; }
+  function byName(n){ return voicesCache.filter(function(v){ return v.name === n; })[0] || null; }
+  function chooseVoice(role){
+    /* One female voice for all English narration (Dev, Rosa and narrator). */
+    var picked = state.voice.pick && state.voice.pick.all;
+    if(picked){ var pv = byName(picked); if(pv) return {v:pv, pitch:1, rate:0.97}; }
+    var fem = bestOf(voicesCache.filter(function(v){ return genderOf(v) === 'f'; }));
+    if(fem) return {v:fem, pitch:1, rate:0.97};
+    var neutral = bestOf(voicesCache.filter(function(v){ return genderOf(v) !== 'm'; }));
+    if(neutral) return {v:neutral, pitch:1.12, rate:0.97};
+    return {v:bestOf(voicesCache), pitch:1.25, rate:0.97};
+  }
+  function cleanForSpeech(t){
+    return String(t)
+      .replace(/&/g, ' and ')
+      .replace(/\bLLCs\b/g, 'L L Cs').replace(/\bLLC\b/g, 'L L C')
+      .replace(/\bIP\b/g, 'I P').replace(/\bIRS\b/g, 'I R S').replace(/83\(b\)/g, 'eighty-three B').replace(/\b50\/50\b/g, 'fifty fifty')
+      .replace(/\bSCORE\b/g, 'Score')
+      .replace(/(\d+)\s*\/\s*(\d+)/g, '$1 of $2')
+      .replace(/\s\/\s/g, ' or ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  /* ---- Pre-recorded clips (Kokoro, default American voice) with device-voice fallback ----
+     Each spoken sentence is a small mp3 named by a hash of its text: audio/<hash>.mp3.
+     audio/index.json lists the clips that exist. If a clip is missing, the device voice is used. */
+  var AUDIO = (typeof Audio !== 'undefined'), AUDIO_DIR = 'audio/', audioSet = null, curAudio = null;
+  function hashKey(t){
+    var bytes = new TextEncoder().encode(t), h = 0x811c9dc5;
+    for(var i = 0; i < bytes.length; i++){ h ^= bytes[i]; h = Math.imul(h, 0x01000193) >>> 0; }
+    return ('00000000' + h.toString(16)).slice(-8);
+  }
+  function loadAudioIndex(){
+    if(!AUDIO || !window.fetch) return;
+    if(location.protocol === 'file:'){ audioSet = 'try'; return; }
+    fetch(AUDIO_DIR + 'index.json').then(function(r){ return r.ok ? r.json() : []; }).then(function(list){
+      if(Array.isArray(list) && list.length){ audioSet = {}; list.forEach(function(k){ audioSet[k] = 1; }); }
+    }).catch(function(){});
+  }
+  function hasClip(key){ return audioSet === 'try' || (audioSet && audioSet[key]); }
+  function stopSpeech(){
+    speakToken++;
+    if(curAudio){ try{ curAudio.pause(); }catch(e){} curAudio = null; }
+    if(TTS){ try{ speechSynthesis.cancel(); }catch(e){} }
+  }
+  function chunkText(t){
+    var parts = cleanForSpeech(t).split(/(?<=[.!?])\s+/), out = [], cur = '';
+    parts.forEach(function(x){
+      if((cur + ' ' + x).length > 170 && cur){ out.push(cur); cur = x; } else { cur = cur ? cur + ' ' + x : x; }
+    });
+    if(cur) out.push(cur);
+    return out;
+  }
+  function speakItems(items, force){
+    if((!TTS && !AUDIO) || (!state.voice.on && !force) || !items || !items.length) return;
+    var queue = [];
+    items.forEach(function(it){ chunkText(it.text).forEach(function(c){ queue.push({text:c, role:it.role}); }); });
+    var busy = false;
+    try{ busy = TTS && (speechSynthesis.speaking || speechSynthesis.pending); }catch(e){}
+    stopSpeech();
+    var tok = speakToken;
+    function speakDevice(it, adv){
+      if(!TTS){ adv(); return; }
+      var ch = chooseVoice(it.role), timer = null;
+      var u = new SpeechSynthesisUtterance(it.text);
+      if(ch.v) u.voice = ch.v;
+      u.lang = (ch.v && ch.v.lang) || 'en-US';
+      u.pitch = ch.pitch; u.rate = ch.rate;
+      u.onend = function(){ clearTimeout(timer); adv(); }; u.onerror = function(){ clearTimeout(timer); adv(); };
+      timer = setTimeout(adv, Math.max(2500, it.text.length * 120));
+      speechSynthesis.speak(u);
+    }
+    function run(){
+      var i = 0;
+      (function next(){
+        if(tok !== speakToken || i >= queue.length) return;
+        var it = queue[i++], advanced = false;
+        function adv(){ if(advanced) return; advanced = true; setTimeout(next, 140); }
+        var key = hashKey(it.text);
+        if(AUDIO && hasClip(key)){
+          var a = new Audio(AUDIO_DIR + key + '.mp3'), fellBack = false;
+          curAudio = a;
+          function fallback(){ if(fellBack || tok !== speakToken) return; fellBack = true; speakDevice(it, adv); }
+          a.onended = function(){ if(!fellBack) adv(); };
+          a.onerror = fallback;
+          var pr = a.play();
+          if(pr && pr.catch) pr.catch(function(err){ if(err && err.name === 'NotAllowedError') return; fallback(); });
+        } else {
+          speakDevice(it, adv);
+        }
+      })();
+    }
+    if(busy) setTimeout(run, 90); else run();
+  }
+  function textOf(el){ return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function itemsForBeat(){
+    var b = BEATS[beat], box = document.getElementById('textBox'), items = [];
+    if(!box) return items;
+    if(b.t === 'say'){
+      var l = box.querySelector('.ss-line .ss-en');
+      if(l) items.push({text:textOf(l), role:(b.who || 'nar')});
+      return items;
+    }
+    if(b.t === 'sort'){
+      var q = box.querySelector('.ss-line .ss-en');
+      if(q) items.push({text:textOf(q), role:'nar'});
+      if(answered[beat]){ var ok = box.querySelector('#fbOk .ss-en'); if(ok) items.push({text:textOf(ok), role:'nar'}); }
+      return items;
+    }
+    Array.prototype.forEach.call(box.querySelectorAll('.ss-en'), function(el){
+      if(el.closest('.ss-who')) return;
+      items.push({text:textOf(el), role:'nar'});
+    });
+    return items;
+  }
+  function speakBeat(){ speakItems(itemsForBeat()); }
+  function speakFb(id){
+    var el = document.querySelector('#' + id + ' .ss-en');
+    if(el) speakItems([{text:textOf(el), role:'nar'}]);
+  }
+  function homeItems(){
+    var items = [];
+    Array.prototype.forEach.call(root.querySelectorAll('.ss-kicker .ss-en, .ss-h1 .ss-en, .ss-sub .ss-en'), function(el){ items.push({text:textOf(el), role:'nar'}); });
+    return items;
+  }
+  function packItems(){
+    var items = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#packSheet .ss-en'), function(el){ items.push({text:textOf(el), role:'nar'}); });
+    return items;
+  }
+  function refreshVoiceBtn(){
+    var vb = document.getElementById('voiceBtn'), vc = document.getElementById('voiceCfg');
+    if(!TTS && !AUDIO){ vb.hidden = true; vc.hidden = true; return; }
+    vb.hidden = false; vc.hidden = !TTS;
+    vb.innerHTML = state.voice.on ? SPK_ICON : SPK_OFF;
+    vb.classList.toggle('on', !!state.voice.on);
+    vb.setAttribute('aria-pressed', state.voice.on ? 'true' : 'false');
+    vb.setAttribute('title', state.voice.on ? UI.vOn.en : UI.vOff.en);
+    vc.innerHTML = GEAR_ICON; vc.setAttribute('title', UI.voices.en);
+  }
+  function voiceSheet(){
+    var names = voicesCache.map(function(v){ return v.name; });
+    function row(role, label){
+      var cur = (state.voice.pick && state.voice.pick[role]) || '';
+      var opts = '<option value="">'+UI.vAuto.en+' / '+UI.vAuto[state.lang]+'</option>' + names.map(function(n){ return '<option value="'+n.replace(/"/g,'&quot;')+'"'+(n === cur ? ' selected' : '')+'>'+n+'</option>'; }).join('');
+      return '<div class="vrow"><label for="vsel-'+role+'">'+bi(label)+'</label><div class="vline"><select id="vsel-'+role+'" data-role="'+role+'">'+opts+'</select><button class="ss-btn alt" type="button" data-test="'+role+'">'+bi(UI.vTest)+'</button></div></div>';
+    }
+    return '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><h3 id="voiceTitle">'+bi(UI.voices)+'</h3><button class="ss-x" id="voiceClose" type="button" aria-label="Close">&times;</button></div>'+
+      '<div class="vrow"><button class="ss-btn alt" id="vToggle" type="button">'+bi(state.voice.on ? UI.vOn : UI.vOff)+'</button></div>'+
+      (names.length ? row('all', UI.voices) : '<p class="ss-foot">'+bi(UI.vNone)+'</p>')+
+      '<p class="ss-foot">'+bi(UI.vNote)+'</p>';
+  }
+  var VOICE_SAMPLES = {all:'Hi, I am Rosa. Let us ask the lawyer.'};
+  function renderVoiceSheet(){
+    document.getElementById('voiceSheet').innerHTML = voiceSheet();
+    var sh = document.getElementById('voiceSheet');
+    document.getElementById('voiceClose').addEventListener('click', closeVoice);
+    document.getElementById('vToggle').addEventListener('click', function(){ toggleVoice(); renderVoiceSheet(); });
+    Array.prototype.forEach.call(sh.querySelectorAll('select'), function(sel){
+      sel.addEventListener('change', function(){
+        if(!state.voice.pick) state.voice.pick = {};
+        state.voice.pick[sel.getAttribute('data-role')] = sel.value || null; save();
+      });
+    });
+    Array.prototype.forEach.call(sh.querySelectorAll('[data-test]'), function(btn){
+      btn.addEventListener('click', function(){ var r = btn.getAttribute('data-test'); speakItems([{text:VOICE_SAMPLES[r], role:r}], true); });
+    });
+  }
+  function openVoice(){ renderVoiceSheet(); document.getElementById('voiceModal').classList.add('show'); }
+  function closeVoice(){ document.getElementById('voiceModal').classList.remove('show'); stopSpeech(); }
+  function toggleVoice(){ state.voice.on = !state.voice.on; save(); if(!state.voice.on) stopSpeech(); refreshVoiceBtn(); }
+  loadAudioIndex();
+  if(TTS){
+    loadVoices();
+    if(speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', loadVoices); else speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function render(){
+    Array.prototype.forEach.call(document.querySelectorAll('.lang2-btn'), function(btn){ btn.classList.toggle('active', btn.getAttribute('data-lang') === state.lang); });
+    document.documentElement.setAttribute('data-sl', state.lang);
+    root.innerHTML = (view === 'home') ? homeView() : storyView();
+    refreshVoiceBtn();
+    bind();
+    if(document.getElementById('packModal').classList.contains('show')) document.getElementById('packSheet').innerHTML = packSheet(), bindPack();
+  }
+  function openPack(){ document.getElementById('packSheet').innerHTML = packSheet(); document.getElementById('packModal').classList.add('show'); bindPack(); }
+  function closePack(){ document.getElementById('packModal').classList.remove('show'); stopSpeech(); }
+  function bindPack(){ var c = document.getElementById('packClose'); if(c) c.addEventListener('click', closePack); var l = document.getElementById('packListen'); if(l) l.addEventListener('click', function(){ speakItems(packItems(), true); }); }
+  function go(d){
+    var nb = beat + d;
+    if(nb < 0) return;
+    stopSpeech();
+    if(nb >= BEATS.length){
+      var fc = state.done[curCh] ? followingChapter() : -1;
+      if(fc !== -1){ startChapter(fc); return; }
+      view = 'home'; beat = 0; render(); window.scrollTo(0,0); return;
+    }
+    beat = nb;
+    if(BEATS[beat].t === 'collect'){ CHDOCS[curCh].forEach(function(id){ state.docs[id] = true; }); state.done[curCh] = true; save(); }
+    render();
+    speakBeat();
+  }
+  function bind(){
+    var q = function(id){ return document.getElementById(id); };
+    if(view === 'home'){
+      q('goStart').addEventListener('click', function(){ var n = nextChapter(); startChapter(n === -1 ? 0 : n); });
+      Array.prototype.forEach.call(root.querySelectorAll('.ss-chap.play'), function(btn){ btn.addEventListener('click', function(){ startChapter(parseInt(btn.getAttribute('data-ch'), 10)); }); });
+      q('goPack').addEventListener('click', openPack);
+      if(q('homeListen')) q('homeListen').addEventListener('click', function(){ speakItems(homeItems(), true); });
+      return;
+    }
+    var b = BEATS[beat];
+    q('xBtn').addEventListener('click', function(){ stopSpeech(); view = 'home'; render(); });
+    q('replayBtn').addEventListener('click', function(){ speakItems(itemsForBeat(), true); });
+    if(q('bBtn')) q('bBtn').addEventListener('click', function(){ go(-1); });
+    q('nBtn').addEventListener('click', function(){ go(1); });
+    if(q('pBtn')) q('pBtn').addEventListener('click', openPack);
+    if(q('zl')) q('zl').addEventListener('click', function(){ go(-1); });
+    if(q('zr')) q('zr').addEventListener('click', function(){ go(1); });
+    if(b.t === 'split'){
+      var spIn = q('spIn');
+      var updSplit = function(){
+        splitVal = parseInt(spIn.value, 10);
+        q('spR').style.width = splitVal + '%';
+        q('spRl').textContent = 'Rosa ' + splitVal + '%';
+        q('spDl').textContent = 'Dev ' + (100 - splitVal) + '%';
+        var diff = Math.abs(splitVal - 50);
+        q('spNote').innerHTML = bi(diff === 0 ? SP.eq : (diff <= 5 ? SP.small : SP.big));
+      };
+      spIn.addEventListener('input', updSplit);
+      spIn.addEventListener('change', function(){ var e = q('spNote').querySelector('.ss-en'); if(e) speakItems([{text:textOf(e), role:'nar'}]); });
+      updSplit();
+    }
+    if(b.t === 'runway'){
+      var rwIn = q('rwIn');
+      var updRunway = function(){
+        rwVal = parseInt(rwIn.value, 10);
+        q('rwN').textContent = rwVal + ' ' + VS.mo.en + ' / ' + rwVal + ' ' + VS.mo[state.lang];
+        q('rwCalc').textContent = '$6,000 × ' + rwVal + ' = $' + (6000 * rwVal).toLocaleString('en-US');
+        q('rwNote').innerHTML = bi(rwVal < 9 ? RW.low : (rwVal < 18 ? RW.mid : RW.high));
+      };
+      rwIn.addEventListener('input', updRunway);
+      rwIn.addEventListener('change', function(){ var e = q('rwNote').querySelector('.ss-en'); if(e) speakItems([{text:textOf(e), role:'nar'}]); });
+      updRunway();
+    }
+    if(b.t === 'vest'){
+      var vsIn = q('vsIn');
+      var updVest = function(){
+        vestVal = parseInt(vsIn.value, 10);
+        var pct = vestVal < 12 ? 0 : Math.round(vestVal / 48 * 100);
+        q('vsF').style.width = pct + '%';
+        q('vsN').textContent = vestVal + ' ' + VS.mo.en + ' / ' + vestVal + ' ' + VS.mo[state.lang];
+        var keep = {en:VS.keep.en.replace('{p}', pct), es:VS.keep.es.replace('{p}', pct), hi:VS.keep.hi.replace('{p}', pct)};
+        q('vsOut').innerHTML = '<span class="ss-en"><b>'+keep.en+'</b> '+VS.back.en+'</span><span class="ss-sl" lang="'+state.lang+'"><b>'+keep[state.lang]+'</b> '+VS.back[state.lang]+'</span>';
+      };
+      vsIn.addEventListener('input', updVest);
+      vsIn.addEventListener('change', function(){ var e = q('vsOut').querySelector('.ss-en'); if(e) speakItems([{text:textOf(e), role:'nar'}]); });
+      updVest();
+    }
+    if(b.t === 'sort'){
+      Array.prototype.forEach.call(root.querySelectorAll('.ss-choice'), function(btn){
+        btn.addEventListener('click', function(){
+          if(answered[beat]) return;
+          if(btn.getAttribute('data-c') === b.q.a){
+            answered[beat] = true;
+            Array.prototype.forEach.call(root.querySelectorAll('.ss-choice'), function(o){ o.classList.add(o === btn ? 'right' : 'dim'); });
+            q('fbNo').classList.remove('show'); q('fbOk').classList.add('show'); q('nBtn').removeAttribute('disabled'); speakFb('fbOk');
+          } else {
+            btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+            q('fbNo').classList.add('show'); speakFb('fbNo');
+            setTimeout(function(){ btn.classList.remove('shake'); }, 1200);
+          }
+        });
+      });
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.lang2-btn'), function(btn){
+    btn.addEventListener('click', function(){ state.lang = btn.getAttribute('data-lang'); save(); render(); });
+  });
+  document.getElementById('packModal').addEventListener('click', function(e){ if(e.target === this) closePack(); });
+  document.getElementById('voiceModal').addEventListener('click', function(e){ if(e.target === this) closeVoice(); });
+  document.getElementById('voiceBtn').addEventListener('click', toggleVoice);
+  document.getElementById('voiceCfg').addEventListener('click', openVoice);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closePack(); closeVoice(); }
+    if(view === 'story' && !document.getElementById('packModal').classList.contains('show') && !document.getElementById('voiceModal').classList.contains('show')){
+      if(e.key === 'ArrowRight'){ var nb = document.getElementById('nBtn'); if(nb && !nb.disabled) go(1); }
+      if(e.key === 'ArrowLeft') go(-1);
+    }
+  });
+
+  window.__LAB = {ALL:ALL, state:state, BEATS:BEATS, go:function(){ return {view:view, beat:beat, ch:curCh}; }, cur:function(){ return BEATS[beat]; }, items:function(){ return itemsForBeat(); },
+      chunks:function(items){ var out = {}; items.forEach(function(it){ chunkText(it.text).forEach(function(c){ out[hashKey(c)] = c; }); }); return out; },
+      manifest:function(){
+        var out = {};
+        function add(t){ chunkText(t).forEach(function(c){ out[hashKey(c)] = c; }); }
+        var seen = {};
+        ALL.forEach(function(x){ if(x.en && !seen[x.en]){ seen[x.en] = 1; add(x.en.indexOf('{p}') < 0 ? x.en : ''); } });
+        for(var m = 0; m <= 48; m++){ var pct = m < 12 ? 0 : Math.round(m / 48 * 100); add(VS.keep.en.replace('{p}', pct)); }
+        Object.keys(VOICE_SAMPLES).forEach(function(k){ add(VOICE_SAMPLES[k]); });
+        delete out[hashKey('')];
+        return out;
+      }};
+  render();
+})();
+</script>
+</body>
+</html>
