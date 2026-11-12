@@ -129,12 +129,7 @@
   .trail-step-body{ flex:1; min-width:0; display:flex; flex-direction:column; }
   @media (max-width:560px){ .pillar-trail{ padding:0 16px; } }
 
-  /* ---------- LEARN: pillar lock / unlock progression ---------- */
-  .trail-step.locked .term-card{ opacity:.45; pointer-events:none; }
-  .pillar-lock-note{ display:none; align-items:center; gap:10px; background:var(--surface); border:1px dashed var(--border-strong); border-radius:14px; padding:12px 16px; font-size:.8rem; color:var(--ink-soft); margin-bottom:10px; line-height:1.4; }
-  .pillar-lock-note .lock-icon{ font-size:1.1rem; flex-shrink:0; }
-  .pillar-lock-note .es{ display:block; color:var(--ink-faint); font-size:.72rem; margin-top:2px; }
-  .trail-step.locked .pillar-lock-note{ display:flex; }
+  /* ---------- LEARN: pillar practice ---------- */
   .pillar-practice{ margin-top:20px; padding-top:18px; border-top:1px solid var(--border); }
   .pillar-practice-head{ display:flex; align-items:center; gap:10px; }
   .pillar-practice-icon{ font-size:1.3rem; line-height:1; }
@@ -234,15 +229,12 @@
   @media (max-width:900px){ .trail-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:560px){ .trail-grid{ grid-template-columns:1fr; } }
   .trail-card{ background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:22px; }
-  .trail-card.locked{ opacity:.5; }
   .trail-tag{ font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; color:var(--mint); font-weight:700; }
   .trail-card h3{ font-size:1.15rem; margin-top:8px; }
   .trail-card .es{ font-size:.82rem; font-weight:600; color:var(--ink-soft); }
   .trail-card p.status{ margin-top:12px; font-size:.8rem; font-weight:600; color:var(--ink-soft); }
   .trail-btn{ margin-top:14px; background:var(--mint); color:#0A100D; border:none; border-radius:999px; padding:9px 18px; font-size:.85rem; font-weight:700; }
-  .trail-card.locked .trail-btn{ background:var(--surface-2); color:var(--ink-faint); }
   .trail-btn .es{ color:#0A100D; opacity:.78; }
-  .trail-card.locked .trail-btn .es{ color:var(--ink-faint); opacity:1; }
 
   #quiz-view, #complete-view{ display:none; max-width:640px; margin:0 auto; padding:24px 24px 60px; }
   #quiz-view.active, #complete-view.active{ display:block; }
@@ -605,7 +597,7 @@
       <button class="mode-card" id="learn-card">
         <div class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></svg></div>
         <h2>Learn<span class="i18n"><span class="es">Aprender</span><span class="hi">सीखें</span></span></h2>
-        <p class="tagline"><span class="i18n"><span class="es">Six pillars of finance, each with a mini-game to practice &mdash; unlock the next as you go. / Seis pilares de las finanzas, cada uno con un mini-juego para practicar &mdash; desbloquea el siguiente a medida que avanzas.</span><span class="hi">वित्त के छह स्तंभ — हर एक के साथ अभ्यास के लिए एक मिनी-गेम, आगे बढ़ते ही अगला अनलॉक होगा।</span></span></p>
+        <p class="tagline"><span class="i18n"><span class="es">Six pillars of finance, each with a mini-game to practice. / Seis pilares de las finanzas, cada uno con un mini-juego para practicar.</span><span class="hi">वित्त के छह स्तंभ — हर एक के साथ अभ्यास के लिए एक मिनी-गेम।</span></span></p>
         <span class="arrow">Explore<span class="i18n"><span class="es"> / Explorar</span><span class="hi"> / एक्सप्लोर करें</span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </button>
       <button class="mode-card" id="play-card">
@@ -749,7 +741,6 @@
       <div class="trail-step">
       <div class="trail-marker">2</div>
       <div class="trail-step-body">
-      <div class="pillar-lock-note" id="lock-credit"><span class="lock-icon">&#128274;</span><span>Finish Speed Sort in Budgeting to unlock<span class="i18n"><span class="es">Termina Clasificaci&oacute;n R&aacute;pida en Presupuesto para desbloquear</span><span class="hi">अनलॉक करने के लिए बजट बनाना में स्पीड सॉर्ट पूरा करें</span></span></span></div>
       <article class="term-card" id="tc-credit">
         <div class="term-card-top">
           <div class="term-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><rect x="3" y="9" width="18" height="3" fill="currentColor" stroke="none"/></svg></div>
@@ -795,7 +786,6 @@
       <div class="trail-step">
       <div class="trail-marker">3</div>
       <div class="trail-step-body">
-      <div class="pillar-lock-note" id="lock-saving"><span class="lock-icon">&#128274;</span><span>Finish Bill Order in Borrowing to unlock<span class="i18n"><span class="es">Termina Orden de Pagos en Pr&eacute;stamos para desbloquear</span><span class="hi">अनलॉक करने के लिए उधार लेना में बिल ऑर्डर पूरा करें</span></span></span></div>
       <article class="term-card" id="tc-saving">
         <div class="term-card-top">
           <div class="term-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12c0-1 1-2 2-2 1-2 3-3 6-3s5 1 6 3c1.5.3 2 1.5 2 2.5 0 1.5-1 2.5-2.5 2.5H6c-1.5 0-2-1-2-3Z"/><circle cx="16" cy="12" r=".8" fill="currentColor"/><path d="M8 15v2M14 15v2"/></svg></div>
@@ -833,7 +823,6 @@
       <div class="trail-step">
       <div class="trail-marker">4</div>
       <div class="trail-step-body">
-      <div class="pillar-lock-note" id="lock-invest"><span class="lock-icon">&#128274;</span><span>Finish Budget Blitz in Saving to unlock<span class="i18n"><span class="es">Termina Ronda de Presupuesto en Ahorros para desbloquear</span><span class="hi">अनलॉक करने के लिए बचत में बजट ब्लिट्ज़ पूरा करें</span></span></span></div>
       <article class="term-card" id="tc-invest">
         <div class="term-card-top">
           <div class="term-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></div>
@@ -875,7 +864,6 @@
       <div class="trail-step">
       <div class="trail-marker">5</div>
       <div class="trail-step-body">
-      <div class="pillar-lock-note" id="lock-risk"><span class="lock-icon">&#128274;</span><span>Finish Money Memory in Investment to unlock<span class="i18n"><span class="es">Termina Memoria del Dinero en Inversi&oacute;n para desbloquear</span><span class="hi">अनलॉक करने के लिए निवेश में मनी मेमोरी पूरा करें</span></span></span></div>
       <article class="term-card" id="tc-risk">
         <div class="term-card-top">
           <div class="term-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></svg></div>
@@ -905,7 +893,6 @@
       <div class="trail-step">
       <div class="trail-marker">6</div>
       <div class="trail-step-body">
-      <div class="pillar-lock-note" id="lock-capital"><span class="lock-icon">&#128274;</span><span>Finish Smart Spend Reflex in Risk Management to unlock<span class="i18n"><span class="es">Termina Reflejo del Gasto Inteligente en Gesti&oacute;n de Riesgos para desbloquear</span><span class="hi">अनलॉक करने के लिए जोखिम प्रबंधन में स्मार्ट स्पेंड रिफ्लेक्स पूरा करें</span></span></span></div>
       <article class="term-card" id="tc-capital">
         <div class="term-card-top">
           <div class="term-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="16" r="3.2"/><circle cx="15" cy="8" r="3.2"/><path d="M11 12l1-1"/></svg></div>
@@ -1591,7 +1578,7 @@
   Object.keys(PILLAR_GAME_BEST_FIELD).forEach(function(g){
     if(typeof appState.pillarGameDone[g] !== 'boolean'){
       // Backward-compat: anyone who already played a game under the old separate-tabs
-      // model shouldn't come back to a locked pillar, so infer completion from their best score.
+      // model keep their "Done" ticks, so infer completion from their best score.
       appState.pillarGameDone[g] = !!(appState[PILLAR_GAME_BEST_FIELD[g]] && appState[PILLAR_GAME_BEST_FIELD[g]] > 0);
     }
   });
@@ -1789,16 +1776,10 @@
     if(name === 'learn') renderPillarLocks();
   }
 
-  /* ---------- LEARN: step-by-step pillar progression ---------- */
+  /* ---------- LEARN: pillar "done" markers (every pillar is open from the start) ---------- */
   var PILLAR_ORDER = ['budget', 'credit', 'saving', 'invest', 'risk', 'capital'];
   var PILLAR_GAME = { budget:'speedsort', credit:'billorder', saving:'blitz', invest:'memory', risk:'reflex', capital:null };
   var PILLAR_DONE_TAG_ID = { speedsort:'ssDoneTag', billorder:'boDoneTag', blitz:'bzDoneTag', memory:'mmDoneTag', reflex:'rxDoneTag' };
-  function isPillarUnlocked(key){
-    var idx = PILLAR_ORDER.indexOf(key);
-    if(idx <= 0) return true;
-    var prevGame = PILLAR_GAME[PILLAR_ORDER[idx - 1]];
-    return prevGame ? !!appState.pillarGameDone[prevGame] : true;
-  }
   function markPillarGameDone(game){
     if(!appState.pillarGameDone[game]){
       appState.pillarGameDone[game] = true;
@@ -1812,8 +1793,6 @@
       if(!card) return;
       var step = card.closest('.trail-step');
       if(!step) return;
-      var unlocked = isPillarUnlocked(key);
-      step.classList.toggle('locked', !unlocked);
       var marker = step.querySelector('.trail-marker');
       var game = PILLAR_GAME[key];
       if(marker) marker.classList.toggle('done', !!(game && appState.pillarGameDone[game]));
