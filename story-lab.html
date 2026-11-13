@@ -994,7 +994,8 @@
   }
   function loadAudioIndex(){
     if(!AUDIO || !window.fetch) return;
-    if(location.protocol === 'file:'){ audioSet = 'try'; return; }
+    var proto = location.protocol; if(proto === 'about:'){ try{ proto = parent.location.protocol; }catch(e){} }
+    if(proto === 'file:'){ audioSet = 'try'; return; }
     fetch(AUDIO_DIR + 'index.json').then(function(r){ return r.ok ? r.json() : []; }).then(function(list){
       if(Array.isArray(list) && list.length){ audioSet = {}; list.forEach(function(k){ audioSet[k] = 1; }); }
     }).catch(function(){});
