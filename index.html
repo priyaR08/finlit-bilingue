@@ -136,6 +136,18 @@
   .pillar-practice h5{ font-size:.86rem; font-weight:800; margin:0; }
   .pillar-practice h5 .es{ display:block; font-weight:600; font-size:.72rem; color:var(--ink-soft); margin-top:1px; }
   .pillar-practice p.tagline{ margin-top:8px; font-size:.82rem; }
+  .story-feature{ margin-top:14px; padding:16px; border-radius:16px; background:var(--surface-2); border:1px solid var(--mint); }
+  .story-feature-head{ display:flex; align-items:center; gap:10px; }
+  .story-feature h4{ font-size:1rem; font-weight:800; margin:0; }
+  .story-feature h4 .es{ display:block; font-weight:600; font-size:.74rem; color:var(--ink-soft); margin-top:1px; }
+  .story-feature p.tagline{ margin:10px 0 12px; font-size:.84rem; }
+  .story-feature + .toggle-btn{ margin-top:16px; }
+  details.extra-review{ margin-top:18px; border-top:1px solid var(--border); padding-top:12px; }
+  details.extra-review summary{ cursor:pointer; list-style:none; }
+  details.extra-review summary::-webkit-details-marker{ display:none; }
+  details.extra-review summary h5{ display:block; }
+  details.extra-review summary::after{ content:" +"; color:var(--mint); font-weight:800; }
+  details.extra-review[open] summary::after{ content:" –"; }
   .pillar-practice-actions{ margin-top:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   .pillar-play-btn{ background:var(--mint); color:#0A100D; border:none; border-radius:999px; padding:10px 20px; font-weight:800; font-size:.85rem; }
   .pillar-play-btn .i18n .es{ display:inline; color:#0A100D; opacity:.78; font-weight:700; }
@@ -897,13 +909,20 @@
         </div>
         <h3>Capital Raising<span class="i18n"><span class="es">Obtenci&oacute;n de Capital</span><span class="hi">पूंजी जुटाना</span></span></h3>
         <p class="tagline"><span class="i18n"><span class="es">Finding the money to start or grow. / Conseguir el dinero para empezar o crecer.</span><span class="hi">शुरुआत करने या आगे बढ़ने के लिए पैसे जुटाना।</span></span></p>
+        <div class="story-feature">
+          <div class="story-feature-head"><span class="pillar-practice-icon">&#127890;</span><h4>Rosa &amp; Dev's Startup Story<span class="i18n"><span class="es">La historia de Rosa y Dev</span><span class="hi">रोज़ा और देव की स्टार्टअप कहानी</span></span></h4></div>
+          <p class="tagline"><span class="i18n"><span class="es">Learn the paperwork behind starting a business, one short chapter at a time. Collect every document in your backpack. / Aprende los documentos detr&aacute;s de abrir un negocio, un cap&iacute;tulo corto a la vez. Re&uacute;ne cada documento en tu mochila.</span><span class="hi">Learn the paperwork behind starting a business, one short chapter at a time. Collect every document in your backpack. / व्यवसाय शुरू करने के पीछे के दस्तावेज़ एक-एक छोटे अध्याय में सीखें। हर दस्तावेज़ को अपने बैकपैक में इकट्ठा करें।</span></span></p>
+          <a class="pillar-play-btn" id="storyLabLink" href="story-lab.html" style="text-decoration:none;display:inline-block;">Start / <span class="i18n"><span class="es">Empezar</span><span class="hi">शुरू करें</span></span></a>
+        </div>
         <button class="toggle-btn" data-target="tc-capital">Explore<span class="i18n"><span class="es"> / Explorar</span><span class="hi"> / एक्सप्लोर करें</span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="more">
           <p style="font-size:.85rem;color:var(--ink-soft);line-height:1.55;">
             Getting the money a business or project needs to start or grow &mdash; for example by borrowing, or bringing in investors. <button class="speak-btn" type="button" data-text="Getting the money a business or project needs to start or grow — for example by borrowing, or bringing in investors." aria-label="Listen in English"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 5V4L8 9H4Z" fill="currentColor"/><path d="M16.2 8.8a5 5 0 0 1 0 6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><br><br>
             <span class="i18n"><span class="es" style="color:var(--ink-faint)">Conseguir el dinero que un negocio o proyecto necesita para comenzar o crecer &mdash; por ejemplo pidiendo pr&eacute;stamos o incorporando inversionistas.</span><span class="hi" style="color:var(--ink-faint)">किसी व्यवसाय या परियोजना को शुरू करने या बढ़ाने के लिए ज़रूरी पैसा जुटाना — जैसे उधार लेकर, या निवेशकों को शामिल करके।</span></span>
           </p>
-          <h5 style="font-size:.86rem;font-weight:800;margin:18px 0 10px;color:var(--ink);">Starting a business in America<span class="i18n"><span class="es" style="font-weight:600;font-size:.72rem;color:var(--ink-soft);margin-top:2px;">Iniciar un negocio en Estados Unidos</span><span class="hi" style="font-weight:600;font-size:.72rem;color:var(--ink-soft);margin-top:2px;">अमेरिका में व्यवसाय शुरू करना</span></span></h5>
+          <details class="extra-review">
+            <summary><h5 style="font-size:.86rem;font-weight:800;margin:0;color:var(--ink);">Starting a business in America<span class="i18n"><span class="es" style="font-weight:600;font-size:.72rem;color:var(--ink-soft);margin-top:2px;">Iniciar un negocio en Estados Unidos</span><span class="hi" style="font-weight:600;font-size:.72rem;color:var(--ink-soft);margin-top:2px;">अमेरिका में व्यवसाय शुरू करना</span></span></h5></summary>
+
           <div class="match-game" id="matchGame-startup">
             <p class="match-instructions">Tap a step, then tap what it costs or requires.<span class="i18n"><span class="es">Toca un paso y luego lo que cuesta o requiere.</span><span class="hi">एक चरण पर टैप करें, फिर उसकी लागत या आवश्यकता पर टैप करें।</span></span></p>
             <div class="match-progress" id="matchProgress-startup"></div>
@@ -914,12 +933,7 @@
             <p class="match-done-note" id="matchDone-startup">Nice! You matched them all.<span class="i18n"><span class="es">&iexcl;Bien hecho! Los emparejaste todos.</span><span class="hi">बहुत बढ़िया! आपने सभी का मिलान कर दिया।</span></span></p>
           </div>
           <p style="font-size:.68rem;color:var(--ink-faint);margin-top:10px;line-height:1.5;">Fees are typical ranges and vary by state and business type — always check your state's official filing site for exact costs.<span class="i18n"><span class="es" style="margin-top:3px;">Las tarifas son rangos t&iacute;picos y var&iacute;an seg&uacute;n el estado y el tipo de negocio &mdash; consulta siempre el sitio oficial de tu estado para conocer los costos exactos.</span><span class="hi" style="margin-top:3px;">शुल्क सामान्य अनुमान हैं और राज्य व व्यवसाय के प्रकार के अनुसार अलग-अलग होते हैं — सटीक लागत के लिए हमेशा अपने राज्य की आधिकारिक वेबसाइट देखें।</span></span></p>
-          <div class="pillar-practice">
-            <div class="pillar-practice-head"><span class="pillar-practice-icon">&#127890;</span><h5>Rosa &amp; Dev's Startup Story<span class="i18n"><span class="es">La historia de Rosa y Dev</span><span class="hi">रोज़ा और देव की स्टार्टअप कहानी</span></span></h5></div>
-            <p class="tagline"><span class="i18n"><span class="es">Learn the paperwork behind starting a business, one short chapter at a time. Collect every document in your backpack. / Aprende los documentos detr&aacute;s de abrir un negocio, un cap&iacute;tulo corto a la vez. Re&uacute;ne cada documento en tu mochila.</span><span class="hi">Learn the paperwork behind starting a business, one short chapter at a time. Collect every document in your backpack. / व्यवसाय शुरू करने के पीछे के दस्तावेज़ एक-एक छोटे अध्याय में सीखें। हर दस्तावेज़ को अपने बैकपैक में इकट्ठा करें।</span></span></p>
-            <div class="pillar-practice-actions">
-              <a class="pillar-play-btn" id="storyLabLink" href="story-lab.html" style="text-decoration:none;display:inline-block;">Start / <span class="i18n"><span class="es">Empezar</span><span class="hi">शुरू करें</span></span></a>
-            </div>
+          </details>
           </div>
         </div>
       </article>
