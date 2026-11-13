@@ -25,6 +25,8 @@
 
   .lab-top{max-width:480px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;}
   .wordmark{font-weight:800;font-size:1rem;letter-spacing:-.01em;}
+  html.embedded .lab-back-row, html.embedded .lang2-toggle, html.embedded .wordmark{display:none;}
+  html.embedded .lab-top{justify-content:flex-end;padding-top:10px;}
   .lab-back-row{max-width:480px;margin:0 auto;padding:10px 16px 0;}
   .lab-back{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ink-soft);text-decoration:none;padding:6px 0;}
   .lab-back:hover{color:var(--ink);}
@@ -223,6 +225,7 @@
 </style>
 </head>
 <body>
+<script>try{ if(window.self !== window.top) document.documentElement.classList.add("embedded"); }catch(e){ document.documentElement.classList.add("embedded"); }</script>
 <div class="lab-top">
   <div class="wordmark">FinLit Bilingüe<small>Story Lab</small></div>
   <div class="lab-right">
@@ -1236,6 +1239,8 @@
   Array.prototype.forEach.call(document.querySelectorAll('.lang2-btn'), function(btn){
     btn.addEventListener('click', function(){ state.lang = btn.getAttribute('data-lang'); save(); render(); });
   });
+  window.__labStop = function(){ try{ stopSpeech(); }catch(e){} };
+  window.__labSetLang = function(l){ if(l !== 'es' && l !== 'hi') return; state.lang = l; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} render(); };
   document.getElementById('packModal').addEventListener('click', function(e){ if(e.target === this) closePack(); });
   document.getElementById('voiceModal').addEventListener('click', function(e){ if(e.target === this) closeVoice(); });
   document.getElementById('voiceBtn').addEventListener('click', toggleVoice);

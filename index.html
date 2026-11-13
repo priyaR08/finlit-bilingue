@@ -616,6 +616,12 @@
         <p class="tagline"><span class="i18n"><span class="es">Six pillars of finance, each with a mini-game to practice. / Seis pilares de las finanzas, cada uno con un mini-juego para practicar.</span><span class="hi">वित्त के छह स्तंभ — हर एक के साथ अभ्यास के लिए एक मिनी-गेम।</span></span></p>
         <span class="arrow">Explore<span class="i18n"><span class="es"> / Explorar</span><span class="hi"> / एक्सप्लोर करें</span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </button>
+      <button class="mode-card" id="games-card">
+        <div class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <h2>Games<span class="i18n"><span class="es">Juegos</span><span class="hi">खेल</span></span></h2>
+        <p class="tagline"><span class="i18n"><span class="es">More ways to test what you know, mixing topics from every pillar. / M&aacute;s formas de poner a prueba lo que sabes, mezclando temas de todos los pilares.</span><span class="hi">More ways to test what you know, mixing topics from every pillar. / अपनी जानकारी परखने के और तरीके, जिनमें हर स्तंभ के विषय मिश्रित हैं।</span></span></p>
+        <span class="arrow">Explore<span class="i18n"><span class="es"> / Explorar</span><span class="hi"> / एक्सप्लोर करें</span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
     </div>
   </section>
 
@@ -934,7 +940,6 @@
           </div>
           <p style="font-size:.68rem;color:var(--ink-faint);margin-top:10px;line-height:1.5;">Fees are typical ranges and vary by state and business type — always check your state's official filing site for exact costs.<span class="i18n"><span class="es" style="margin-top:3px;">Las tarifas son rangos t&iacute;picos y var&iacute;an seg&uacute;n el estado y el tipo de negocio &mdash; consulta siempre el sitio oficial de tu estado para conocer los costos exactos.</span><span class="hi" style="margin-top:3px;">शुल्क सामान्य अनुमान हैं और राज्य व व्यवसाय के प्रकार के अनुसार अलग-अलग होते हैं — सटीक लागत के लिए हमेशा अपने राज्य की आधिकारिक वेबसाइट देखें।</span></span></p>
           </details>
-          </div>
         </div>
       </article>
       </div>
@@ -942,7 +947,11 @@
 
     </div>
 
-    <div class="section-head" id="games-head" style="padding-top:12px;">
+  </section>
+
+  <!-- ============ GAMES ============ -->
+  <section class="view" id="view-games">
+    <div class="section-head" style="padding-top:44px;">
       <h2>Games<span class="i18n"><span class="es">Juegos</span><span class="hi">खेल</span></span></h2>
       <p class="sub"><span class="i18n"><span class="es">More ways to test what you know, mixing topics from every pillar. / M&aacute;s formas de poner a prueba lo que sabes, mezclando temas de todos los pilares.</span><span class="hi">More ways to test what you know, mixing topics from every pillar. / अपनी जानकारी परखने के और तरीके, जिनमें हर स्तंभ के विषय मिश्रित हैं।</span></span></p>
     </div>
@@ -973,6 +982,11 @@
       </button>
     </div>
 
+  </section>
+
+  <!-- ============ STORY (Rosa & Dev, embedded) ============ -->
+  <section class="view" id="view-story">
+    <iframe id="storyFrame" title="Rosa &amp; Dev's Startup Story" allow="autoplay" style="display:block;width:100%;max-width:520px;margin:0 auto;border:0;height:600px;background:transparent;"></iframe>
   </section>
 
   <!-- ============ PLAY ============ -->
@@ -1155,7 +1169,7 @@
         <p class="quick-result-sub" id="quickResultPoints" style="margin-top:14px;font-weight:700;color:var(--ink);"></p>
         <div class="quick-result-actions">
           <button class="quick-again-btn" id="quickAgainBtn">Play again <span class="i18n"><span class="es">/ Jugar de nuevo</span><span class="hi">/ फिर से खेलें</span></span></button>
-          <button class="quick-home-btn" id="quickHomeBtn">Back to Learn / <span class="i18n"><span class="es">Volver a Aprender</span><span class="hi">सीखने पर वापस जाएँ</span></span></button>
+          <button class="quick-home-btn" id="quickHomeBtn">Back to Games / <span class="i18n"><span class="es">Volver a Juegos</span><span class="hi">खेलों पर वापस जाएँ</span></span></button>
         </div>
       </div>
 
@@ -1244,7 +1258,7 @@
         </div>
 
         <button type="button" class="quick-start-btn" id="allocContinueBtn" disabled>See what happens <span class="i18n"><span class="es">/ Ver qu&eacute; pasa</span><span class="hi">/ देखें क्या होता है</span></span></button>
-        <button type="button" class="salary-home-link" id="allocHomeLink">Back to Learn / <span class="i18n"><span class="es">Volver a Aprender</span><span class="hi">सीखने पर वापस जाएँ</span></span></button>
+        <button type="button" class="salary-home-link" id="allocHomeLink">Back to Games / <span class="i18n"><span class="es">Volver a Juegos</span><span class="hi">खेलों पर वापस जाएँ</span></span></button>
       </div>
 
       <div id="salary-scenario" style="display:none">
@@ -1262,7 +1276,7 @@
         <p class="salary-summary-text">Every round starts with the same $3,000 paycheck. The difference is never the salary — it's the choice of what to do with what's left.<span class="i18n"><span class="es">Cada ronda comienza con el mismo sueldo de $3,000. La diferencia nunca es el salario — es la decisi&oacute;n de qu&eacute; hacer con lo que queda.</span><span class="hi">हर राउंड $3,000 के एक जैसे वेतन से शुरू होता है। फर्क कभी वेतन का नहीं होता — फर्क इस बात का है कि बचे हुए पैसे का क्या किया जाए।</span></span></p>
         <div class="salary-result-actions">
           <button class="quick-again-btn" id="salaryAgainBtn">Try a different split <span class="i18n"><span class="es">/ Probar otra repartici&oacute;n</span><span class="hi">/ अलग बँटवारा आज़माएँ</span></span></button>
-          <button class="quick-home-btn" id="salaryHomeBtn">Back to Learn / <span class="i18n"><span class="es">Volver a Aprender</span><span class="hi">सीखने पर वापस जाएँ</span></span></button>
+          <button class="quick-home-btn" id="salaryHomeBtn">Back to Games / <span class="i18n"><span class="es">Volver a Juegos</span><span class="hi">खेलों पर वापस जाएँ</span></span></button>
         </div>
       </div>
 
@@ -1333,7 +1347,7 @@
         <div class="quick-result-actions">
           <button type="button" class="quick-home-btn" id="mcReviewBtn">Review What I Missed / <span class="i18n"><span class="es">Revisar lo que Fall&eacute;</span><span class="hi">जो छूटा उसे देखें</span></span></button>
           <button type="button" class="quick-again-btn" id="mcAgainBtn">Test Another Round / <span class="i18n"><span class="es">Probar Otra Ronda</span><span class="hi">एक और राउंड आज़माएँ</span></span></button>
-          <button type="button" class="quick-home-btn" id="mcHomeBtn">Back to Learn / <span class="i18n"><span class="es">Volver a Aprender</span><span class="hi">सीखने पर वापस जाएँ</span></span></button>
+          <button type="button" class="quick-home-btn" id="mcHomeBtn">Back to Games / <span class="i18n"><span class="es">Volver a Juegos</span><span class="hi">खेलों पर वापस जाएँ</span></span></button>
         </div>
       </div>
 
@@ -1642,7 +1656,7 @@
   renderBlitzBest();
   renderBillOrderBest();
 
-  var views = { home: document.getElementById('view-home'), learn: document.getElementById('view-learn'), play: document.getElementById('view-play'), quick: document.getElementById('view-quick'), salary: document.getElementById('view-salary'), moneychallenge: document.getElementById('view-moneychallenge'), speedsort: document.getElementById('view-speedsort'), memory: document.getElementById('view-memory'), reflex: document.getElementById('view-reflex'), blitz: document.getElementById('view-blitz'), billorder: document.getElementById('view-billorder') };
+  var views = { home: document.getElementById('view-home'), learn: document.getElementById('view-learn'), play: document.getElementById('view-play'), games: document.getElementById('view-games'), story: document.getElementById('view-story'), quick: document.getElementById('view-quick'), salary: document.getElementById('view-salary'), moneychallenge: document.getElementById('view-moneychallenge'), speedsort: document.getElementById('view-speedsort'), memory: document.getElementById('view-memory'), reflex: document.getElementById('view-reflex'), blitz: document.getElementById('view-blitz'), billorder: document.getElementById('view-billorder') };
   var homeBtn = document.getElementById('homeBtn');
   var avatarChip = document.getElementById('avatarChip');
   var badgeCount = 0;
@@ -1762,17 +1776,18 @@
   }
 
   var currentViewName = 'home';
-  var GAME_PILLAR_FOR_VIEW = { speedsort:'budget', billorder:'credit', blitz:'saving', memory:'invest', reflex:'risk', play:'games', quick:'games', salary:'games', moneychallenge:'games' };
+  var GAME_PILLAR_FOR_VIEW = { story:'capital', speedsort:'budget', billorder:'credit', blitz:'saving', memory:'invest', reflex:'risk' };
+  var GAMES_TAB_VIEWS = { play:1, quick:1, salary:1, moneychallenge:1 };
 
   /* ---------- second-language toggle (Spanish/Hindi) ---------- */
   var HOME_BTN_LABELS = {
-    es: { home:'&larr; Home / Inicio', learn:'&larr; Learn / Aprender' },
-    hi: { home:'&larr; Home / होम', learn:'&larr; Learn / सीखें' }
+    es: { home:'&larr; Home / Inicio', learn:'&larr; Learn / Aprender', games:'&larr; Games / Juegos' },
+    hi: { home:'&larr; Home / होम', learn:'&larr; Learn / सीखें', games:'&larr; Games / खेल' }
   };
   function renderHomeBtnLabel(){
     var pillar = GAME_PILLAR_FOR_VIEW[currentViewName];
     var labels = HOME_BTN_LABELS[appState.secondLang] || HOME_BTN_LABELS.es;
-    homeBtn.innerHTML = pillar ? labels.learn : labels.home;
+    homeBtn.innerHTML = pillar ? labels.learn : (GAMES_TAB_VIEWS[currentViewName] ? labels.games : labels.home);
   }
   var SECOND_LANG_LISTENERS = [];
   function applySecondLang(){
@@ -1799,6 +1814,7 @@
     renderHomeBtnLabel();
     window.scrollTo({top:0, behavior:'smooth'});
     if(name === 'learn') renderPillarLocks();
+    if(name !== 'story'){ try{ if(storyFrame && storyFrame.contentWindow && storyFrame.contentWindow.__labStop) storyFrame.contentWindow.__labStop(); }catch(e){} }
   }
 
   /* ---------- LEARN: pillar "done" markers (every pillar is open from the start) ---------- */
@@ -1828,11 +1844,6 @@
     });
   }
   function scrollToPillar(key){
-    if(key === 'games'){
-      var gh = document.getElementById('games-head');
-      if(gh) setTimeout(function(){ gh.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);
-      return;
-    }
     var card = document.getElementById('tc-' + key);
     if(!card) return;
     card.classList.add('open');
@@ -1842,6 +1853,26 @@
     }, 60);
   }
   document.getElementById('learn-card').addEventListener('click', function(){ show('learn'); });
+  document.getElementById('games-card').addEventListener('click', function(){ show('games'); });
+  /* Rosa & Dev story: opens inside this page (same site, shared language, progress and audio) */
+  var storyFrame = document.getElementById('storyFrame');
+  function sizeStoryFrame(){
+    var top = storyFrame.getBoundingClientRect().top + window.pageYOffset;
+    storyFrame.style.height = Math.max(420, window.innerHeight - (top - window.pageYOffset)) + 'px';
+  }
+  function pushLangToStory(){
+    try{ if(storyFrame.contentWindow && storyFrame.contentWindow.__labSetLang) storyFrame.contentWindow.__labSetLang(appState.secondLang); }catch(e){}
+  }
+  SECOND_LANG_LISTENERS.push(pushLangToStory);
+  storyFrame.addEventListener('load', pushLangToStory);
+  document.getElementById('storyLabLink').addEventListener('click', function(e){
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    if(!storyFrame.getAttribute('src')) storyFrame.setAttribute('src', 'story-lab.html');
+    show('story');
+    setTimeout(sizeStoryFrame, 50);
+  });
+  window.addEventListener('resize', function(){ if(currentViewName === 'story') sizeStoryFrame(); });
   if(location.hash === '#capital'){ show('learn'); scrollToPillar('capital'); }
   document.getElementById('play-card').addEventListener('click', function(){ show('play'); });
   document.getElementById('quick-card').addEventListener('click', function(){ show('quick'); resetQuickView(); });
@@ -1859,6 +1890,8 @@
     if(pillar){
       show('learn');
       scrollToPillar(pillar);
+    } else if(GAMES_TAB_VIEWS[currentViewName]){
+      show('games');
     } else {
       show('home');
     }
@@ -2381,7 +2414,7 @@
 
   document.getElementById('quickStartBtn').addEventListener('click', startQuickRound);
   document.getElementById('quickAgainBtn').addEventListener('click', startQuickRound);
-  document.getElementById('quickHomeBtn').addEventListener('click', function(){ show('learn'); resetQuickView(); scrollToPillar('games'); });
+  document.getElementById('quickHomeBtn').addEventListener('click', function(){ show('games'); resetQuickView(); });
 
   /* ---------- Salary Path: allocate $1,500, then see what happens ----------
      How it works: the player taps chips to fill three jars (Save, Invest,
@@ -2577,8 +2610,8 @@
 
   document.getElementById('salaryStartBtn').addEventListener('click', startSalaryPath);
   document.getElementById('salaryAgainBtn').addEventListener('click', startSalaryPath);
-  document.getElementById('salaryHomeBtn').addEventListener('click', function(){ show('learn'); resetSalaryView(); scrollToPillar('games'); });
-  document.getElementById('allocHomeLink').addEventListener('click', function(){ show('learn'); resetSalaryView(); scrollToPillar('games'); });
+  document.getElementById('salaryHomeBtn').addEventListener('click', function(){ show('games'); resetSalaryView(); });
+  document.getElementById('allocHomeLink').addEventListener('click', function(){ show('games'); resetSalaryView(); });
   document.getElementById('allocContinueBtn').addEventListener('click', function(){
     if(salaryRemaining() !== 0) return;
     salaryScenarioIdx = 0;
@@ -3205,7 +3238,7 @@
     btn.addEventListener('click', function(){ mcStartGame(btn.dataset.mcCategory); });
   });
   document.getElementById('mcAgainBtn').addEventListener('click', function(){ mcStartGame(mcState.category); });
-  document.getElementById('mcHomeBtn').addEventListener('click', function(){ show('learn'); resetMoneyChallenge(); scrollToPillar('games'); });
+  document.getElementById('mcHomeBtn').addEventListener('click', function(){ show('games'); resetMoneyChallenge(); });
   document.getElementById('mcReviewBtn').addEventListener('click', function(){
     mcResultsView.style.display = 'none';
     mcReviewView.style.display = 'block';
