@@ -148,6 +148,14 @@
   details.extra-review summary h5{ display:block; }
   details.extra-review summary::after{ content:" +"; color:var(--mint); font-weight:800; }
   details.extra-review[open] summary::after{ content:" –"; }
+  .fs-explain{ margin-top:18px; padding:16px; border-radius:16px; background:var(--surface-2); border:1px solid var(--border-strong); text-align:left; }
+  .fs-explain-head{ font-weight:800; font-size:.95rem; margin:0 0 6px; }
+  .fs-explain-head.good{ color:var(--mint); }
+  .fs-explain-head.bad{ color:var(--amber); }
+  .fs-explain-body{ font-size:.86rem; line-height:1.5; color:var(--ink-soft); margin:0 0 14px; }
+  .fs-explain-body .es{ display:block; color:var(--ink-faint); margin-top:4px; }
+  .ss-bucket.fs-off{ pointer-events:none; opacity:.6; }
+  .fs-explain .quick-start-btn{ width:100%; margin-top:0; }
   .pillar-practice-actions{ margin-top:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   .pillar-play-btn{ background:var(--mint); color:#0A100D; border:none; border-radius:999px; padding:10px 20px; font-weight:800; font-size:.85rem; }
   .pillar-play-btn .i18n .es{ display:inline; color:#0A100D; opacity:.78; font-weight:700; }
@@ -491,7 +499,7 @@
   .ss-feedback-pop.bad{ color:#E5836F; }
   @keyframes ssPop{ 0%{ opacity:0; transform:translateY(0);} 20%{ opacity:1;} 100%{ opacity:0; transform:translateY(-34px); } }
   .ss-buckets{ display:flex; gap:14px; justify-content:center; }
-  .ss-bucket{ flex:1; max-width:220px; background:var(--surface); border:2px solid var(--border-strong); border-radius:18px; padding:18px 12px; text-align:center; transition:transform .12s ease, border-color .12s ease, background .12s ease; }
+  .ss-bucket{ color:var(--ink); flex:1; max-width:220px; background:var(--surface); border:2px solid var(--border-strong); border-radius:18px; padding:18px 12px; text-align:center; transition:transform .12s ease, border-color .12s ease, background .12s ease; }
   .ss-bucket:active{ transform:scale(.96); }
   .ss-bucket-need{ border-color:var(--sky-dim); }
   .ss-bucket-want{ border-color:var(--amber-dim); }
@@ -915,17 +923,21 @@
         </div>
         <h3>Capital Raising<span class="i18n"><span class="es">Obtenci&oacute;n de Capital</span><span class="hi">पूंजी जुटाना</span></span></h3>
         <p class="tagline"><span class="i18n"><span class="es">Finding the money to start or grow. / Conseguir el dinero para empezar o crecer.</span><span class="hi">शुरुआत करने या आगे बढ़ने के लिए पैसे जुटाना।</span></span></p>
-        <div class="story-feature">
-          <div class="story-feature-head"><span class="pillar-practice-icon">&#127890;</span><h4>Rosa &amp; Dev's Startup Story<span class="i18n"><span class="es">La historia de Rosa y Dev</span><span class="hi">रोज़ा और देव की स्टार्टअप कहानी</span></span></h4></div>
-          <p class="tagline"><span class="i18n"><span class="es">Learn the paperwork behind starting a business, one short chapter at a time. Collect every document in your backpack. / Aprende los documentos detr&aacute;s de abrir un negocio, un cap&iacute;tulo corto a la vez. Re&uacute;ne cada documento en tu mochila.</span><span class="hi">Learn the paperwork behind starting a business, one short chapter at a time. Collect every document in your backpack. / व्यवसाय शुरू करने के पीछे के दस्तावेज़ एक-एक छोटे अध्याय में सीखें। हर दस्तावेज़ को अपने बैकपैक में इकट्ठा करें।</span></span></p>
-          <a class="pillar-play-btn" id="storyLabLink" href="#story" style="text-decoration:none;display:inline-block;">Start / <span class="i18n"><span class="es">Empezar</span><span class="hi">शुरू करें</span></span></a>
-        </div>
         <button class="toggle-btn" data-target="tc-capital">Explore<span class="i18n"><span class="es"> / Explorar</span><span class="hi"> / एक्सप्लोर करें</span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="more">
           <p style="font-size:.85rem;color:var(--ink-soft);line-height:1.55;">
             Getting the money a business or project needs to start or grow &mdash; for example by borrowing, or bringing in investors. <button class="speak-btn" type="button" data-text="Getting the money a business or project needs to start or grow — for example by borrowing, or bringing in investors." aria-label="Listen in English"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 5V4L8 9H4Z" fill="currentColor"/><path d="M16.2 8.8a5 5 0 0 1 0 6.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><br><br>
             <span class="i18n"><span class="es" style="color:var(--ink-faint)">Conseguir el dinero que un negocio o proyecto necesita para comenzar o crecer &mdash; por ejemplo pidiendo pr&eacute;stamos o incorporando inversionistas.</span><span class="hi" style="color:var(--ink-faint)">किसी व्यवसाय या परियोजना को शुरू करने या बढ़ाने के लिए ज़रूरी पैसा जुटाना — जैसे उधार लेकर, या निवेशकों को शामिल करके।</span></span>
           </p>
+          <div class="pillar-practice">
+            <div class="pillar-practice-head"><span class="pillar-practice-icon">&#128176;</span><h5>Practice: Funding Sort<span class="i18n"><span class="es">Practica: Clasificaci&oacute;n de Fondos</span><span class="hi">अभ्यास: फंडिंग सॉर्ट</span></span></h5></div>
+            <p class="tagline"><span class="i18n"><span class="es">Borrow it or bring in investors? Sort ten ways to fund a business. / &iquest;Pedir prestado o sumar inversionistas? Clasifica diez formas de financiar un negocio.</span><span class="hi">Borrow it or bring in investors? Sort ten ways to fund a business. / उधार लेना या निवेशक जोड़ना? व्यवसाय को पैसा जुटाने के दस तरीके छाँटिए।</span></span></p>
+            <div class="pillar-practice-actions">
+              <button type="button" class="pillar-play-btn" id="fsPillarPlayBtn">Play / <span class="i18n"><span class="es">Jugar</span><span class="hi">खेलें</span></span></button>
+              <span class="mode-best-pill" id="fsHomeBestPill" hidden>Best <span class="i18n"><span class="es">Mejor</span><span class="hi">बेस्ट</span></span>: <b id="fsHomeBestNum">0</b></span>
+              <span class="pillar-done-tag" id="fsDoneTag" hidden>&#10003; Done<span class="i18n"><span class="es">Hecho</span><span class="hi">पूरा हुआ</span></span></span>
+            </div>
+          </div>
           <details class="extra-review">
             <summary><h5 style="font-size:.86rem;font-weight:800;margin:0;color:var(--ink);">Starting a business in America<span class="i18n"><span class="es" style="font-weight:600;font-size:.72rem;color:var(--ink-soft);margin-top:2px;">Iniciar un negocio en Estados Unidos</span><span class="hi" style="font-weight:600;font-size:.72rem;color:var(--ink-soft);margin-top:2px;">अमेरिका में व्यवसाय शुरू करना</span></span></h5></summary>
 
@@ -985,6 +997,58 @@
   <!-- ============ STORY (Rosa & Dev, embedded) ============ -->
   <section class="view" id="view-story">
     <iframe id="storyFrame" title="Rosa &amp; Dev's Startup Story" allow="autoplay" style="display:block;width:100%;max-width:520px;margin:0 auto;border:0;height:600px;background:transparent;"></iframe>
+  </section>
+
+  <!-- ============ FUNDING SORT ============ -->
+  <section class="view" id="view-fundsort">
+    <div class="quick-wrap">
+
+      <div id="fs-start" class="quick-start">
+        <div class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="16" r="3.2"/><circle cx="15" cy="8" r="3.2"/><path d="M11 12l1-1"/></svg></div>
+        <h2>Funding Sort<span class="i18n"><span class="es">Clasificaci&oacute;n de Fondos</span><span class="hi">फंडिंग सॉर्ट</span></span></h2>
+        <p class="sub">Founders get money in two main ways: they borrow it, or they bring in investors. For each funding source, which one is it? Take your time &mdash; there is no clock.<br><span class="i18n"><span class="es">Los fundadores consiguen dinero de dos formas principales: lo piden prestado o suman inversionistas. En cada fuente de fondos, &iquest;cu&aacute;l es? T&oacute;mate tu tiempo: no hay reloj.</span><span class="hi">संस्थापक पैसा मुख्य रूप से दो तरीकों से जुटाते हैं: उधार लेकर या निवेशकों को जोड़कर। हर स्रोत के लिए बताइए कि वह कौन सा है। अपना समय लीजिए, कोई घड़ी नहीं है।</span></span></p>
+        <div class="ss-result-best" id="fsIntroBest" hidden>&#127942; Best score <span class="i18n"><span class="es">Mejor puntaje</span><span class="hi">सर्वश्रेष्ठ स्कोर</span></span>: <b id="fsIntroBestNum">0</b></div>
+        <button class="quick-start-btn" id="fsStartBtn">Start sorting / <span class="i18n"><span class="es">Empezar a clasificar</span><span class="hi">छाँटना शुरू करें</span></span></button>
+      </div>
+
+      <div id="fs-game" style="display:none">
+        <div class="quick-score-row">
+          <span class="stat-chip"><span class="stat-icon">&#128203;</span><span class="stat-num" id="fsProgressNum">1 / 10</span></span>
+          <span class="stat-chip"><span class="stat-icon">⭐</span><span class="stat-num" id="fsScoreNum">0</span><span class="stat-label">points<span class="i18n"><span class="es">puntos</span><span class="hi">अंक</span></span></span></span>
+        </div>
+        <div class="ss-stage" id="fsStage"></div>
+        <div class="ss-buckets">
+          <button type="button" class="ss-bucket ss-bucket-need" id="fsDebtBtn">
+            <span class="ss-bucket-icon">&#127974;</span>
+            <span class="ss-bucket-label">Borrow it<span class="i18n"><span class="es">Pedir prestado</span><span class="hi">उधार लेना</span></span></span>
+          </button>
+          <button type="button" class="ss-bucket ss-bucket-want" id="fsEquityBtn">
+            <span class="ss-bucket-icon">&#129309;</span>
+            <span class="ss-bucket-label">Investors<span class="i18n"><span class="es">Inversionistas</span><span class="hi">निवेशक</span></span></span>
+          </button>
+        </div>
+        <div class="fs-explain" id="fsExplain" hidden>
+          <p class="fs-explain-head" id="fsExplainHead"></p>
+          <p class="fs-explain-body" id="fsExplainBody"></p>
+          <button type="button" class="quick-start-btn" id="fsNextBtn">Next / <span class="i18n"><span class="es">Siguiente</span><span class="hi">अगला</span></span></button>
+        </div>
+      </div>
+
+      <div id="fs-result" class="quick-result" style="display:none">
+        <span class="eyebrow">Round complete<span class="i18n" style="display:block;text-transform:none;letter-spacing:0;color:var(--ink-soft);font-weight:600;"><span class="es">Ronda completa</span><span class="hi">राउंड पूरा हुआ</span></span></span>
+        <p class="quick-result-num" id="fsResultScore">0</p>
+        <p class="quick-result-sub">points scored / <span class="i18n"><span class="es">puntos obtenidos</span><span class="hi">अंक प्राप्त हुए</span></span></p>
+        <div class="ss-result-stats">
+          <span class="stat-chip"><span class="stat-icon">🎯</span><span class="stat-num" id="fsResultCorrect">0 / 10</span><span class="stat-label">correct<span class="i18n"><span class="es">correctas</span><span class="hi">सही</span></span></span></span>
+        </div>
+        <div class="ss-result-best" id="fsResultBest">&#127942; Best score <span class="i18n"><span class="es">Mejor puntaje</span><span class="hi">सर्वश्रेष्ठ स्कोर</span></span>: <b id="fsResultBestNum">0</b></div>
+        <div class="quick-result-actions">
+          <button class="quick-again-btn" id="fsAgainBtn">Play again / <span class="i18n"><span class="es">Jugar de nuevo</span><span class="hi">फिर से खेलें</span></span></button>
+          <button class="quick-home-btn" id="fsHomeBtn">Back to Learn / <span class="i18n"><span class="es">Volver a Aprender</span><span class="hi">सीखने पर वापस जाएँ</span></span></button>
+        </div>
+      </div>
+
+    </div>
   </section>
 
   <!-- ============ PLAY ============ -->
@@ -1602,7 +1666,7 @@
       var raw = localStorage.getItem(STATE_KEY);
       if(raw){ var parsed = JSON.parse(raw); if(parsed && typeof parsed === 'object') return parsed; }
     }catch(e){}
-    return { streak:0, bestStreak:0, lastVisit:null, score:0, speedSortBest:0, memoryBestMoves:0, reflexBest:0, blitzBest:0, billOrderBest:0, secondLang:'es' };
+    return { streak:0, bestStreak:0, lastVisit:null, score:0, speedSortBest:0, memoryBestMoves:0, reflexBest:0, blitzBest:0, billOrderBest:0, fundSortBest:0, secondLang:'es' };
   }
   var appState = loadState();
   if(appState.secondLang !== 'es' && appState.secondLang !== 'hi') appState.secondLang = 'es';
@@ -1611,7 +1675,8 @@
   if(typeof appState.reflexBest !== 'number') appState.reflexBest = 0;
   if(typeof appState.blitzBest !== 'number') appState.blitzBest = 0;
   if(typeof appState.billOrderBest !== 'number') appState.billOrderBest = 0;
-  var PILLAR_GAME_BEST_FIELD = { speedsort:'speedSortBest', billorder:'billOrderBest', blitz:'blitzBest', memory:'memoryBestMoves', reflex:'reflexBest' };
+  if(typeof appState.fundSortBest !== 'number') appState.fundSortBest = 0;
+  var PILLAR_GAME_BEST_FIELD = { speedsort:'speedSortBest', billorder:'billOrderBest', blitz:'blitzBest', memory:'memoryBestMoves', reflex:'reflexBest', fundsort:'fundSortBest' };
   if(!appState.pillarGameDone || typeof appState.pillarGameDone !== 'object') appState.pillarGameDone = {};
   Object.keys(PILLAR_GAME_BEST_FIELD).forEach(function(g){
     if(typeof appState.pillarGameDone[g] !== 'boolean'){
@@ -1655,7 +1720,7 @@
   renderBlitzBest();
   renderBillOrderBest();
 
-  var views = { home: document.getElementById('view-home'), learn: document.getElementById('view-learn'), play: document.getElementById('view-play'), story: document.getElementById('view-story'), quick: document.getElementById('view-quick'), salary: document.getElementById('view-salary'), moneychallenge: document.getElementById('view-moneychallenge'), speedsort: document.getElementById('view-speedsort'), memory: document.getElementById('view-memory'), reflex: document.getElementById('view-reflex'), blitz: document.getElementById('view-blitz'), billorder: document.getElementById('view-billorder') };
+  var views = { home: document.getElementById('view-home'), learn: document.getElementById('view-learn'), play: document.getElementById('view-play'), story: document.getElementById('view-story'), fundsort: document.getElementById('view-fundsort'), quick: document.getElementById('view-quick'), salary: document.getElementById('view-salary'), moneychallenge: document.getElementById('view-moneychallenge'), speedsort: document.getElementById('view-speedsort'), memory: document.getElementById('view-memory'), reflex: document.getElementById('view-reflex'), blitz: document.getElementById('view-blitz'), billorder: document.getElementById('view-billorder') };
   var homeBtn = document.getElementById('homeBtn');
   var avatarChip = document.getElementById('avatarChip');
   var badgeCount = 0;
@@ -1776,7 +1841,7 @@
 
   var currentViewName = 'home';
   var storyOrigin = 'learn';
-  var GAME_PILLAR_FOR_VIEW = { story:'capital', speedsort:'budget', billorder:'credit', blitz:'saving', memory:'invest', reflex:'risk', play:'games', quick:'games', salary:'games', moneychallenge:'games' };
+  var GAME_PILLAR_FOR_VIEW = { fundsort:'capital', speedsort:'budget', billorder:'credit', blitz:'saving', memory:'invest', reflex:'risk', play:'games', quick:'games', salary:'games', moneychallenge:'games' };
 
   /* ---------- second-language toggle (Spanish/Hindi) ---------- */
   var HOME_BTN_LABELS = {
@@ -1819,8 +1884,8 @@
 
   /* ---------- LEARN: pillar "done" markers (every pillar is open from the start) ---------- */
   var PILLAR_ORDER = ['budget', 'credit', 'saving', 'invest', 'risk', 'capital'];
-  var PILLAR_GAME = { budget:'speedsort', credit:'billorder', saving:'blitz', invest:'memory', risk:'reflex', capital:null };
-  var PILLAR_DONE_TAG_ID = { speedsort:'ssDoneTag', billorder:'boDoneTag', blitz:'bzDoneTag', memory:'mmDoneTag', reflex:'rxDoneTag' };
+  var PILLAR_GAME = { budget:'speedsort', credit:'billorder', saving:'blitz', invest:'memory', risk:'reflex', capital:'fundsort' };
+  var PILLAR_DONE_TAG_ID = { speedsort:'ssDoneTag', billorder:'boDoneTag', blitz:'bzDoneTag', memory:'mmDoneTag', reflex:'rxDoneTag', fundsort:'fsDoneTag' };
   function markPillarGameDone(game){
     if(!appState.pillarGameDone[game]){
       appState.pillarGameDone[game] = true;
@@ -1882,10 +1947,6 @@
     show('story');
     setTimeout(sizeStoryFrame, 50);
   }
-  document.getElementById('storyLabLink').addEventListener('click', function(e){
-    if(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-    e.preventDefault(); openStory('learn');
-  });
   document.getElementById('startup-card').addEventListener('click', function(){ openStory('home'); });
   window.addEventListener('resize', function(){ if(currentViewName === 'story') sizeStoryFrame(); });
   if(location.hash === '#capital'){ show('learn'); scrollToPillar('capital'); }
@@ -1902,7 +1963,7 @@
     var pillar = GAME_PILLAR_FOR_VIEW[currentViewName];
     if(currentViewName === 'story' && storyOrigin === 'home') pillar = null;
     resetPlay(); resetQuickView(); resetSalaryView(); resetMoneyChallenge();
-    resetSpeedSort(); resetMemory(); resetReflex(); resetBlitz(); resetBillOrder();
+    resetSpeedSort(); resetMemory(); resetReflex(); resetBlitz(); resetBillOrder(); resetFundSort();
     if(pillar){
       show('learn');
       scrollToPillar(pillar);
@@ -3511,6 +3572,128 @@
     document.getElementById('ss-start').style.display = 'block';
     renderSpeedSortBest();
   }
+
+  /* ---------- FUNDING SORT: borrow it, or bring in investors? (Capital Raising practice) ---------- */
+  var FS_ITEMS = [
+    { id:'d1', en:'Bank loan', es:'Préstamo bancario', hi:'बैंक ऋण', icon:'🏦', type:'debt' },
+    { id:'d2', en:'Business credit card', es:'Tarjeta de crédito empresarial', hi:'बिज़नेस क्रेडिट कार्ड', icon:'💳', type:'debt' },
+    { id:'d3', en:'Line of credit', es:'Línea de crédito', hi:'क्रेडिट लाइन', icon:'🧾', type:'debt' },
+    { id:'d4', en:'Equipment loan', es:'Préstamo para equipo', hi:'उपकरण ऋण', icon:'🛠️', type:'debt' },
+    { id:'d5', en:'Loan from a family member (to be paid back)', es:'Préstamo de un familiar (se devuelve)', hi:'परिवार के सदस्य से ऋण (चुकाना होगा)', icon:'👪', type:'debt' },
+    { id:'e1', en:'An angel investor buys a share of the company', es:'Un inversionista ángel compra una parte de la empresa', hi:'एंजेल निवेशक कंपनी का एक हिस्सा खरीदता है', icon:'😇', type:'equity' },
+    { id:'e2', en:'A venture capital firm invests', es:'Una firma de capital de riesgo invierte', hi:'वेंचर कैपिटल कंपनी निवेश करती है', icon:'🏢', type:'equity' },
+    { id:'e3', en:'A partner pays cash for part of the company', es:'Un socio paga efectivo por una parte de la empresa', hi:'साझेदार कंपनी के एक हिस्से के लिए नकद देता है', icon:'🤝', type:'equity' },
+    { id:'e4', en:'Equity crowdfunding: many people buy small shares', es:'Financiamiento colectivo con acciones: muchas personas compran partes pequeñas', hi:'शेयरों वाली क्राउडफंडिंग: कई लोग छोटे हिस्से खरीदते हैं', icon:'👥', type:'equity' },
+    { id:'e5', en:'An investor gets 20% of the company', es:'Un inversionista recibe el 20% de la empresa', hi:'एक निवेशक को कंपनी का 20% मिलता है', icon:'📊', type:'equity' }
+  ];
+  var FS_EXPLAIN = {
+    debt: {
+      en: 'You borrow it and pay it back, usually with interest. You keep full ownership of your company.',
+      es: 'Lo pides prestado y lo devuelves, normalmente con intereses. Conservas toda la propiedad de tu empresa.',
+      hi: 'आप इसे उधार लेते हैं और आमतौर पर ब्याज के साथ चुकाते हैं। आपकी कंपनी का पूरा मालिकाना हक़ आपके पास रहता है।'
+    },
+    equity: {
+      en: 'Investors put in money and get a share of the company. You do not repay it every month, but you share ownership.',
+      es: 'Los inversionistas ponen dinero y reciben una parte de la empresa. No se devuelve cada mes, pero compartes la propiedad.',
+      hi: 'निवेशक पैसा लगाते हैं और कंपनी में हिस्सेदारी पाते हैं। इसे हर महीने नहीं चुकाना पड़ता, पर मालिकाना हक़ बँटता है।'
+    }
+  };
+  var FS_PER_ROUND = 10;
+  var fsDeck = [], fsIdx = 0, fsScore = 0, fsCorrect = 0, fsAnswered = false, fsCurrent = null;
+  var fsStageEl = document.getElementById('fsStage');
+  function fsShuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function fsUpdateHUD(){
+    document.getElementById('fsProgressNum').textContent = Math.min(fsIdx + 1, FS_PER_ROUND) + ' / ' + FS_PER_ROUND;
+    document.getElementById('fsScoreNum').textContent = fsScore;
+  }
+  function fsShowItem(){
+    fsAnswered = false;
+    fsCurrent = fsDeck[fsIdx];
+    document.getElementById('fsExplain').hidden = true;
+    document.getElementById('fsDebtBtn').classList.remove('fs-off');
+    document.getElementById('fsEquityBtn').classList.remove('fs-off');
+    fsStageEl.innerHTML =
+      '<div class="ss-item-card" id="fsItemCard">' +
+        '<div class="ss-item-icon">' + fsCurrent.icon + '</div>' +
+        '<div class="ss-item-name">' + fsCurrent.en + '<span class="es">' + lang2(fsCurrent.es, fsCurrent.hi) + '</span></div>' +
+      '</div>';
+    fsUpdateHUD();
+  }
+  function fsAnswer(choice){
+    if(fsAnswered || !fsCurrent) return;
+    fsAnswered = true;
+    var ok = choice === fsCurrent.type;
+    if(ok){ fsScore += 10; fsCorrect++; }
+    var card = document.getElementById('fsItemCard');
+    if(card) card.classList.add(ok ? 'correct' : 'wrong');
+    document.getElementById('fsDebtBtn').classList.add('fs-off');
+    document.getElementById('fsEquityBtn').classList.add('fs-off');
+    var head = document.getElementById('fsExplainHead');
+    var isHi = appState.secondLang === 'hi';
+    var typeName = fsCurrent.type === 'debt'
+      ? (isHi ? 'Borrow it / उधार लेना' : 'Borrow it / Pedir prestado')
+      : (isHi ? 'Investors / निवेशक' : 'Investors / Inversionistas');
+    head.className = 'fs-explain-head ' + (ok ? 'good' : 'bad');
+    head.textContent = (ok ? (isHi ? 'Correct! / सही! ' : 'Correct! / ¡Correcto! ') : (isHi ? 'Not quite. / बिल्कुल सही नहीं। ' : 'Not quite. / No exactamente. ')) + '→ ' + typeName;
+    var ex = FS_EXPLAIN[fsCurrent.type];
+    document.getElementById('fsExplainBody').innerHTML = ex.en + '<span class="es">' + lang2(ex.es, ex.hi) + '</span>';
+    document.getElementById('fsNextBtn').firstChild.nodeValue = (fsIdx + 1 >= FS_PER_ROUND) ? 'See results / ' : 'Next / ';
+    document.getElementById('fsExplain').hidden = false;
+    fsUpdateHUD();
+  }
+  function fsNext(){
+    fsIdx++;
+    if(fsIdx >= FS_PER_ROUND){ fsEnd(); return; }
+    fsShowItem();
+  }
+  function fsEnd(){
+    var newBest = fsScore > appState.fundSortBest;
+    if(newBest) appState.fundSortBest = fsScore;
+    if(fsScore > 0) addScore(Math.round(fsScore / 5)); else saveState();
+    renderFundSortBest();
+    document.getElementById('fsResultScore').textContent = fsScore;
+    document.getElementById('fsResultCorrect').textContent = fsCorrect + ' / ' + FS_PER_ROUND;
+    document.getElementById('fsResultBestNum').textContent = appState.fundSortBest;
+    document.getElementById('fsResultBest').classList.toggle('newbest', newBest);
+    document.getElementById('fs-game').style.display = 'none';
+    document.getElementById('fs-result').style.display = 'block';
+    markPillarGameDone('fundsort');
+  }
+  function fsStart(){
+    var debts = fsShuffle(FS_ITEMS.filter(function(i){ return i.type === 'debt'; })).slice(0, FS_PER_ROUND / 2);
+    var eq = fsShuffle(FS_ITEMS.filter(function(i){ return i.type === 'equity'; })).slice(0, FS_PER_ROUND / 2);
+    fsDeck = fsShuffle(debts.concat(eq));
+    fsIdx = 0; fsScore = 0; fsCorrect = 0;
+    document.getElementById('fs-start').style.display = 'none';
+    document.getElementById('fs-result').style.display = 'none';
+    document.getElementById('fs-game').style.display = 'block';
+    fsShowItem();
+  }
+  function renderFundSortBest(){
+    var best = appState.fundSortBest || 0;
+    var pill = document.getElementById('fsHomeBestPill'), num = document.getElementById('fsHomeBestNum');
+    if(pill && num){ num.textContent = best; pill.hidden = best <= 0; }
+    var ib = document.getElementById('fsIntroBest'), inum = document.getElementById('fsIntroBestNum');
+    if(ib && inum){ inum.textContent = best; ib.hidden = best <= 0; }
+  }
+  function resetFundSort(){
+    document.getElementById('fs-game').style.display = 'none';
+    document.getElementById('fs-result').style.display = 'none';
+    document.getElementById('fs-start').style.display = 'block';
+    renderFundSortBest();
+  }
+  document.getElementById('fsStartBtn').addEventListener('click', fsStart);
+  document.getElementById('fsAgainBtn').addEventListener('click', fsStart);
+  document.getElementById('fsDebtBtn').addEventListener('click', function(){ fsAnswer('debt'); });
+  document.getElementById('fsEquityBtn').addEventListener('click', function(){ fsAnswer('equity'); });
+  document.getElementById('fsNextBtn').addEventListener('click', fsNext);
+  document.getElementById('fsHomeBtn').addEventListener('click', function(){ show('learn'); resetFundSort(); scrollToPillar('capital'); });
+  document.getElementById('fsPillarPlayBtn').addEventListener('click', function(){ show('fundsort'); resetFundSort(); });
+  renderFundSortBest();
   document.getElementById('ssStartBtn').addEventListener('click', ssStartRound);
   document.getElementById('ssAgainBtn').addEventListener('click', ssStartRound);
   document.getElementById('ssHomeBtn').addEventListener('click', function(){ show('learn'); resetSpeedSort(); scrollToPillar('budget'); });
