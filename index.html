@@ -616,6 +616,12 @@
         <p class="tagline"><span class="i18n"><span class="es">Six pillars of finance, each with a mini-game to practice. / Seis pilares de las finanzas, cada uno con un mini-juego para practicar.</span><span class="hi">वित्त के छह स्तंभ — हर एक के साथ अभ्यास के लिए एक मिनी-गेम।</span></span></p>
         <span class="arrow">Explore<span class="i18n"><span class="es"> / Explorar</span><span class="hi"> / एक्सप्लोर करें</span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </button>
+      <button class="mode-card" id="startup-card">
+        <div class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></div>
+        <h2>Startup Documentation<span class="i18n"><span class="es">Documentaci&oacute;n de Startups</span><span class="hi">स्टार्टअप दस्तावेज़</span></span></h2>
+        <p class="tagline"><span class="i18n"><span class="es">Learn the paperwork behind starting a business, one short chapter at a time. Collect every document in your backpack. / Aprende los documentos detr&aacute;s de abrir un negocio, un cap&iacute;tulo corto a la vez. Re&uacute;ne cada documento en tu mochila.</span><span class="hi">Learn the paperwork behind starting a business, one short chapter at a time. Collect every document in your backpack. / व्यवसाय शुरू करने के पीछे के दस्तावेज़ एक-एक छोटे अध्याय में सीखें। हर दस्तावेज़ को अपने बैकपैक में इकट्ठा करें।</span></span></p>
+        <span class="arrow">Explore<span class="i18n"><span class="es"> / Explorar</span><span class="hi"> / एक्सप्लोर करें</span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
       <button class="mode-card" id="games-card">
         <div class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg></div>
         <h2>Games<span class="i18n"><span class="es">Juegos</span><span class="hi">खेल</span></span></h2>
@@ -974,6 +980,9 @@
         <p class="tagline"><span class="i18n"><span class="es">Decide how to split what's left of your paycheck, then see what happens. / Decide c&oacute;mo repartir lo que queda de tu sueldo, y mira qu&eacute; pasa.</span><span class="hi">Decide how to split what's left of your paycheck, then see what happens. / तय करें कि अपने बचे हुए वेतन को कैसे बाँटें, फिर देखें क्या होता है।</span></span></p>
         <span class="arrow">Explore<span class="i18n"><span class="es"> / Explorar</span><span class="hi"> / एक्सप्लोर करें</span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </button>
+    </div>
+    <div style="border-top:1px solid var(--border);margin:0 0 24px;"></div>
+    <div class="mode-grid" style="margin-bottom:72px;">
       <button class="mode-card" id="play-card">
         <div class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/></svg></div>
         <h2>Test<span class="i18n"><span class="es">Prueba</span><span class="hi">टेस्ट</span></span></h2>
@@ -1777,6 +1786,7 @@
   }
 
   var currentViewName = 'home';
+  var storyOrigin = 'learn';
   var GAME_PILLAR_FOR_VIEW = { story:'capital', speedsort:'budget', billorder:'credit', blitz:'saving', memory:'invest', reflex:'risk' };
   var GAMES_TAB_VIEWS = { play:1, quick:1, salary:1, moneychallenge:1 };
 
@@ -1787,6 +1797,7 @@
   };
   function renderHomeBtnLabel(){
     var pillar = GAME_PILLAR_FOR_VIEW[currentViewName];
+    if(currentViewName === 'story' && storyOrigin === 'home') pillar = null;
     var labels = HOME_BTN_LABELS[appState.secondLang] || HOME_BTN_LABELS.es;
     homeBtn.innerHTML = pillar ? labels.learn : (GAMES_TAB_VIEWS[currentViewName] ? labels.games : labels.home);
   }
@@ -1866,9 +1877,8 @@
   }
   SECOND_LANG_LISTENERS.push(pushLangToStory);
   storyFrame.addEventListener('load', pushLangToStory);
-  document.getElementById('storyLabLink').addEventListener('click', function(e){
-    if(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-    e.preventDefault();
+  function openStory(origin){
+    storyOrigin = origin;
     if(!storyFrame.getAttribute('data-loaded')){
       storyFrame.setAttribute('data-loaded', '1');
       try{
@@ -1879,7 +1889,12 @@
     }
     show('story');
     setTimeout(sizeStoryFrame, 50);
+  }
+  document.getElementById('storyLabLink').addEventListener('click', function(e){
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault(); openStory('learn');
   });
+  document.getElementById('startup-card').addEventListener('click', function(){ openStory('home'); });
   window.addEventListener('resize', function(){ if(currentViewName === 'story') sizeStoryFrame(); });
   if(location.hash === '#capital'){ show('learn'); scrollToPillar('capital'); }
   document.getElementById('play-card').addEventListener('click', function(){ show('play'); });
@@ -1893,6 +1908,7 @@
   document.getElementById('boPillarPlayBtn').addEventListener('click', function(){ show('billorder'); resetBillOrder(); });
   homeBtn.addEventListener('click', function(){
     var pillar = GAME_PILLAR_FOR_VIEW[currentViewName];
+    if(currentViewName === 'story' && storyOrigin === 'home') pillar = null;
     resetPlay(); resetQuickView(); resetSalaryView(); resetMoneyChallenge();
     resetSpeedSort(); resetMemory(); resetReflex(); resetBlitz(); resetBillOrder();
     if(pillar){
