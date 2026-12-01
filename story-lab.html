@@ -593,187 +593,7 @@
      text:S('Dialogue','Before we share anything, our lawyer should read it. What we tell investors has to be accurate and not misleading.','Antes de compartir algo, nuestro abogado debe leerlo. Lo que les decimos a los inversionistas debe ser exacto y no engañoso.','कुछ भी साझा करने से पहले हमारे वकील को उसे पढ़ना चाहिए। हम निवेशकों से जो कहें, वह सही होना चाहिए और भ्रामक नहीं।')});
   BEATS4.push({t:'summary4', scene:'office', moods:{rosa:'happy',dev:'happy'}});
   BEATS4.push({t:'collect', scene:'collect'});
-  /* ================= CHAPTER 5: Raising money: SAFE or note? ================= */
-  DOCS.push({id:'safe', sh:'SAFE / Note',
-    name:S('Backpack item','SAFE or convertible note','SAFE o nota convertible','SAFE या कन्वर्टिबल नोट'),
-    desc:S('Backpack item','A document that lets an investor put money in now and receive shares later, usually when a bigger round sets the company\'s price. A convertible note is a loan that turns into shares. A SAFE (Simple Agreement for Future Equity) is not a loan, so it has no interest and no maturity date. Both are securities, so a lawyer should prepare and review them.','Un documento que permite a un inversionista poner dinero ahora y recibir acciones después, normalmente cuando una ronda más grande fija el precio de la empresa. Una nota convertible es un préstamo que se convierte en acciones. Un SAFE (Acuerdo simple para capital futuro) no es un préstamo, así que no tiene intereses ni fecha de vencimiento. Ambos son valores (securities), por lo que un abogado debe prepararlos y revisarlos.','एक दस्तावेज़ जो निवेशक को अभी पैसा लगाने और बाद में शेयर पाने देता है, आमतौर पर तब जब कोई बड़ा राउंड कंपनी की कीमत तय करता है। कन्वर्टिबल नोट एक ऋण है जो शेयर में बदल जाता है। SAFE (भविष्य की हिस्सेदारी के लिए सरल समझौता) ऋण नहीं है, इसलिए उसमें न ब्याज होता है, न परिपक्वता तिथि। दोनों सिक्योरिटी हैं, इसलिए इन्हें वकील से तैयार और जाँच करवाना चाहिए।')});
-  DOCS.push({id:'termsheet', sh:'Term sheet',
-    name:S('Backpack item','Term sheet','Hoja de términos (term sheet)','टर्म शीट'),
-    desc:S('Backpack item','A short summary of the main terms an investor offers: the company\'s valuation, how much money comes in, who is paid first if the company is sold (liquidation preference), protection if a later round has a lower price (anti-dilution), and control rights such as a board seat. Most of it is an outline, not the final contract, but some parts, such as a no-shop promise, can be binding. Have a lawyer review it before you sign.','Un resumen corto de los términos principales que ofrece un inversionista: la valoración de la empresa, cuánto dinero entra, quién cobra primero si se vende la empresa (preferencia de liquidación), la protección si una ronda posterior tiene un precio menor (antidilución) y derechos de control, como un asiento en la junta. La mayor parte es un esquema, no el contrato final, pero algunas partes, como la promesa de no buscar otras ofertas (no-shop), pueden ser vinculantes. Pide a un abogado que lo revise antes de firmar.','निवेशक जो मुख्य शर्तें देता है उनका छोटा सार: कंपनी का वैल्यूएशन, कितना पैसा आएगा, कंपनी बिकने पर पहले किसे पैसा मिलेगा (लिक्विडेशन प्रेफ़रेंस), बाद के राउंड में कम कीमत होने पर सुरक्षा (एंटी-डायल्यूशन), और नियंत्रण के अधिकार, जैसे बोर्ड की एक सीट। इसका ज़्यादातर हिस्सा रूपरेखा है, अंतिम अनुबंध नहीं, पर कुछ हिस्से, जैसे नो-शॉप का वादा, बाध्यकारी हो सकते हैं। हस्ताक्षर से पहले किसी वकील से इसकी जाँच करवाएँ।')});
-  CHDOCS[5] = ['safe'];
-  CHDOCS[6] = ['termsheet'];
-  function fill(o, m){
-    var r = {};
-    ['en','es','hi'].forEach(function(k){ var s = o[k]; Object.keys(m).forEach(function(key){ s = s.split('{'+key+'}').join(m[key]); }); r[k] = s; });
-    return r;
-  }
-  function usd(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
-  var NS = {
-    noteL: S('Choice button','Convertible note','Nota convertible','कन्वर्टिबल नोट'),
-    noteS: S('Choice button','A loan','Un préstamo','एक ऋण'),
-    safeL: S('Choice button','SAFE','SAFE','SAFE'),
-    safeS: S('Choice button','Not a loan','No es un préstamo','ऋण नहीं')
-  };
-  var NT = {
-    t:  S('Two ways to take money','Two ways to take money now and price it later','Dos formas de recibir dinero ahora y ponerle precio después','पैसा अभी लेने और कीमत बाद में तय करने के दो तरीके'),
-    h1: S('Two ways to take money','Convertible note','Nota convertible','कन्वर्टिबल नोट'),
-    p1: S('Two ways to take money','A loan that later turns into shares. It usually has interest and a maturity date, and it may convert at a discount.','Un préstamo que luego se convierte en acciones. Normalmente tiene intereses y una fecha de vencimiento, y puede convertirse con descuento.','एक ऋण जो बाद में शेयर में बदल जाता है। इसमें आमतौर पर ब्याज और परिपक्वता तिथि होती है, और यह छूट पर बदल सकता है।'),
-    h2: S('Two ways to take money','SAFE (Simple Agreement for Future Equity)','SAFE (Acuerdo simple para capital futuro)','SAFE (भविष्य की हिस्सेदारी के लिए सरल समझौता)'),
-    p2: S('Two ways to take money','Not a loan. There is no interest and no maturity date. It turns into shares later. It is one short document, so it is usually faster and cheaper to sign.','No es un préstamo. No tiene intereses ni fecha de vencimiento. Se convierte en acciones más adelante. Es un solo documento breve, así que suele ser más rápido y barato de firmar.','यह ऋण नहीं है। इसमें न ब्याज होता है, न परिपक्वता तिथि। यह आगे चलकर शेयर में बदलता है। यह एक छोटा दस्तावेज़ है, इसलिए इस पर हस्ताक्षर आमतौर पर तेज़ और सस्ता होता है।'),
-    foot:S('Two ways to take money','Both let you skip a price fight today. Their details matter, so ask your lawyer which one fits.','Ambos permiten evitar hoy la discusión del precio. Los detalles importan, así que pregunta a tu abogado cuál conviene.','दोनों में आज कीमत पर बहस से बचा जा सकता है। उनके विवरण मायने रखते हैं, इसलिए वकील से पूछें कि कौन-सा ठीक रहेगा।')
-  };
-  var SQ6 = [
-    {a:'note', q:S('Game item','It is a loan, and interest can build up','Es un préstamo y pueden acumularse intereses','यह ऋण है और इस पर ब्याज जमा हो सकता है'),
-     why:S('Answer reason','A note is debt, so interest can add up until it converts.','Una nota es deuda, así que los intereses pueden sumarse hasta que se convierta.','नोट कर्ज़ है, इसलिए बदलने तक ब्याज जुड़ता रह सकता है।')},
-    {a:'safe', q:S('Game item','It has no maturity date to extend','No tiene una fecha de vencimiento que haya que extender','इसकी कोई परिपक्वता तिथि नहीं होती जिसे बढ़ाना पड़े'),
-     why:S('Answer reason','A SAFE has no expiration or maturity date, so there is nothing to extend.','Un SAFE no vence ni tiene fecha de vencimiento, así que no hay nada que extender.','SAFE की कोई समाप्ति या परिपक्वता तिथि नहीं होती, इसलिए बढ़ाने को कुछ नहीं होता।')},
-    {a:'note', q:S('Game item','It has a maturity date','Tiene una fecha de vencimiento','इसकी एक परिपक्वता तिथि होती है'),
-     why:S('Answer reason','A note usually says when it is due, so everyone must plan for that date.','Una nota normalmente indica cuándo vence, así que todos deben prever esa fecha.','नोट में आमतौर पर लिखा होता है कि वह कब देय है, इसलिए सभी को उस तारीख़ की योजना बनानी पड़ती है।')},
-    {a:'safe', q:S('Game item','It is not debt, so there is no interest','No es deuda, así que no hay intereses','यह कर्ज़ नहीं है, इसलिए कोई ब्याज नहीं'),
-     why:S('Answer reason','A SAFE is an agreement for future shares, not a loan.','Un SAFE es un acuerdo por acciones futuras, no un préstamo.','SAFE भविष्य के शेयरों का समझौता है, ऋण नहीं।')}
-  ];
-  var SQ7 = [
-    {a:'legal', q:S('Game item','Can we post online that we are raising money?','¿Podemos publicar en línea que estamos buscando dinero?','क्या हम ऑनलाइन लिख सकते हैं कि हम पैसे जुटा रहे हैं?'),
-     why:S('Answer reason','Rules limit how companies advertise an offer to investors, so ask first.','Las reglas limitan cómo las empresas anuncian una oferta a inversionistas, así que pregunta primero.','नियम सीमित करते हैं कि कंपनियाँ निवेशकों को अपना प्रस्ताव कैसे प्रचारित कर सकती हैं, इसलिए पहले पूछें।')},
-    {a:'biz', q:S('Game item','Which investor should we meet first?','¿A qué inversionista vemos primero?','पहले किस निवेशक से मिलें?'),
-     why:S('Answer reason','Choosing who to talk to is a business decision for the founders.','Elegir con quién hablar es una decisión de negocio de los fundadores.','किससे बात करनी है, यह संस्थापकों का व्यावसायिक फ़ैसला है।')},
-    {a:'legal', q:S('Game item','Does this investor qualify as an "accredited investor"?','¿Este inversionista califica como "inversionista acreditado"?','क्या यह निवेशक "मान्यता प्राप्त निवेशक" (accredited investor) की श्रेणी में आता है?'),
-     why:S('Answer reason','Some offers are open only to certain investors, and the rules are detailed.','Algunas ofertas solo están abiertas a ciertos inversionistas, y las reglas son detalladas.','कुछ प्रस्ताव केवल कुछ निवेशकों के लिए खुले होते हैं, और नियम विस्तृत हैं।')},
-    {a:'biz', q:S('Game item','How will we use the $100,000?','¿Cómo usaremos los $100,000?','हम $100,000 का उपयोग कैसे करेंगे?'),
-     why:S('Answer reason','The spending plan is for the founders to decide.','El plan de gastos lo deciden los fundadores.','ख़र्च की योजना संस्थापक तय करते हैं।')}
-  ];
-  var CAP = {
-    id:'cap', min:25000, max:250000, step:25000, val:100000,
-    label:'Investment',
-    title:S('Cap game','Try it: how much of the company are we selling?','Pruébalo: ¿cuánto de la empresa estamos vendiendo?','आज़माएँ: हम कंपनी का कितना हिस्सा बेच रहे हैं?'),
-    hint: S('Cap game','Suppose the post-money cap is $1,000,000. Drag to choose how much money the investor puts in.','Supón que el tope post-money es de $1,000,000. Mueve el control para elegir cuánto dinero pone el inversionista.','मान लें पोस्ट-मनी कैप $1,000,000 है। स्लाइडर से चुनें कि निवेशक कितना पैसा लगाता है।'),
-    note: S('Cap game','The investor would own about {p}% of the company, counted right after the safe money comes in.','El inversionista tendría cerca del {p}% de la empresa, contado justo después de que entre el dinero del SAFE.','निवेशक के पास कंपनी का लगभग {p}% हिस्सा होगा, SAFE का पैसा आने के ठीक बाद गिनने पर।'),
-    foot: S('Cap game','Real caps are negotiated, and these numbers are only for practice. Later rounds can dilute this share.','Los topes reales se negocian, y estos números son solo para practicar. Las rondas posteriores pueden diluir esta parte.','असली कैप पर बातचीत होती है, और ये आँकड़े सिर्फ़ अभ्यास के लिए हैं। बाद के राउंड इस हिस्से को घटा सकते हैं।'),
-    big: function(v){ return usd(v) + ' ÷ $1,000,000 = ' + (Math.round(v / 1000) / 10) + '%'; },
-    out: function(v){ return fill(CAP.note, {p:String(Math.round(v / 1000) / 10)}); }
-  };
-  var RC = {
-    t:  S('Recap','Two tools, one big rule','Dos herramientas, una regla importante','दो साधन, एक बड़ा नियम'),
-    r:  [S('Recap','Convertible note: a loan that turns into shares','Nota convertible: un préstamo que se convierte en acciones','कन्वर्टिबल नोट: एक ऋण जो शेयर में बदल जाता है'),
-         S('Recap','SAFE: not a loan, no interest, no maturity date','SAFE: no es un préstamo, sin intereses ni fecha de vencimiento','SAFE: ऋण नहीं, न ब्याज, न परिपक्वता तिथि'),
-         S('Recap','Either way, selling one is selling a security, and there are rules','En ambos casos, venderlos es vender un valor (security), y hay reglas','दोनों में, इन्हें बेचना सिक्योरिटी बेचना है, और उसके नियम हैं')],
-    q:  [S('Questions recap','Which one fits us, a SAFE or a note?','¿Cuál nos conviene, un SAFE o una nota?','हमारे लिए कौन-सा ठीक है, SAFE या नोट?'),
-         S('Questions recap','What cap and terms are fair?','¿Qué tope y qué términos son justos?','कौन-सी कैप और शर्तें उचित हैं?'),
-         S('Questions recap','How can we offer it legally, and to whom?','¿Cómo podemos ofrecerlo legalmente y a quién?','हम इसे कानूनी रूप से कैसे और किसे पेश कर सकते हैं?')]
-  };
-  var BEATS5 = [
-    {t:'say', scene:'office', who:null, moods:{rosa:'happy',dev:'happy'},
-     text:S('Story','The pitch went well. A local investor likes the plan and offers $100,000 for the second cart and the small kitchen.','La presentación salió bien. Un inversionista local confía en el plan y ofrece $100,000 para el segundo carrito y la cocina pequeña.','प्रस्तुति अच्छी रही। एक स्थानीय निवेशक को योजना पसंद आई और वह दूसरे ठेले और छोटी रसोई के लिए $100,000 देने की पेशकश करता है।')},
-    {t:'say', scene:'office', who:'dev', moods:{rosa:'happy',dev:'thinking'},
-     text:S('Dialogue','Great! But how much is our company worth? We only just started.','¡Genial! Pero ¿cuánto vale nuestra empresa? Apenas empezamos.','बढ़िया! पर हमारी कंपनी की कीमत कितनी है? हमने तो अभी शुरुआत ही की है।')},
-    {t:'say', scene:'office', who:'rosa', moods:{rosa:'thinking',dev:'neutral'},
-     text:S('Dialogue','Nobody can say yet. Some tools let money come in now and settle the price later.','Todavía nadie puede saberlo. Hay herramientas que dejan entrar el dinero ahora y fijar el precio después.','अभी कोई नहीं बता सकता। कुछ साधन ऐसे हैं जिनसे पैसा अभी आ जाता है और कीमत बाद में तय होती है।')},
-    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'neutral'},
-     text:S('Story','The two most common are the convertible note and the SAFE. Both turn into shares later, usually when a bigger round of investors sets a price for the company.','Las dos más comunes son la nota convertible y el SAFE. Ambas se convierten en acciones más adelante, normalmente cuando una ronda más grande de inversionistas fija un precio para la empresa.','सबसे आम दो हैं: कन्वर्टिबल नोट और SAFE। दोनों आगे चलकर शेयर में बदल जाते हैं, आमतौर पर तब जब निवेशकों का कोई बड़ा राउंड कंपनी की कीमत तय करता है।')},
-    {t:'cards', scene:'office', moods:{rosa:'thinking',dev:'thinking'}, data:NT},
-    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'thinking'},
-     text:S('Story','Which description fits which tool?','¿Qué descripción corresponde a cada herramienta?','कौन-सा वर्णन किस साधन पर बैठता है?')}
-  ];
-  SQ6.forEach(function(q,i){ BEATS5.push({t:'sort', scene:'office', moods:{rosa:'determined',dev:'neutral'}, set:'ns', idx:i, of:SQ6.length, q:q}); });
-  BEATS5.push({t:'say', scene:'office', who:null, moods:{rosa:'thinking',dev:'thinking'},
-     text:S('Story','Now the math. Many SAFEs use a valuation cap: a top value used to work out how many shares the investor gets. With a post-money cap, you can find the ownership sold with simple division.','Ahora las cuentas. Muchos SAFE usan un tope de valoración: un valor máximo para calcular cuántas acciones recibe el inversionista. Con un tope post-money, puedes hallar la propiedad vendida con una simple división.','अब हिसाब। कई SAFE में वैल्यूएशन कैप होती है: एक अधिकतम मूल्य, जिससे तय होता है कि निवेशक को कितने शेयर मिलेंगे। पोस्ट-मनी कैप के साथ, बेचा गया हिस्सा आप सीधे भाग से निकाल सकते हैं।')});
-  BEATS5.push({t:'slider', scene:'office', moods:{rosa:'thinking',dev:'thinking'}, cfg:CAP});
-  BEATS5.push({t:'say', scene:'office', who:'rosa', moods:{rosa:'determined',dev:'neutral'},
-     text:S('Dialogue','Whichever we choose, selling a SAFE or a note means selling a security. There are rules about how we can offer it.','Elijamos lo que elijamos, vender un SAFE o una nota es vender un valor (security). Hay reglas sobre cómo podemos ofrecerlo.','जो भी चुनें, SAFE या नोट बेचना एक "सिक्योरिटी" बेचना है। उसे कैसे पेश किया जा सकता है, इसके नियम हैं।')});
-  BEATS5.push({t:'say', scene:'office', who:'dev', moods:{rosa:'neutral',dev:'happy'},
-     text:S('Dialogue','Can I post on social media that we are raising money?','¿Puedo publicar en redes sociales que estamos buscando dinero?','क्या मैं सोशल मीडिया पर लिख सकता हूँ कि हम पैसे जुटा रहे हैं?')});
-  BEATS5.push({t:'say', scene:'office', who:null, moods:{rosa:'worried',dev:'neutral'},
-     text:S('Story','Careful. Public advertising or mass emails can break the rules. Who can invest, and how you may ask, is a question for your lawyer. Which of these belong to the lawyer?','Cuidado. La publicidad pública o los correos masivos pueden violar las reglas. Quién puede invertir y cómo puedes pedirlo es una pregunta para tu abogado. ¿Cuáles de estas le corresponden al abogado?','सावधान। सार्वजनिक विज्ञापन या थोक में ईमेल नियम तोड़ सकते हैं। कौन निवेश कर सकता है और आप कैसे माँग सकते हैं, यह वकील से पूछने का सवाल है। इनमें से कौन-से वकील के लिए हैं?')});
-  SQ7.forEach(function(q,i){ BEATS5.push({t:'sort', scene:'office', moods:{rosa:'determined',dev:'neutral'}, set:'lb', idx:i, of:SQ7.length, q:q}); });
-  BEATS5.push({t:'recap', scene:'office', moods:{rosa:'happy',dev:'happy'}, data:RC});
-  BEATS5.push({t:'collect', scene:'collect'});
-
-  /* ================= CHAPTER 6: The term sheet ================= */
-  var MC = {
-    moneyL: S('Choice button','Money terms','Términos de dinero','पैसे की शर्तें'),
-    moneyS: S('Choice button','What things are worth','Cuánto valen las cosas','चीज़ों की कीमत'),
-    ctrlL:  S('Choice button','Control terms','Términos de control','नियंत्रण की शर्तें'),
-    ctrlS:  S('Choice button','Who decides','Quién decide','कौन फ़ैसला करता है')
-  };
-  var TS = {
-    t:  S('Term sheet list','What a term sheet covers','Qué cubre una hoja de términos','टर्म शीट में क्या होता है'),
-    i1: S('Term sheet list','Valuation: what the company is worth','Valoración: cuánto vale la empresa','वैल्यूएशन: कंपनी की कीमत कितनी है'),
-    i2: S('Term sheet list','Liquidation preference: who gets paid first if the company is sold','Preferencia de liquidación: quién cobra primero si se vende la empresa','लिक्विडेशन प्रेफ़रेंस: कंपनी बिकने पर पहले किसे पैसा मिलता है'),
-    i3: S('Term sheet list','Anti-dilution: protection if a later round has a lower price','Antidilución: protección si una ronda posterior tiene un precio menor','एंटी-डायल्यूशन: बाद के राउंड में कीमत कम हो तो सुरक्षा'),
-    i4: S('Term sheet list','Control: board seats, and decisions that need the investor\'s approval','Control: asientos en la junta y decisiones que requieren la aprobación del inversionista','नियंत्रण: बोर्ड की सीटें और वे फ़ैसले जिनमें निवेशक की मंज़ूरी चाहिए'),
-    i5: S('Term sheet list','Other terms, such as a no-shop promise','Otros términos, como la promesa de no buscar otras ofertas (no-shop)','अन्य शर्तें, जैसे दूसरी जगह तलाश न करने का वादा (नो-शॉप)'),
-    foot:S('Term sheet list','Each term can be negotiated. Ask your lawyer what is normal.','Cada término se puede negociar. Pregunta a tu abogado qué es lo normal.','हर शर्त पर बातचीत हो सकती है। वकील से पूछें कि सामान्य क्या है।')
-  };
-  var SQ8 = [
-    {a:'money', q:S('Game item','The company is valued at $2,000,000 before the new money','La empresa se valora en $2,000,000 antes del dinero nuevo','नए पैसे से पहले कंपनी का मूल्य $2,000,000 है'),
-     why:S('Answer reason','Valuation is a money term: it sets how much of the company the investor gets.','La valoración es un término de dinero: define cuánto de la empresa recibe el inversionista.','वैल्यूएशन पैसे की शर्त है: यह तय करती है कि निवेशक को कंपनी का कितना हिस्सा मिलेगा।')},
-    {a:'ctrl', q:S('Game item','The investor gets a seat on the board','El inversionista obtiene un asiento en la junta directiva','निवेशक को बोर्ड में एक सीट मिलती है'),
-     why:S('Answer reason','The board makes big decisions, so a seat gives the investor a voice.','La junta toma las decisiones importantes, así que un asiento da voz al inversionista.','बोर्ड बड़े फ़ैसले लेता है, इसलिए एक सीट निवेशक को आवाज़ देती है।')},
-    {a:'money', q:S('Game item','The investor gets its money back first if the company is sold','El inversionista recupera primero su dinero si se vende la empresa','कंपनी बिकने पर निवेशक को पहले अपना पैसा वापस मिलता है'),
-     why:S('Answer reason','That is the liquidation preference, a term about money.','Esa es la preferencia de liquidación, un término sobre dinero.','यह लिक्विडेशन प्रेफ़रेंस है, जो पैसे से जुड़ी शर्त है।')},
-    {a:'ctrl', q:S('Game item','The company needs the investor\'s approval before selling the business','La empresa necesita la aprobación del inversionista antes de vender el negocio','व्यवसाय बेचने से पहले कंपनी को निवेशक की मंज़ूरी चाहिए'),
-     why:S('Answer reason','Approval rights are called protective provisions. They give the investor a say.','Los derechos de aprobación se llaman disposiciones protectoras. Dan voz al inversionista.','मंज़ूरी के ऐसे अधिकारों को प्रोटेक्टिव प्रावधान कहते हैं। इनसे निवेशक की राय मायने रखती है।')}
-  ];
-  var VAL = {
-    id:'val', min:250000, max:1000000, step:50000, val:500000,
-    title:S('Valuation game','Try it: pre-money, new money, post-money','Pruébalo: pre-money, dinero nuevo, post-money','आज़माएँ: प्री-मनी, नया पैसा, पोस्ट-मनी'),
-    hint: S('Valuation game','The company is valued at $2,000,000 before the investment. Drag to choose how much new money comes in.','La empresa se valora en $2,000,000 antes de la inversión. Mueve el control para elegir cuánto dinero nuevo entra.','निवेश से पहले कंपनी का मूल्य $2,000,000 है। स्लाइडर से चुनें कि नया पैसा कितना आता है।'),
-    note: S('Valuation game','The investor would own {n} ÷ {post} = {p}% of the company.','El inversionista tendría {n} ÷ {post} = {p}% de la empresa.','निवेशक के पास {n} ÷ {post} = {p}% कंपनी होगी।'),
-    foot: S('Valuation game','More money for the same value means giving up a bigger share.','Más dinero por el mismo valor significa ceder una parte mayor.','उसी मूल्य पर ज़्यादा पैसा लेने का मतलब बड़ा हिस्सा देना है।'),
-    big: function(v){ return '$2,000,000 + ' + usd(v) + ' = ' + usd(2000000 + v); },
-    out: function(v){ return fill(VAL.note, {n:usd(v), post:usd(2000000 + v), p:String(Math.round(v / (2000000 + v) * 1000) / 10)}); }
-  };
-  var LIQ = {
-    id:'liq', min:1000000, max:6000000, step:250000, val:4000000,
-    title:S('Liquidation game','Try it: what does the investor get?','Pruébalo: ¿qué recibe el inversionista?','आज़माएँ: निवेशक को क्या मिलता है?'),
-    hint: S('Liquidation game','Drag to choose what the company sells for.','Mueve el control para elegir en cuánto se vende la empresa.','स्लाइडर से चुनें कि कंपनी कितने में बिकती है।'),
-    hi:   S('Liquidation game','20% of {exit} is {share}, which is at least $500,000. The investor takes its share. The rest, {rest}, goes to the other owners.','El 20% de {exit} es {share}, al menos $500,000. El inversionista toma su parte. El resto, {rest}, va a los demás dueños.','{exit} का 20% {share} है, जो कम से कम $500,000 है। निवेशक अपना हिस्सा लेता है। बाकी {rest} बाकी मालिकों को जाता है।'),
-    lo:   S('Liquidation game','20% of {exit} is only {share}. The investor takes its $500,000 back first. The rest, {rest}, goes to the other owners.','El 20% de {exit} es solo {share}. El inversionista recupera primero sus $500,000. El resto, {rest}, va a los demás dueños.','{exit} का 20% सिर्फ़ {share} है। निवेशक पहले अपने $500,000 वापस लेता है। बाकी {rest} बाकी मालिकों को जाता है।'),
-    foot: S('Liquidation game','These are simple practice numbers. Real terms vary, and the other owners include Rosa, Dev and anyone else who holds shares.','Son números sencillos para practicar. Los términos reales varían, y los demás dueños incluyen a Rosa, Dev y a cualquier otro accionista.','ये अभ्यास के लिए सरल आँकड़े हैं। असली शर्तें अलग हो सकती हैं, और बाकी मालिकों में रोज़ा, देव और शेयर रखने वाला कोई भी शामिल है।'),
-    big: function(v){ return usd(v) + ' → ' + usd(Math.max(500000, v * 0.2)); },
-    out: function(v){ var sh = v * 0.2, got = Math.max(500000, sh); return fill(sh >= 500000 ? LIQ.hi : LIQ.lo, {exit:usd(v), share:usd(sh), rest:usd(v - got)}); }
-  };
-  var RC6 = {
-    t:  S('Recap','A term sheet in one minute','Una hoja de términos en un minuto','एक मिनट में टर्म शीट'),
-    r:  [S('Recap','Money terms: valuation and liquidation preference','Términos de dinero: valoración y preferencia de liquidación','पैसे की शर्तें: वैल्यूएशन और लिक्विडेशन प्रेफ़रेंस'),
-         S('Recap','Protection if a later round has a lower price: anti-dilution','Protección si una ronda posterior tiene un precio menor: antidilución','बाद के राउंड में कीमत कम हो तो सुरक्षा: एंटी-डायल्यूशन'),
-         S('Recap','Control terms: board seats and approval rights','Términos de control: asientos en la junta y derechos de aprobación','नियंत्रण की शर्तें: बोर्ड की सीटें और मंज़ूरी के अधिकार'),
-         S('Recap','Other terms, such as no-shop','Otros términos, como el no-shop','अन्य शर्तें, जैसे नो-शॉप')],
-    q:  [S('Questions recap','What is the valuation, and is it fair?','¿Cuál es la valoración y es justa?','वैल्यूएशन क्या है, और क्या वह उचित है?'),
-         S('Questions recap','What does the liquidation preference mean for us?','¿Qué significa para nosotros la preferencia de liquidación?','लिक्विडेशन प्रेफ़रेंस का हमारे लिए क्या मतलब है?'),
-         S('Questions recap','Which control terms are we giving up, and how long is the no-shop?','¿A qué términos de control renunciamos y cuánto dura el no-shop?','हम कौन-सी नियंत्रण शर्तें दे रहे हैं, और नो-शॉप कितने समय का है?')]
-  };
-  var BEATS6 = [
-    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'happy'},
-     text:S('Story','A bigger investment firm sends an offer: $500,000 for 20% of the company. This time the company gets a price.','Una firma de inversión más grande envía una oferta: $500,000 por el 20% de la empresa. Esta vez la empresa recibe un precio.','एक बड़ी निवेश कंपनी प्रस्ताव भेजती है: कंपनी के 20% हिस्से के लिए $500,000। इस बार कंपनी की एक कीमत तय होती है।')},
-    {t:'say', scene:'office', who:'dev', moods:{rosa:'neutral',dev:'happy'},
-     text:S('Dialogue','Wow! Should we sign right away?','¡Guau! ¿Firmamos de inmediato?','वाह! क्या हम तुरंत हस्ताक्षर कर दें?')},
-    {t:'say', scene:'office', who:'rosa', moods:{rosa:'worried',dev:'neutral'},
-     text:S('Dialogue','Not yet. First comes a short paper called a term sheet. It sums up the deal. We read it slowly, with our lawyer.','Todavía no. Primero llega un documento corto llamado hoja de términos (term sheet). Resume el trato. Lo leemos despacio, con nuestro abogado.','अभी नहीं। पहले एक छोटा काग़ज़ आता है जिसे टर्म शीट कहते हैं। वह सौदे का सार बताती है। हम उसे धीरे-धीरे, अपने वकील के साथ पढ़ेंगे।')},
-    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'thinking'},
-     text:S('Story','Most of a term sheet is an outline of the deal, not the final contract. But some parts can be binding, such as a promise not to shop around. The lawyer will tell you which.','La mayor parte de una hoja de términos es un esquema del trato, no el contrato final. Pero algunas partes pueden ser vinculantes, como la promesa de no buscar otras ofertas. El abogado te dirá cuáles.','टर्म शीट का ज़्यादातर हिस्सा सौदे की रूपरेखा होता है, अंतिम अनुबंध नहीं। पर कुछ हिस्से बाध्यकारी हो सकते हैं, जैसे दूसरी जगह तलाश न करने का वादा। वकील बताएगा कि कौन-से।')},
-    {t:'list', scene:'office', moods:{rosa:'thinking',dev:'thinking'}, data:TS, n:5, key:'i', numbered:true, foot:TS.foot},
-    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'neutral'},
-     text:S('Story','Start with valuation. The value before the investment is the pre-money value. Add the new money to get the post-money value.','Empecemos por la valoración. El valor antes de la inversión es el valor pre-money. Suma el dinero nuevo para obtener el valor post-money.','शुरुआत वैल्यूएशन से। निवेश से पहले का मूल्य प्री-मनी मूल्य है। नया पैसा जोड़ें तो पोस्ट-मनी मूल्य मिलता है।')},
-    {t:'slider', scene:'office', moods:{rosa:'thinking',dev:'thinking'}, cfg:VAL},
-    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'thinking'},
-     text:S('Story','Next, liquidation preference. If the company is sold one day, who gets paid first? Here, the investor can take back the $500,000 it put in, or take its 20% share, whichever is bigger. This is called 1x non-participating.','Ahora la preferencia de liquidación. Si algún día se vende la empresa, ¿quién cobra primero? Aquí, el inversionista puede recuperar los $500,000 que puso o tomar su 20%, lo que sea mayor. Esto se llama 1x no participativa.','अब लिक्विडेशन प्रेफ़रेंस। अगर कभी कंपनी बिके, तो पहले पैसा किसे मिलेगा? यहाँ निवेशक अपने लगाए $500,000 वापस ले सकता है या अपना 20% हिस्सा, जो भी बड़ा हो। इसे 1x नॉन-पार्टिसिपेटिंग कहते हैं।')},
-    {t:'slider', scene:'office', moods:{rosa:'thinking',dev:'thinking'}, cfg:LIQ},
-    {t:'say', scene:'office', who:'dev', moods:{rosa:'neutral',dev:'worried'},
-     text:S('Dialogue','What if a later round sells shares at a lower price than ours?','¿Y si una ronda posterior vende acciones a un precio menor que el nuestro?','अगर बाद का कोई राउंड हमारे दाम से कम कीमत पर शेयर बेचे तो?')},
-    {t:'say', scene:'office', who:'rosa', moods:{rosa:'thinking',dev:'neutral'},
-     text:S('Dialogue','That is called a down round. Anti-dilution protection can change the investor\'s price to make up for it, which shrinks our share even more. The type and size of that protection are worth negotiating.','Eso se llama ronda a la baja (down round). La protección antidilución puede ajustar el precio del inversionista para compensarlo, y eso reduce aún más nuestra parte. El tipo y el alcance de esa protección vale la pena negociarlos.','इसे डाउन राउंड कहते हैं। एंटी-डायल्यूशन सुरक्षा निवेशक का भाव बदलकर इसकी भरपाई कर सकती है, जिससे हमारा हिस्सा और भी घटता है। उस सुरक्षा का प्रकार और दायरा बातचीत के लायक है।')},
-    {t:'say', scene:'office', who:null, moods:{rosa:'determined',dev:'neutral'},
-     text:S('Story','Finally, control. Which of these are money terms, and which are control terms?','Por último, el control. ¿Cuáles de estos son términos de dinero y cuáles de control?','आख़िर में, नियंत्रण। इनमें से कौन-सी पैसे की शर्तें हैं और कौन-सी नियंत्रण की?')}
-  ];
-  SQ8.forEach(function(q,i){ BEATS6.push({t:'sort', scene:'office', moods:{rosa:'determined',dev:'neutral'}, set:'mc', idx:i, of:SQ8.length, q:q}); });
-  BEATS6.push({t:'say', scene:'office', who:'dev', moods:{rosa:'neutral',dev:'grumpy'},
-     text:S('Dialogue','It is only a few pages. Why not sign today?','Son solo unas páginas. ¿Por qué no firmar hoy?','यह तो बस कुछ पन्ने हैं। आज ही हस्ताक्षर क्यों न कर दें?')});
-  BEATS6.push({t:'say', scene:'office', who:'rosa', moods:{rosa:'determined',dev:'neutral'},
-     text:S('Dialogue','Because of the no-shop: once we sign, we usually cannot look for other offers for a while. We ask the lawyer first.','Por el no-shop: una vez que firmamos, normalmente no podemos buscar otras ofertas por un tiempo. Primero preguntamos al abogado.','नो-शॉप की वजह से: एक बार हस्ताक्षर करने के बाद हम आमतौर पर कुछ समय तक दूसरे प्रस्ताव नहीं ढूँढ सकते। पहले वकील से पूछते हैं।')});
-  BEATS6.push({t:'recap', scene:'office', moods:{rosa:'happy',dev:'happy'}, data:RC6});
-  BEATS6.push({t:'collect', scene:'collect'});
-  var CHBEATS = {1:BEATS1, 2:BEATS2, 3:BEATS3, 4:BEATS4, 5:BEATS5, 6:BEATS6};
+  var CHBEATS = {1:BEATS1, 2:BEATS2, 3:BEATS3, 4:BEATS4};
   var COLT = {
     1:{title:null, next:null},
     2:{title:S('Collect','Two more documents for your backpack!','¡Dos documentos más para tu mochila!','आपके बैकपैक के लिए दो और दस्तावेज़!'),
@@ -792,14 +612,6 @@
 
   COLT[4] = {title:S('Collect','Two more documents for your backpack!','¡Dos documentos más para tu mochila!','आपके बैकपैक के लिए दो और दस्तावेज़!'),
        next:S('Collect','Next stop: raising money. SAFE or convertible note?','Próxima parada: conseguir dinero. ¿SAFE o nota convertible?','अगला पड़ाव: पैसे जुटाना। SAFE या कन्वर्टिबल नोट?')};
-  COLT[5] = {title:COLT[3].title,
-       next:S('Collect','Next stop: the term sheet.','Próxima parada: la hoja de términos.','अगला पड़ाव: टर्म शीट।')};
-  COLT[6] = {title:S('Collect','One last document for your backpack!','¡Un último documento para tu mochila!','आपके बैकपैक के लिए आख़िरी दस्तावेज़!'),
-       next:S('Collect','Your backpack is full. Rosa and Dev are ready to talk to investors, with a lawyer by their side.','Tu mochila está llena. Rosa y Dev están listos para hablar con inversionistas, con un abogado a su lado.','आपका बैकपैक भर गया। रोज़ा और देव निवेशकों से बात करने को तैयार हैं, और उनके साथ एक वकील है।')};
-  SETS.ns = [{k:'note', lab:NS.noteL, sub:NS.noteS, col:'#E8B84B', svg:'<path d="M8 4h12l6 6v18H8zM20 4v6h6M12 16h10M12 21h10"/>'},
-             {k:'safe', lab:NS.safeL, sub:NS.safeS, col:'#6FE0A6', svg:'<path d="M16 4l10 4v7c0 6-4 10-10 13C10 25 6 21 6 15V8z"/>'}];
-  SETS.mc = [{k:'money', lab:MC.moneyL, sub:MC.moneyS, col:'#E8B84B', svg:'<circle cx="16" cy="16" r="11"/><path d="M16 9v14M12 13c0-2 8-2 8 1s-8 1-8 4 8 3 8 1"/>'},
-             {k:'ctrl', lab:MC.ctrlL, sub:MC.ctrlS, col:'#7FB2E5', svg:'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3"/><path d="M16 5v8M16 19v8M5 16h8M19 16h8"/>'}];
   SETS.pd = [{k:'plan', lab:PD.planL, sub:PD.planS, col:'#6FE0A6', svg:'<path d="M8 4h12l6 6v18H8zM20 4v6h6M12 16h10M12 21h10"/>'},
              {k:'deck', lab:PD.deckL, sub:PD.deckS, col:'#E8B84B', svg:'<rect x="4" y="6" width="24" height="16" rx="2"/><path d="M16 22v5M10 27h12"/>'}];
   SETS.ro = [{k:'real', lab:RO.realL, sub:RO.realS, col:'#6FE0A6', svg:'<circle cx="16" cy="16" r="11"/><path d="M11 16l4 4 7-8"/>'},
@@ -1001,7 +813,7 @@
       '<p class="ss-foot">'+bi(UI.soonTxt)+'</p>';
   }
 
-  var splitVal = 50, vestVal = 6, rwVal = 12, sliderVal = {};
+  var splitVal = 50, vestVal = 6, rwVal = 12;
   function beatBody(b){
     var out = '';
     if(b.t === 'say'){
@@ -1050,24 +862,6 @@
         '<div class="vs-n" id="rwN"></div><div class="ib-big" id="rwCalc" style="font-size:1.7rem;"></div>'+
         '<input type="range" id="rwIn" class="ss-range" min="3" max="24" step="1" value="'+rwVal+'" aria-label="Months">'+
         '<div class="ss-opt" id="rwNote"></div><p class="ss-foot">'+bi(RW.all)+'</p>';
-    } else if(b.t === 'cards'){
-      out += '<div class="ss-line">'+bi(b.data.t)+'</div>'+
-        '<div class="ss-opt" style="margin-top:12px;"><b>'+bi(b.data.h1)+'</b><p>'+bi(b.data.p1)+'</p></div>'+
-        '<div class="ss-opt"><b>'+bi(b.data.h2)+'</b><p>'+bi(b.data.p2)+'</p></div>'+
-        '<p class="ss-foot" style="color:var(--ink-soft);">'+bi(b.data.foot)+'</p>';
-    } else if(b.t === 'slider'){
-      var cf = b.cfg;
-      if(sliderVal[cf.id] === undefined) sliderVal[cf.id] = cf.val;
-      out += '<div class="ss-line">'+bi(cf.title)+'</div><div class="ss-sub2">'+bi(cf.hint)+'</div>'+
-        '<div class="ib-big" id="slBig" style="font-size:1.5rem;"></div>'+
-        '<input type="range" id="slIn" class="ss-range" min="'+cf.min+'" max="'+cf.max+'" step="'+cf.step+'" value="'+sliderVal[cf.id]+'" aria-label="Amount">'+
-        '<div class="ss-opt" id="slNote"></div><p class="ss-foot">'+bi(cf.foot)+'</p>';
-    } else if(b.t === 'recap'){
-      var rcl = function(arr){ return arr.map(function(o){ return '<li>'+bi(o)+'</li>'; }).join(''); };
-      out += '<div class="ss-line">'+bi(b.data.t)+'</div>'+
-        '<div class="ss-opt" style="margin-top:12px;"><ul>'+rcl(b.data.r)+'</ul></div>'+
-        '<div class="ss-opt" style="margin-top:14px;"><b>'+bi(S2.qh)+'</b><ul>'+rcl(b.data.q)+'</ul></div>'+
-        '<p class="ss-foot">'+bi(UI.soonTxt)+'</p>';
     } else if(b.t === 'summary4'){
       out += '<div class="ss-line">'+bi(S4.h)+'</div>'+
         '<div class="ss-opt" style="margin-top:12px;"><ul><li>'+bi(S4.r1)+'</li><li>'+bi(S4.r2)+'</li></ul></div>'+
@@ -1412,18 +1206,6 @@
       rwIn.addEventListener('change', function(){ var e = q('rwNote').querySelector('.ss-en'); if(e) speakItems([{text:textOf(e), role:'nar'}]); });
       updRunway();
     }
-    if(b.t === 'slider'){
-      var slIn = q('slIn'), scf = b.cfg;
-      var updSlider = function(){
-        var sv = parseInt(slIn.value, 10);
-        sliderVal[scf.id] = sv;
-        q('slBig').textContent = scf.big(sv);
-        q('slNote').innerHTML = bi(scf.out(sv));
-      };
-      slIn.addEventListener('input', updSlider);
-      slIn.addEventListener('change', function(){ var e = q('slNote').querySelector('.ss-en'); if(e) speakItems([{text:textOf(e), role:'nar'}]); });
-      updSlider();
-    }
     if(b.t === 'vest'){
       var vsIn = q('vsIn');
       var updVest = function(){
@@ -1478,7 +1260,7 @@
         var out = {};
         function add(t){ chunkText(t).forEach(function(c){ out[hashKey(c)] = c; }); }
         var seen = {};
-        ALL.forEach(function(x){ if(x.en && !seen[x.en]){ seen[x.en] = 1; add(x.en.indexOf('{') < 0 ? x.en : ''); } });
+        ALL.forEach(function(x){ if(x.en && !seen[x.en]){ seen[x.en] = 1; add(x.en.indexOf('{p}') < 0 ? x.en : ''); } });
         for(var m = 0; m <= 48; m++){ var pct = m < 12 ? 0 : Math.round(m / 48 * 100); add(VS.keep.en.replace('{p}', pct)); }
         Object.keys(VOICE_SAMPLES).forEach(function(k){ add(VOICE_SAMPLES[k]); });
         delete out[hashKey('')];
